@@ -1,0 +1,211 @@
+// Smoke test: runs on every push. No dependencies, no browser.
+// Checks structure, metadata, links, visible text and article quality for every page.
+import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { join, dirname, resolve } from 'node:path';
+import { ARTICLES, wordCount } from '../build/articles.mjs';
+
+const root = resolve(new URL('..', import.meta.url).pathname);
+const failures = [];
+let checks = 0;
+
+function fail(where, message) {
+  failures.push(`${where}: ${message}`);
+}
+function ok(condition, where, message) {
+  checks += 1;
+  if (!condition) fail(where, message);
+}
+
+function walk(dir, out = []) {
+  for (const name of readdirSync(dir)) {
+    if (name === '.git' || name === 'node_modules') continue;
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) walk(full, out);
+    else out.push(full);
+  }
+  return out;
+}
+
+const allFiles = walk(root);
+const htmlFiles = allFiles.filter((f) => f.endsWith('.html')).map((f) => f.slice(root.length + 1)).sort();
+const text = (file) => readFileSync(join(root, file), 'utf8');
+
+// The domain is allowed to be a placeholder until the site is published.
+const DOMAIN = readFileSync(join(root, 'build/domain.txt'), 'utf8').trim();
+
+const CALCULATOR_PAGES = [
+  'loan-payment', 'mortgage-payment', 'compound-interest', 'savings-goal', 'early-loan-payoff', 'roi',
+  'cagr', 'discount-calculator', 'sales-tax-vat', 'loan-comparison', 'credit-card-payoff', 'retirement-savings',
+];
+
+const banned = ['unlock', 'supercharge', 'revolutionise', 'revolutionize', 'seamless', 'effortless',
+  'powerful', 'cutting-edge', 'game-changing', 'comprehensive', 'robust', "in today's world"];
+
+function stripTags(html) {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&[a-z]+;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function resolveInternal(href, fromFile) {
+  const clean = href.split('#')[0].split('?')[0];
+  if (!clean) return null;
+  if (/^(https?:|mailto:|tel:|data:)/.test(clean)) return null;
+  const base = clean.startsWith('/')
+    ? join(root, clean)
+    : resolve(dirname(join(root, fromFile)), clean);
+  if (existsSync(base)) return true;
+  if (existsSync(join(base, 'index.html'))) return true;
+  return base;
+}
+
+ok(htmlFiles.length >= 33, 'site', `expected at least 33 html pages, found ${htmlFiles.length}`);
+
+for (const file of htmlFiles) {
+  const html = text(file);
+  const visible = stripTags(html);
+
+  ok(/^<!doctype html>/i.test(html.trim()), file, 'missing doctype');
+  ok(/<html lang="en"/.test(html), file, 'html lang is not en');
+  ok((html.match(/<h1[\s>]/g) || []).length === 1, file, 'expected exactly one h1');
+
+  const title = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '';
+  ok(title.length > 0 && title.length <= 60, file, `title length ${title.length} (must be 1-60)`);
+
+  const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
+  ok(desc.length >= 50 && desc.length <= 160, file, `meta description length ${desc.length} (must be 50-160)`);
+
+  const canonical = (html.match(/<link rel="canonical" href="([^"]*)"/) || [])[1] || '';
+  const expectedPath = file === 'index.html'
+    ? '/'
+    : file.endsWith('index.html')
+      ? `/${dirname(file)}/`
+      : `/${file}`;
+  ok(canonical === DOMAIN + expectedPath, file, `canonical ${canonical} should be ${DOMAIN + expectedPath}`);
+
+  for (const prop of ['og:title', 'og:description', 'og:url', 'og:image', 'og:type']) {
+    ok(html.includes(`property="${prop}"`), file, `missing ${prop}`);
+  }
+  ok(/<meta name="twitter:card"/.test(html), file, 'missing twitter:card');
+  ok(/<link rel="icon"/.test(html), file, 'missing favicon link');
+  ok(/<meta name="viewport"/.test(html), file, 'missing viewport');
+  ok(/<meta name="theme-color"/.test(html), file, 'missing theme-color');
+
+  for (const bad of ['NaN', 'Infinity', 'undefined', '[object Object]', 'hello@', 'Lorem ipsum', 'TODO', 'PLACEHOLDER']) {
+    ok(!visible.includes(bad), file, `visible text contains "${bad}"`);
+  }
+  ok(!visible.includes('\u2014'), file, 'visible text contains an emdash');
+  ok(!visible.includes('!'), file, 'visible text contains an exclamation mark');
+
+  const lower = visible.toLowerCase();
+  for (const word of banned) {
+    ok(!lower.includes(word), file, `banned word "${word}" in visible text`);
+  }
+
+  ok(!/href="#"/.test(html), file, 'dead href="#"');
+
+  for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    const target = match[1];
+    if (/^(https?:|mailto:|tel:|data:|#)/.test(target)) continue;
+    ok(resolveInternal(target, file) === true, file, `broken internal link ${target}`);
+  }
+}
+
+// Calculator pages: one calculator each, labelled inputs, estimate disclaimer.
+for (const slug of CALCULATOR_PAGES) {
+  const file = `${slug}.html`;
+  ok(htmlFiles.includes(file), 'site', `missing calculator page ${file}`);
+  if (!htmlFiles.includes(file)) continue;
+  const html = text(file);
+  ok(/<form[^>]+data-calc="[a-z-]+"/.test(html), file, 'no calculator form');
+  ok(/<h2>The formula<\/h2>/.test(html), file, 'missing formula section');
+  ok(/<h2>Worked example<\/h2>/.test(html), file, 'missing worked example section');
+  ok(/<h2>Questions people ask<\/h2>/.test(html), file, 'missing FAQ section');
+  ok((html.match(/<details/g) || []).length >= 4, file, 'fewer than 4 FAQs');
+  ok(/aria-labelledby="related-heading"/.test(html), file, 'missing related calculators list');
+  ok(/aria-labelledby="reading-heading"/.test(html), file, 'missing guides section');
+  const labels = (html.match(/<label for="/g) || []).length;
+  const inputs = (html.match(/<input /g) || []).length;
+  ok(labels >= inputs, file, `${inputs} inputs but only ${labels} labels`);
+  const words = stripTags(html).toLowerCase();
+  ok(words.includes('estimate'), file, 'missing estimate disclaimer');
+  ok(words.includes('not financial advice'), file, 'missing not-financial-advice line');
+}
+
+// Home page: lists every calculator and every guide.
+const home = text('index.html');
+for (const slug of CALCULATOR_PAGES) {
+  ok(home.includes(`href="/${slug}.html"`), 'index.html', `does not link to ${slug}.html`);
+}
+for (const article of ARTICLES) {
+  ok(home.includes(`href="/articles/${article.slug}.html"`), 'index.html', `does not link to article ${article.slug}`);
+}
+
+// Articles: length, links, and that each one links at least two calculators.
+for (const article of ARTICLES) {
+  const file = `articles/${article.slug}.html`;
+  ok(htmlFiles.includes(file), 'site', `missing article page ${file}`);
+  if (!htmlFiles.includes(file)) continue;
+  const words = wordCount(article);
+  ok(words >= 800 && words <= 1200, file, `${words} words (must be 800-1200)`);
+  const html = text(file);
+  const calcLinks = new Set([...html.matchAll(/href="\/([a-z-]+)\.html"/g)].map((m) => m[1]));
+  const linked = CALCULATOR_PAGES.filter((slug) => calcLinks.has(slug));
+  ok(linked.length >= 2, file, `links only ${linked.length} calculators`);
+  const articleLinks = [...html.matchAll(/href="\/articles\/([a-z-]+)\.html"/g)].map((m) => m[1]);
+  ok(articleLinks.length >= 2, file, 'links fewer than 2 other guides');
+  ok(/application\/ld\+json/.test(html), file, 'missing article structured data');
+  ok(!visibleHas(html, 'placeholder'), file, 'contains the word placeholder');
+}
+
+function visibleHas(html, word) {
+  return stripTags(html).toLowerCase().includes(word);
+}
+
+// sitemap.xml lists every page and nothing that does not exist.
+const sitemap = text('sitemap.xml');
+const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+const listed = new Set(locs);
+const pages = htmlFiles.filter((f) => f !== '404.html');
+for (const file of pages) {
+  const url = DOMAIN + (file === 'index.html' ? '/' : `/${file}`);
+  const dir = DOMAIN + '/' + dirname(file) + '/';
+  ok(listed.has(url) || (file.endsWith('index.html') && listed.has(dir)), 'sitemap.xml', `missing ${url}`);
+}
+for (const loc of locs) {
+  const path = loc.slice(DOMAIN.length) || '/';
+  let target = path.slice(1);
+  if (path === '/') target = 'index.html';
+  else if (path.endsWith('/')) target = path.slice(1) + 'index.html';
+  ok(existsSync(join(root, target)), 'sitemap.xml', `lists ${loc} but no such file`);
+}
+ok(!listed.has(DOMAIN + '/404.html'), 'sitemap.xml', '404 page should not be in the sitemap');
+
+// robots.txt points at the sitemap.
+const robots = text('robots.txt');
+ok(/Sitemap: https?:\/\//.test(robots), 'robots.txt', 'no Sitemap line');
+
+// No console.log in shipped JavaScript, no trackers.
+for (const asset of allFiles.filter((f) => f.endsWith('.js') && !f.includes('/build/') && !f.includes('/tests/'))) {
+  const rel = asset.slice(root.length + 1);
+  const js = text(rel);
+  ok(!/console\.(log|debug|info)/.test(js), rel, 'contains console output');
+  ok(!/gtag|googletagmanager|google-analytics|fbq|hotjar|plausible|umami/.test(js), rel, 'contains a tracker');
+}
+
+// 404 page and required legal pages.
+for (const file of ['404.html', 'about.html', 'contact.html', 'privacy.html', 'terms.html']) {
+  ok(htmlFiles.includes(file), 'site', `missing ${file}`);
+}
+ok(text('contact.html').includes('qr.generator.contact@gmail.com'), 'contact.html', 'contact address missing');
+
+if (failures.length) {
+  console.error(`\n${checks} checks, ${failures.length} failed:\n`);
+  for (const f of failures) console.error('  ' + f);
+  process.exit(1);
+}
+console.log(`\nSmoke test: ${checks} checks passed across ${htmlFiles.length} pages.`);

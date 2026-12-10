@@ -12,6 +12,7 @@ import { contentLoans } from './content-a.mjs';
 import { contentInvesting } from './content-b.mjs';
 import { contentBorrowing } from './content-c.mjs';
 import { ABOUT, CONTACT, HOME, NOT_FOUND, PRIVACY, SITE, TERMS } from './site.mjs';
+import { ARTICLES, ARTICLES_BY_SLUG, articlesForCalculator, checkArticles, readingMinutes } from './articles.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const CONTENT = { ...contentLoans, ...contentInvesting, ...contentBorrowing };
@@ -78,6 +79,7 @@ ${jsonld ? `<script type="application/ld+json">${jsonld}</script>` : ''}
     <nav class="site-nav" aria-label="Main">
       <a href="/"${active === 'home' ? ' aria-current="page"' : ''}>Home</a>
       <a href="/#calculators"${active === 'calculators' ? ' aria-current="page"' : ''}>All calculators</a>
+      <a href="/articles/"${active === 'articles' ? ' aria-current="page"' : ''}>Guides</a>
       <a href="/about.html"${active === 'about' ? ' aria-current="page"' : ''}>About</a>
       <a href="/contact.html"${active === 'contact' ? ' aria-current="page"' : ''}>Contact</a>
     </nav>
@@ -92,6 +94,7 @@ ${body}
   <div class="wrap">
     <p>&copy; ${SITE.year} ${esc(SITE.name)}. Estimates for planning, not financial advice.</p>
     <nav class="footer-links" aria-label="Footer">
+      <a href="/articles/">Guides</a>
       <a href="/about.html">About</a>
       <a href="/contact.html">Contact</a>
       <a href="/privacy.html">Privacy</a>
@@ -256,6 +259,8 @@ ${faqBlock(content.faq)}
 
 ${relatedBlock(content.related)}
 
+${furtherReading(slug)}
+
 ${disclaimer}`;
 
   const jsonld = JSON.stringify({
@@ -289,6 +294,10 @@ function homePage() {
       </li>`;
   }).join('\n');
 
+  const guideLinks = ARTICLES.map(
+    (article) => `      <li><a href="/articles/${article.slug}.html">${esc(article.title)}</a></li>`
+  ).join('\n');
+
   const body = `<div class="home-intro">
     <h1>${esc(HOME.h1)}</h1>
     <p>${esc(HOME.lede)}</p>
@@ -300,6 +309,16 @@ function homePage() {
     </div>
     <ul class="card-grid">
 ${cards}
+    </ul>
+  </section>
+
+  <section class="guides-section" aria-labelledby="guides-heading">
+    <div class="section-head">
+      <h2 id="guides-heading">Guides</h2>
+    </div>
+    <p class="lede">Fourteen guides on the maths behind the calculators, from how amortization works to what inflation does to a projection.</p>
+    <ul class="guide-grid">
+${guideLinks}
     </ul>
   </section>
 
@@ -358,6 +377,122 @@ function notFoundPage() {
   });
 }
 
+function furtherReading(slug) {
+  const articles = articlesForCalculator(slug);
+  if (articles.length === 0) return '';
+  return `<section class="related" aria-labelledby="reading-heading">
+  <h2 id="reading-heading">Guides that go further</h2>
+  <ul>
+${articles.map((article) => `    <li><a href="/articles/${article.slug}.html">${esc(article.title)}</a></li>`).join('\n')}
+  </ul>
+</section>`;
+}
+
+const dateText = (iso) => {
+  const [year, month, day] = iso.split('-').map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString('en-US', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+};
+
+function articlePage(article) {
+  const sections = article.sections
+    .map(
+      (section) => `    <h2>${esc(section.h)}</h2>
+${section.p.map((paragraph) => `    <p>${paragraph}</p>`).join('\n')}`
+    )
+    .join('\n\n');
+
+  const calculatorLinks = article.calculators
+    .map((slug) => `      <li><a href="/${slug}.html">${esc(CONTENT[slug].h1)}</a></li>`)
+    .join('\n');
+
+  const relatedLinks = article.related
+    .map((slug) => `      <li><a href="/articles/${slug}.html">${esc(ARTICLES_BY_SLUG[slug].title)}</a></li>`)
+    .join('\n');
+
+  const body = `<div class="page-head">
+    <p class="eyebrow">Guide</p>
+    <h1>${esc(article.h1)}</h1>
+    <p class="lede">${esc(article.standfirst)}</p>
+    <p class="article-meta">${dateText(article.date)} &middot; ${readingMinutes(article)} min read</p>
+  </div>
+
+  <article class="prose">
+    <div class="article-calculators">
+      <p class="article-calculators-label">Calculators in this article</p>
+      <ul class="inline-links">
+${calculatorLinks}
+      </ul>
+    </div>
+
+${sections}
+
+    <div class="related" aria-labelledby="more-heading">
+      <h2 id="more-heading">More guides</h2>
+      <ul>
+${relatedLinks}
+      </ul>
+    </div>
+  </article>
+
+${disclaimer}`;
+
+  const jsonld = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.h1,
+    description: article.description,
+    datePublished: article.date,
+    dateModified: article.date,
+    author: { '@type': 'Organization', name: SITE.name },
+    publisher: { '@type': 'Organization', name: SITE.name },
+    mainEntityOfPage: absolute(`/articles/${article.slug}.html`),
+  }).replace(/<\//g, '<\\/');
+
+  return layout({
+    title: article.title,
+    description: article.description,
+    path: `/articles/${article.slug}.html`,
+    body,
+    active: 'articles',
+    jsonld,
+  });
+}
+
+function articlesIndexPage() {
+  const items = ARTICLES.map((article) => {
+    const tags = article.calculators
+      .map((slug) => `<a href="/${slug}.html">${esc(CONTENT[slug].h1.replace(' calculator', ''))}</a>`)
+      .join(', ');
+    return `      <li class="article-card">
+        <h2><a href="/articles/${article.slug}.html">${esc(article.title)}</a></h2>
+        <p>${esc(article.standfirst)}</p>
+        <p class="article-meta">${dateText(article.date)} &middot; ${readingMinutes(article)} min read &middot; ${tags}</p>
+      </li>`;
+  }).join('\n');
+
+  const body = `<div class="page-head">
+    <h1>Guides</h1>
+    <p class="lede">The questions behind the calculators, answered at length: how interest compounds, how a loan schedule works, what a rate change costs, and what a projection leaves out.</p>
+  </div>
+
+  <ul class="article-list">
+${items}
+  </ul>`;
+
+  return layout({
+    title: 'Guides: The Maths Behind the Calculators',
+    description:
+      'Fourteen guides on interest, loans, mortgages, credit cards, savings and retirement. Each one links to the calculators it explains.',
+    path: '/articles/',
+    body,
+    active: 'articles',
+  });
+}
+
 /* ------------------------------------------------------------------ output */
 
 const files = [];
@@ -375,8 +510,19 @@ write('contact.html', staticPage(CONTACT, '/contact.html', 'contact'));
 write('privacy.html', staticPage(PRIVACY, '/privacy.html', ''));
 write('terms.html', staticPage(TERMS, '/terms.html', ''));
 write('404.html', notFoundPage());
+write('articles/index.html', articlesIndexPage());
+ARTICLES.forEach((article) => write(`articles/${article.slug}.html`, articlePage(article)));
 
-const urls = ['/', ...ORDER.map((slug) => `/${slug}.html`), '/about.html', '/contact.html', '/privacy.html', '/terms.html'];
+const urls = [
+  '/',
+  ...ORDER.map((slug) => `/${slug}.html`),
+  '/articles/',
+  ...ARTICLES.map((article) => `/articles/${article.slug}.html`),
+  '/about.html',
+  '/contact.html',
+  '/privacy.html',
+  '/terms.html',
+];
 write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>
@@ -403,6 +549,16 @@ Disallow: /tests/
 Sitemap: ${absolute('/sitemap.xml')}
 `
 );
+
+const articleProblems = checkArticles();
+if (articleProblems.length > 0) {
+  console.error('Article problems:');
+  articleProblems.forEach((problem) => console.error(`  - ${problem}`));
+  process.exitCode = 1;
+} else {
+  console.log(`Articles: ${ARTICLES.length}, all ${'800-1200'} words, all linked both ways.`);
+  ARTICLES.forEach((article) => console.log(`  ${article.slug}: ${article.title.length} char title`));
+}
 
 console.log(`Wrote ${files.length} files:`);
 files.forEach((name) => console.log(`  ${name}`));

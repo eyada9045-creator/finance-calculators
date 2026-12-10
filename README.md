@@ -1,90 +1,104 @@
 # Finance Calculators
 
-A static site of twelve finance calculators. Plain HTML, CSS and JavaScript: no
-build step is needed to deploy it, no server, no API keys, no framework, no
-analytics, no third-party requests.
+A static site with twelve finance calculators and fourteen guides. No framework, no build step
+needed to deploy, no server, no database, no accounts, no analytics. Every calculation runs in
+the browser.
 
-## What is in here
+Live address: https://example.com
 
-    index.html                 home page, lists all twelve calculators
-    loan-payment.html          each calculator page: the tool, what it answers,
-    mortgage-payment.html      the formula, a worked example, FAQs and links
-    compound-interest.html
-    savings-goal.html
-    early-loan-payoff.html
-    roi.html
-    cagr.html
-    discount-calculator.html
-    sales-tax-vat.html
-    loan-comparison.html
-    credit-card-payoff.html
-    retirement-savings.html
-    about.html  contact.html  privacy.html  terms.html  404.html
-    sitemap.xml  robots.txt
-    favicon.ico  favicon.svg  apple-touch-icon.png
-    assets/
-      styles.css             all styling, light and dark tokens
-      core.js                the maths: pure functions, no DOM
-      format.js              number, money and date formatting
-      calcs-loans.js         calculator definitions, part 1
-      calcs-investing.js     calculator definitions, part 2
-      calcs-money.js         calculator definitions, part 3
-      calculators.js         registry that combines the three
-      app.js                 wires a page's form to its calculator
-      fonts/inter-latin-var.woff2   self-hosted Inter (weights 400-600)
-      og-image.png           social preview card
-    tests/run-tests.mjs      unit tests, no dependencies
-    build/                   generator and page copy (not needed at runtime)
+## What is here
 
-## Before publishing
+**Calculators** (each page: the calculator, an explanation, the formula written out, a worked
+example, four FAQs, and links to related calculators)
 
-1. Replace the placeholder domain. Canonical URLs, Open Graph URLs, the
-   sitemap and robots.txt all use `https://example.com`:
+1. Loan payment: `/loan-payment.html`
+2. Mortgage payment, including tax and insurance: `/mortgage-payment.html`
+3. Compound interest: `/compound-interest.html`
+4. Savings goal: `/savings-goal.html`
+5. Early loan payoff: `/early-loan-payoff.html`
+6. Return on investment: `/roi.html`
+7. Compound annual growth rate: `/cagr.html`
+8. Discount: `/discount-calculator.html`
+9. Sales tax and VAT: `/sales-tax-vat.html`
+10. Loan comparison: `/loan-comparison.html`
+11. Credit card payoff: `/credit-card-payoff.html`
+12. Retirement projection: `/retirement-savings.html`
 
-       grep -rl 'https://example.com' . | xargs sed -i 's|https://example.com|https://your-domain|g'
+**Guides**: fourteen articles of 800 to 1,200 words under `/articles/`, each linking to the
+calculators it explains, and each linked from them.
 
-   Then regenerate nothing: the HTML files already contain the URLs, so the
-   replacement above is all that is needed.
+**Static pages**: `/about.html`, `/contact.html`, `/privacy.html`, `/terms.html`, `/404.html`.
 
-2. Replace the placeholder contact address `hello@example.com` in
-   `contact.html` and in `build/site.mjs` (so a rebuild keeps it).
+## The domain lives in one place
 
-3. Deploy the folder as it is. It works on Cloudflare Pages, GitHub Pages,
-   Netlify or any static host. `robots.txt` disallows `/build/` and `/tests/`;
-   those two folders can be left out of the deployment entirely.
+`build/domain.txt` holds the live address. It is the only source. To point the site at a real
+domain, either run:
 
-## Regenerating the HTML
+```sh
+./set-domain.sh https://yourdomain.com
+```
 
-The pages are generated so that the worked example on each page is computed by
-the same code the browser runs:
+or edit `build/domain.txt` and run `node build/build.mjs`.
 
-    node build/build.mjs
+Either way the absolute URL is rewritten in exactly these files: every `.html` page (canonical
+link, `og:url`, `og:image`, and the article structured data), `sitemap.xml`, `robots.txt` and
+this README. Nothing else in the repository contains the address, and no other file needs to
+change. After swapping, run `node tests/smoke.mjs` to confirm every canonical and sitemap entry
+matches.
 
-The maths and the page copy live in `assets/` and `build/`; the HTML files are
-output. Editing the HTML by hand works, but a rebuild will overwrite it.
+## Contact address
 
-## Tests
+`qr.generator.contact@gmail.com` appears in `build/site.mjs` (`SITE.contactEmail`), on the
+contact page, in the privacy policy and in the terms. It is the only email address on the site.
 
-    node tests/run-tests.mjs
+## Working on it
 
-97 assertions: each calculator is checked against an independently worked
-value (a published amortization figure, a hand calculation, or a month-by-month
-simulation that does not use the formula under test), plus edge cases with zero
-rates and zero terms, a rendering sweep for NaN and Infinity, and the colour
-contrast of every text pair in both themes.
+Content is generated from JavaScript modules so that the prose, the worked examples and the
+tests all use the same numbers:
 
-## Rate conventions
+```
+build/site.mjs        identity, home page, about, contact, privacy, terms
+build/content-a.mjs   calculators 1 to 4
+build/content-b.mjs   calculators 5 to 8
+build/content-c.mjs   calculators 9 to 12
+build/articles-a.mjs  guides 1 to 4
+build/articles-b.mjs  guides 5 to 8
+build/articles-c.mjs  guides 9 to 11
+build/articles-d.mjs  guides 12 to 14
+build/articles.mjs    guide index, word counts, cross-link checks
+build/build.mjs       writes every HTML page, sitemap.xml and robots.txt
+build/make-assets.py  regenerates the favicons and the social preview image
+```
 
-Stated on every page that uses them:
+The generated HTML is committed, so the site can be served straight from the repository.
 
-- Loans, mortgages, credit cards, savings and retirement: the annual rate is a
-  nominal rate divided by 12 to get the monthly rate.
-- Compound interest: the annual rate is nominal and compounds at the frequency
-  the visitor selects; monthly deposits use the effective monthly rate that
-  follows, `(1 + r/m)^(m/12) - 1`.
-- Payments and contributions happen at the end of each month.
+```sh
+node build/build.mjs      # regenerate all pages from the modules
+node tests/run-tests.mjs  # 97 unit tests for the twelve calculators
+node tests/smoke.mjs      # structure, metadata, links, article length, no placeholders
+```
 
-## Licence and content
+To look at it locally:
 
-The text is original. Nothing here is financial advice; every calculator page
-says so, and the footer repeats it.
+```sh
+python3 -m http.server 8000
+```
+
+then open http://localhost:8000/.
+
+## The automated check
+
+`.github/workflows/check.yml` runs on every push to `main` and on every pull request. It runs
+the calculator unit tests, rebuilds the site, fails if the committed pages do not match what the
+build produces, and runs the page checks. A broken calculator, a broken internal link, a page
+missing its metadata or an article outside the 800 to 1,200 word range fails the build.
+
+## Notes on the numbers
+
+Every calculator states its assumptions on the page, including how the annual rate is converted
+to a monthly rate and whether payments are assumed at the start or end of the period. Results
+are estimates, not financial advice, and each page says so.
+
+There is no analytics, no tracking script, no cookie set by the site itself and no console
+output in the shipped JavaScript. The privacy policy covers advertising cookies for the case
+where Google AdSense is enabled.

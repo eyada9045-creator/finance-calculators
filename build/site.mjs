@@ -1,11 +1,16 @@
 /* Site-level copy: identity, home page, and the four static pages. */
 
+import { readFileSync } from 'node:fs';
+
+// The live address lives in build/domain.txt and nowhere else in the source.
+const DOMAIN = readFileSync(new URL('./domain.txt', import.meta.url), 'utf8').trim().replace(/\/$/, '');
+
 export const SITE = {
   name: 'Finance Calculators',
-  url: 'https://example.com',
+  url: DOMAIN,
   tagline:
     'Twelve calculators for loans, savings, investing and everyday prices. Each page shows the formula, a worked example and a result that updates as you type.',
-  contactEmail: 'hello@example.com',
+  contactEmail: 'qr.generator.contact@gmail.com',
   year: 2026,
 };
 
@@ -53,6 +58,13 @@ export const ABOUT = {
       ],
     },
     {
+      h: 'How the site is paid for',
+      p: [
+        'The calculators are free and there is nothing to buy. If the site carries advertising, it is served by Google AdSense and is clearly separated from the results. No advertiser can influence a formula, a default value or a result, because the arithmetic is fixed in code and tested against independent calculations.',
+        'There is no affiliate link in any calculator, and no product recommendation anywhere on the site. That is a deliberate choice: a calculator that earns a commission from one of its answers is a calculator you have to check twice.',
+      ],
+    },
+    {
       h: 'Corrections',
       p: [
         'If a number looks wrong, the useful thing to send is the inputs, the result you expected, and how you worked it out. Corrections are welcome and get fixed at the source, in the shared maths file, so the calculator and its test change together.',
@@ -64,25 +76,34 @@ export const ABOUT = {
 export const CONTACT = {
   title: 'Contact',
   description:
-    'How to reach the person who runs this site, including how to report a wrong result or a broken page.',
+    'How to reach the person who runs this site, how to report a wrong result, and what this site cannot help with.',
   h1: 'Contact',
   sections: [
     {
       h: 'Email',
       p: [
-        'Write to <strong>hello@example.com</strong>. This address is a placeholder that must be replaced with a working inbox before the site is published.',
+        'Write to <a href="mailto:qr.generator.contact@gmail.com">qr.generator.contact@gmail.com</a>. Every message is read by the person who maintains the site, usually within a few days.',
+        'The address is also the one to use for questions about how a calculator works, corrections to a guide, and permission requests for reusing content.',
       ],
     },
     {
       h: 'Reporting a wrong number',
       p: [
-        'Send the calculator name, the exact inputs you entered, the result the page gave you, and the result you expected with the working. With those four things a mistake can be reproduced and fixed quickly.',
+        'Send four things: the name of the calculator, the exact inputs you entered, the result the page gave you, and the result you expected with the working. With those four, a mistake can be reproduced and fixed quickly.',
+        'Arithmetic errors are treated as urgent, because a wrong number on a finance page is worse than a missing feature. If a result is wrong, say so plainly and it will be corrected at the source.',
       ],
     },
     {
-      h: 'What is not handled here',
+      h: 'What this site cannot help with',
       p: [
         'No advice on whether to take a particular loan, buy a particular investment, or how to handle a debt problem. Those questions depend on facts about your situation that a calculator cannot see, and in many countries a licensed adviser is the right person to ask.',
+        'No account support, because there are no accounts. Nothing you enter into a calculator is sent anywhere, so there is nothing stored that could be recovered or deleted.',
+      ],
+    },
+    {
+      h: 'Accessibility and broken pages',
+      p: [
+        'If a page does not work on your device, or a form cannot be completed with a keyboard or a screen reader, that is a bug worth reporting. Include the browser, the device and what happened, and it will be fixed.',
       ],
     },
   ],
@@ -91,44 +112,54 @@ export const CONTACT = {
 export const PRIVACY = {
   title: 'Privacy Policy',
   description:
-    'What this site does and does not collect: no analytics, no cookies, no third-party requests, and every calculation runs in your browser.',
+    'What this site does and does not collect: calculations run in your browser, no accounts, no analytics, and what happens if advertising is enabled.',
   h1: 'Privacy policy',
   updated: '10 December 2026',
   sections: [
     {
       h: 'The short version',
       p: [
-        'This site does not collect personal information. There are no accounts, no cookies set by the site, no analytics, and no advertising or tracking scripts. Everything you type into a calculator stays in your browser and is gone when you close the tab.',
+        'This site does not collect personal information. There are no accounts, no sign-up, no analytics and no tracking scripts of its own. Everything you type into a calculator stays in your browser and is gone when you close the tab.',
+        'The one exception is advertising, if it is enabled. This site intends to carry advertising through Google AdSense, and Google and its partners may set cookies for that purpose. The advertising section below explains what that means and how to control it.',
       ],
     },
     {
       h: 'Calculations',
       p: [
-        'All arithmetic runs locally in your browser using JavaScript files served from this domain. No input you type is transmitted anywhere, and no result is stored. There is no server-side component to send it to.',
+        'All arithmetic runs locally in your browser using JavaScript files served from this domain. No input you type is transmitted anywhere, and no result is stored. There is no server-side component to send it to, and no database behind the calculators.',
       ],
     },
     {
       h: 'Cookies and local storage',
       p: [
-        'The site sets no cookies and writes nothing to local storage or session storage. If that changes, this page will say what is stored and why before the change goes live.',
+        'The site itself sets no cookies and writes nothing to local storage or session storage. It does not remember your inputs between visits.',
+        'If advertising is enabled, Google and its partners may set cookies on your device to serve and measure ads. Those cookies are controlled by Google, not by this site, and you can manage them through the links in the advertising section.',
+      ],
+    },
+    {
+      h: 'Advertising',
+      p: [
+        'This site may display advertising served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites.',
+        'Google’s use of advertising cookies enables it and its partners to serve ads based on your visits to this site and other sites on the internet. You can opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads" rel="nofollow noopener">Google Ads Settings</a>, and you can opt out of some third-party vendors’ use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow noopener">aboutads.info</a>.',
+        'If you are in a region that requires consent for advertising cookies, a consent prompt will appear before any such cookie is set, and declining it will not affect the calculators, which do not depend on advertising at all.',
       ],
     },
     {
       h: 'Third parties',
       p: [
-        'The site loads no fonts, scripts, images or styles from other domains. The typeface is served from this domain, so visiting a page here does not tell any third party that you did.',
+        'Apart from advertising, if it is enabled, the site loads no fonts, scripts, images or styles from other domains. The typeface is served from this domain, so visiting a page here does not tell any third party that you did.',
       ],
     },
     {
       h: 'Server logs',
       p: [
-        'The hosting provider may keep standard access logs, including IP addresses and requested pages, as most web hosts do. Those logs are used for security and reliability, not to build a profile of visitors, and they are outside this site\u2019s control.',
+        'The hosting provider may keep standard access logs, including IP addresses and requested pages, as most web hosts do. Those logs are used for security and reliability, not to build a profile of visitors, and they are outside this site’s control.',
       ],
     },
     {
       h: 'Email',
       p: [
-        'If you send an email to the address on the contact page, the message and your address are kept only as long as needed to answer it. Nothing from an email is added to a mailing list.',
+        'If you send an email to the address on the contact page, the message and your address are kept only as long as needed to answer it. Nothing from an email is added to a mailing list, and the address is not shared.',
       ],
     },
     {
@@ -138,9 +169,15 @@ export const PRIVACY = {
       ],
     },
     {
+      h: 'Your choices',
+      p: [
+        'Because the site collects no personal data of its own, there is no profile to access, correct or delete. For advertising cookies, use the opt-out links above or your browser settings. Blocking cookies does not affect any calculator.',
+      ],
+    },
+    {
       h: 'Changes',
       p: [
-        'If this policy changes, the date at the top of the page changes with it. Material changes will be described here rather than made quietly.',
+        'If this policy changes, the date at the top of the page changes with it. Material changes, such as enabling advertising, will be described here rather than made quietly.',
       ],
     },
   ],
