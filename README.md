@@ -88,10 +88,30 @@ then open http://localhost:8000/.
 
 ## The automated check
 
-`.github/workflows/check.yml` runs on every push to `main` and on every pull request. It runs
-the calculator unit tests, rebuilds the site, fails if the committed pages do not match what the
-build produces, and runs the page checks. A broken calculator, a broken internal link, a page
-missing its metadata or an article outside the 800 to 1,200 word range fails the build.
+Two scripts do the checking, and neither needs a browser or any dependency:
+
+```sh
+node tests/run-tests.mjs   # 97 unit tests for the twelve calculators
+node tests/smoke.mjs       # 2344 page checks over all 33 pages
+```
+
+The smoke test covers metadata lengths, canonical and social tags, every internal link, one `h1`
+per page, the formula, worked example, FAQ and related sections on each calculator, a label for
+every input, article word counts, banned words, placeholders, trackers, and whether `sitemap.xml`
+and `robots.txt` match the files that exist.
+
+To run them automatically on every push, set the Cloudflare Pages build command to:
+
+```sh
+node tests/run-tests.mjs && node build/build.mjs && node tests/smoke.mjs
+```
+
+with the output directory set to `/`. A broken calculator, a broken link, a page missing its
+metadata or an article outside the 800 to 1,200 word range fails the build and the deploy does
+not go out.
+
+(The same three commands work as a GitHub Actions job. Adding one needs a token with the
+`workflow` scope, which the publishing token here does not have.)
 
 ## Notes on the numbers
 
