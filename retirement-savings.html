@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retirement Savings Calculator: Projected Balance</title>
+<meta name="description" content="Project a retirement balance from your age, savings, monthly contributions and expected return. See contributions against growth from returns.">
+<link rel="canonical" href="https://example.com/retirement-savings.html">
+<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F0D" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Finance Calculators">
+<meta property="og:title" content="Retirement Savings Calculator: Projected Balance">
+<meta property="og:description" content="Project a retirement balance from your age, savings, monthly contributions and expected return. See contributions against growth from returns.">
+<meta property="og:url" content="https://example.com/retirement-savings.html">
+<meta property="og:image" content="https://example.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="module" src="/assets/app.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What return should I assume?","acceptedAnswer":{"@type":"Answer","text":"A long-run average for a diversified portfolio, after fees, and then a lower number than you expect. Many planners use 5% to 7% for a mostly-share portfolio before inflation. Over 30 years the difference between 5% and 7% is enormous, so it is worth testing both."}},{"@type":"Question","name":"Should the result be adjusted for inflation?","acceptedAnswer":{"@type":"Answer","text":"Yes, before you use it to plan spending. A balance in future dollars buys less than the same number today. At 3% inflation, prices roughly double in 24 years, so a projection 35 years out is worth about half in today’s money."}},{"@type":"Question","name":"How do I include an employer match?","acceptedAnswer":{"@type":"Answer","text":"Add it to your monthly contribution. If your employer adds 50% of what you put in, a $400 contribution becomes $600. The match is usually the best return available to you, so it belongs in the model."}},{"@type":"Question","name":"Does this tell me how much I can spend in retirement?","acceptedAnswer":{"@type":"Answer","text":"Not directly. It gives the balance at the moment you stop saving. How long it lasts depends on your spending, your investment mix after retirement, inflation, and how long you live. A common starting point is withdrawing 4% a year, adjusted for inflation."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Finance Calculators</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/#calculators" aria-current="page">All calculators</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+<div class="page-head">
+    <h1>Retirement savings calculator</h1>
+    <p class="lede">Projected retirement balance from age, savings, contributions and return.</p>
+  </div>
+
+  <div class="calc-layout">
+    <section class="panel" aria-labelledby="inputs-heading">
+      <h2 class="panel-title" id="inputs-heading">Your numbers</h2>
+      <form data-calc="retirement-savings" novalidate>
+  <div class="field" data-field="currentAge">
+    <label for="currentAge">Current age</label>
+    <div class="input-shell"><input type="number" inputmode="decimal" id="currentAge" name="currentAge" value="30" min="16" max="100" step="1" aria-describedby="currentAge-error"><span class="affix" aria-hidden="true">years</span></div>
+    <p class="field-error" id="currentAge-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="retirementAge">
+    <label for="retirementAge">Retirement age</label>
+    <div class="input-shell"><input type="number" inputmode="decimal" id="retirementAge" name="retirementAge" value="65" min="17" max="100" step="1" aria-describedby="retirementAge-help retirementAge-error"><span class="affix" aria-hidden="true">years</span></div>
+    <p class="field-help" id="retirementAge-help">The age at which contributions stop.</p>
+    <p class="field-error" id="retirementAge-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="currentSavings">
+    <label for="currentSavings">Retirement savings today</label>
+    <div class="input-shell"><span class="affix" aria-hidden="true">$</span><input type="number" inputmode="decimal" id="currentSavings" name="currentSavings" value="25000" min="0" max="100000000" step="100" aria-describedby="currentSavings-help currentSavings-error"></div>
+    <p class="field-help" id="currentSavings-help">What is already set aside for retirement.</p>
+    <p class="field-error" id="currentSavings-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="monthlyContribution">
+    <label for="monthlyContribution">Monthly contribution</label>
+    <div class="input-shell"><span class="affix" aria-hidden="true">$</span><input type="number" inputmode="decimal" id="monthlyContribution" name="monthlyContribution" value="500" min="0" max="100000000" step="100" aria-describedby="monthlyContribution-help monthlyContribution-error"></div>
+    <p class="field-help" id="monthlyContribution-help">Added at the end of each month until retirement.</p>
+    <p class="field-error" id="monthlyContribution-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="annualReturn">
+    <label for="annualReturn">Expected annual return</label>
+    <div class="input-shell"><input type="number" inputmode="decimal" id="annualReturn" name="annualReturn" value="7" min="0" max="30" step="0.01" aria-describedby="annualReturn-help annualReturn-error"><span class="affix" aria-hidden="true">%</span></div>
+    <p class="field-help" id="annualReturn-help">Before inflation and fees.</p>
+    <p class="field-error" id="annualReturn-error" aria-live="polite"></p>
+  </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Calculate</button>
+          <button type="reset" class="btn btn-secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="results" id="result" aria-live="polite" aria-atomic="true" aria-label="Result">
+<div class="result-hero">
+  <p class="result-label">Projected balance at retirement</p>
+  <p class="result-value" data-testid="primary-result">$1,188,181.10</p>
+  <p class="result-sub">At age 65</p>
+</div><dl class="result-rows"><div class="result-row"><dt>Total contributions</dt><dd>$235,000.00</dd></div><div class="result-row"><dt>Growth from returns</dt><dd>$953,181.10</dd></div><div class="result-row"><dt>Years of saving</dt><dd>35.0</dd></div><div class="result-row"><dt>Monthly rate used</dt><dd>0.5833%</dd></div></dl><p class="result-note">The balance is shown in future dollars, before inflation and before any fees or taxes. A steady return is assumed; real markets do not deliver one every year.</p>
+    </section>
+  </div>
+
+  <section class="prose" aria-labelledby="answers-heading">
+    <h2 id="answers-heading">What this calculator answers</h2>
+    <p>This is a compound interest projection with a retirement shape: you save for a fixed number of years, contributions stop at retirement, and the balance at that point is what you have to draw on.</p>
+    <p>It splits the final balance into the money you paid in and the money the market added. On a long horizon the second part is usually larger, which is the argument for starting early and the reason a late start is expensive.</p>
+
+    <h2>The formula</h2>
+    <div class="formula"><code>n = (retirement age − current age) × 12<br>FV = S × (1 + i)^n + C × ((1 + i)^n − 1) ÷ i</code></div>
+    <ul>
+      <li><strong>S</strong>: current retirement savings</li>
+      <li><strong>C</strong>: monthly contribution</li>
+      <li><strong>i</strong>: the expected annual return divided by 12</li>
+      <li><strong>n</strong>: months until retirement</li>
+    </ul>
+    <p>The first term compounds what you already have. The second compounds the stream of monthly contributions, using the future value of an annuity. Together they give the balance at retirement.</p>
+    <p>The convention: the expected return is a nominal annual rate divided by 12, contributions go in at the end of each month, and the return is assumed to arrive evenly. Real returns do not: a run of poor years early in retirement is much harder to recover from than the same average spread evenly.</p>
+
+    <h2>Worked example</h2>
+    <div class="example">
+      <p>Saving $500.00 a month from age 30 to 65, starting with $25,000.00 and earning 7.0% a year, gives a projected balance of <strong>$1,188,181.10</strong>. You contribute $235,000.00 of that; the other $953,181.10 comes from returns.</p>
+      <dl>
+      <dt>Current age</dt><dd>30 years</dd>
+      <dt>Retirement age</dt><dd>65 years</dd>
+      <dt>Retirement savings today</dt><dd>$25,000.00</dd>
+      <dt>Monthly contribution</dt><dd>$500.00</dd>
+      <dt>Expected annual return</dt><dd>7%</dd>
+      </dl>
+    </div>
+
+    <h2>Questions people ask</h2>
+<div class="faq">
+  <details>
+    <summary>What return should I assume?</summary>
+    <p>A long-run average for a diversified portfolio, after fees, and then a lower number than you expect. Many planners use 5% to 7% for a mostly-share portfolio before inflation. Over 30 years the difference between 5% and 7% is enormous, so it is worth testing both.</p>
+  </details>
+  <details>
+    <summary>Should the result be adjusted for inflation?</summary>
+    <p>Yes, before you use it to plan spending. A balance in future dollars buys less than the same number today. At 3% inflation, prices roughly double in 24 years, so a projection 35 years out is worth about half in today’s money.</p>
+  </details>
+  <details>
+    <summary>How do I include an employer match?</summary>
+    <p>Add it to your monthly contribution. If your employer adds 50% of what you put in, a $400 contribution becomes $600. The match is usually the best return available to you, so it belongs in the model.</p>
+  </details>
+  <details>
+    <summary>Does this tell me how much I can spend in retirement?</summary>
+    <p>Not directly. It gives the balance at the moment you stop saving. How long it lasts depends on your spending, your investment mix after retirement, inflation, and how long you live. A common starting point is withdrawing 4% a year, adjusted for inflation.</p>
+  </details>
+</div>
+  </section>
+
+<section class="related" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related calculators</h2>
+  <ul>
+    <li><a href="/compound-interest.html">Compound interest calculator</a></li>
+    <li><a href="/savings-goal.html">Savings goal calculator</a></li>
+    <li><a href="/cagr.html">CAGR calculator</a></li>
+  </ul>
+</section>
+
+<div class="disclaimer">
+  <p><strong>Estimates, not advice.</strong> Results on this page are estimates for planning and are not financial advice. They use the assumptions stated above and ignore anything not entered, including fees, taxes and changes in rates. Check anything that matters against your own agreement or statement.</p>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Finance Calculators. Estimates for planning, not financial advice.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

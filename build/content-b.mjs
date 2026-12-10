@@ -1,0 +1,222 @@
+/* Page content, part 2: early loan payoff, ROI, CAGR, discount. */
+
+import { fmtMoney, fmtNumber, fmtPct, monthsText } from '../assets/format.js';
+
+export const contentInvesting = {
+  'early-loan-payoff': {
+    h1: 'Early loan payoff calculator',
+    title: 'Early Loan Payoff Calculator: Extra Payments',
+    description:
+      'See how much time and interest an extra monthly payment saves on a loan. Compare the payoff date and total interest with and without the extra amount.',
+    summary: 'Months and interest saved by adding a fixed amount to each payment.',
+    related: ['loan-payment', 'mortgage-payment', 'credit-card-payoff'],
+    answers: [
+      'An extra payment works on the loan balance, not on next month\u2019s interest. Every dollar you add above the scheduled payment goes straight to principal, which lowers the balance that interest is charged on, which lowers the interest in every month after that. The effect compounds quietly and adds up.',
+      'This calculator shows the result in the two units that matter: months off the loan and interest not paid. It assumes the extra amount is paid every month until the loan is cleared, and that the lender charges no prepayment penalty.',
+    ],
+    formula: {
+      block: ['New payment = M + E', 'Recalculate the schedule at the new payment until the balance reaches zero'],
+      variables: [
+        ['M', 'the scheduled monthly payment from the loan formula'],
+        ['E', 'the extra amount paid each month'],
+      ],
+      explain: [
+        'There is no closed formula worth using here. The calculator runs the amortization twice: once at the scheduled payment and once at the scheduled payment plus the extra amount. Each month it charges interest on the balance, applies the payment, and reduces the balance by the rest.',
+        'The months saved is the difference between the two payoff lengths, and the interest saved is the difference between the two interest totals. Because the extra payment shortens the loan, part of the saving comes from the payments you no longer make at all.',
+      ],
+    },
+    example: {
+      inputs: { principal: 20000, annualRate: 6.5, years: 5, extraMonthly: 100 },
+      text: (v, d) =>
+        `A $20,000 loan at 6.5% over 5 years has a scheduled payment of ${fmtMoney(
+          d.basePayment
+        )}. Add ${fmtMoney(v.extraMonthly)} a month and it clears in ${fmtNumber(
+          d.monthsWithExtra
+        )} months instead of ${fmtNumber(d.baseMonths)}, saving <strong>${fmtMoney(
+          d.interestSaved
+        )}</strong> in interest and ${monthsText(d.monthsSaved)} of payments.`,
+    },
+    faq: [
+      {
+        q: 'Should the extra go to principal or to next month\u2019s payment?',
+        a: 'Principal. Paying ahead, where the lender just holds the money against a future payment, does not reduce the balance and saves nothing. Tell the lender the extra amount is a principal payment, and check that it is applied that way on the statement.',
+      },
+      {
+        q: 'Are there prepayment penalties?',
+        a: 'Sometimes, especially on fixed-rate mortgages in some countries. A penalty is usually a percentage of the balance or a set number of months of interest. Ask before you start, because a penalty can wipe out the saving shown here.',
+      },
+      {
+        q: 'Is it better to pay extra or invest the money?',
+        a: 'Paying extra earns a guaranteed return equal to the loan rate, tax-free and risk-free. Investing may earn more, with no guarantee. When the loan rate is high, the certain saving usually wins; when the rate is low, the comparison gets closer. This page gives you the saving; the decision also depends on your other savings.',
+      },
+      {
+        q: 'Why do the first extra payments save the most?',
+        a: 'Because the interest saved on a principal payment is charged every month until the original payoff date. A dollar paid early avoids interest for years; the same dollar paid near the end avoids almost none.',
+      },
+    ],
+  },
+
+  roi: {
+    h1: 'ROI calculator',
+    title: 'ROI Calculator: Total and Annualized Return',
+    description:
+      'Calculate return on investment from cost, final value and holding period, with both total return and annualized return so different investments compare fairly.',
+    summary: 'Total return and annualized return from cost, final value and time held.',
+    related: ['cagr', 'compound-interest', 'discount-calculator'],
+    answers: [
+      'Return on investment compares what you put in with what you got out. The total return is simple: profit divided by cost. The annualized return is the same idea adjusted for time, expressed as a yearly rate.',
+      'The annualized figure is the one to use when comparing two investments held for different lengths of time. A 50% total return over ten years and a 50% total return over two years are the same total and very different performance.',
+    ],
+    formula: {
+      block: [
+        'Total return = (final value − cost) ÷ cost × 100',
+        'Annualized return = ((final value ÷ cost)^(1 ÷ years) − 1) × 100',
+      ],
+      variables: [
+        ['cost', 'everything paid to acquire and hold the investment, including fees'],
+        ['final value', 'what it is worth now, or what it sold for'],
+        ['years', 'the holding period, in years'],
+      ],
+      explain: [
+        'The annualized return is the constant yearly rate that would turn the cost into the final value over the holding period if it compounded smoothly. It is the same calculation as CAGR, applied to a single purchase and a single sale.',
+        'Both figures ignore tax and inflation, and both assume no money was added or withdrawn along the way. If you bought in installments or took dividends out, the result is an approximation of the return, not the internal rate of return.',
+      ],
+    },
+    example: {
+      inputs: { cost: 10000, finalValue: 13500, years: 3 },
+      text: (v, d) =>
+        `An investment that cost ${fmtMoney(v.cost)} and is worth ${fmtMoney(
+          v.finalValue
+        )} after ${fmtNumber(v.years, 2)} years has a total return of ${fmtPct(
+          d.totalReturn,
+          1
+        )} and an annualized return of <strong>${fmtPct(
+          d.annualized,
+          2
+        )}</strong>. The profit is ${fmtMoney(d.profit)}.`,
+    },
+    faq: [
+      {
+        q: 'Why is the annualized return lower than the total return?',
+        a: 'Because the total is spread over several years. A 35% total return over three years is about 10.5% a year compounded, not 11.7% a year (35 divided by 3). Dividing by the number of years overstates the yearly rate, which is why compounding has to be built into the calculation.',
+      },
+      {
+        q: 'Should fees be in the cost?',
+        a: 'Yes. Include commissions, platform fees, and any costs of buying or selling. A fee that looks small at the start compounds against you: 2% a year on a 7% return takes close to a third of the growth over twenty years.',
+      },
+      {
+        q: 'What if the investment lost money?',
+        a: 'Enter a final value below the cost. The total return comes out negative and the annualized return is negative too. A total loss, where the final value is zero, gives an annualized return of minus 100%.',
+      },
+      {
+        q: 'Does this handle regular contributions?',
+        a: 'No. It assumes one amount in and one amount out. For monthly deposits use the compound interest calculator, which models contributions and growth separately.',
+      },
+    ],
+  },
+
+  cagr: {
+    h1: 'CAGR calculator',
+    title: 'CAGR Calculator: Compound Annual Growth Rate',
+    description:
+      'Calculate compound annual growth rate from a starting value, an ending value and the number of years. Shows total growth and the multiple gained.',
+    summary: 'The steady yearly rate that turns a starting value into an ending value.',
+    related: ['roi', 'compound-interest', 'retirement-savings'],
+    answers: [
+      'CAGR is the single yearly rate that would take a starting value to an ending value over a given number of years, assuming steady compounding. It smooths out the bumpy path in between and gives you one number to compare against other investments, other companies, or another period.',
+      'It is a description, not a promise. Two investments with the same CAGR can have very different histories, and a CAGR hides every drawdown along the way.',
+    ],
+    formula: {
+      block: ['CAGR = (ending value ÷ starting value)^(1 ÷ years) − 1'],
+      variables: [
+        ['starting value', 'the value at the beginning of the period'],
+        ['ending value', 'the value at the end of the period'],
+        ['years', 'the length of the period in years; fractions are allowed'],
+      ],
+      explain: [
+        'The ratio of ending to starting value is the total multiple. Taking the n-th root of that multiple, where n is the number of years, spreads it evenly across the period. Subtracting one turns the multiple into a growth rate.',
+        'The convention: the period is measured in years and partial years are allowed, so 18 months is 1.5 years. The result is an annual rate compounded once a year.',
+      ],
+    },
+    example: {
+      inputs: { startValue: 10000, endValue: 19000, years: 5 },
+      text: (v, d) =>
+        `A value that goes from ${fmtMoney(v.startValue)} to ${fmtMoney(
+          v.endValue
+        )} in ${fmtNumber(v.years, 2)} years has grown ${fmtPct(
+          d.totalGrowth,
+          1
+        )} in total, which is a CAGR of <strong>${fmtPct(d.cagr, 2)}</strong>. The ending value is ${fmtNumber(
+          d.multiple,
+          2
+        )} times the starting value.`,
+    },
+    faq: [
+      {
+        q: 'What is the difference between CAGR and average annual return?',
+        a: 'An average of yearly returns ignores compounding and overstates the result when returns are volatile. If a fund falls 50% and then rises 50%, the average yearly return is zero while the money is down 25%. CAGR captures what actually happened to the balance.',
+      },
+      {
+        q: 'Can CAGR be negative?',
+        a: 'Yes. If the ending value is below the starting value, the CAGR is negative. That is the steady yearly rate of decline that would produce the same result.',
+      },
+      {
+        q: 'Does CAGR include dividends?',
+        a: 'Only if you include them in the ending value. For a total-return figure, reinvest dividends and use the resulting value. For a share price alone, the CAGR describes the price and nothing else.',
+      },
+      {
+        q: 'Why does a short period give a strange CAGR?',
+        a: 'Compounding annualizes small moves. A 10% gain in one month becomes an annual rate of over 200% when expressed as a CAGR, which is arithmetically correct and practically meaningless. Treat CAGR over periods shorter than a year with care.',
+      },
+    ],
+  },
+
+  'discount-calculator': {
+    h1: 'Discount calculator',
+    title: 'Discount Calculator: Sale Price and Savings',
+    description:
+      'Work out a sale price from an original price and a discount percentage, and see exactly how much the discount saves.',
+    summary: 'Sale price and money saved from an original price and a discount.',
+    related: ['sales-tax-vat', 'roi', 'loan-payment'],
+    answers: [
+      'This calculator turns a percentage discount into the two numbers that matter in a shop: what you pay and what you save. Enter the original price and the discount, and it does the rest.',
+      'It is also useful in reverse: check whether a "was" price in an advertisement is a real discount, or whether a 30% off deal on an inflated original price is worth the trip.',
+    ],
+    formula: {
+      block: ['Amount saved = price × discount ÷ 100', 'Sale price = price − amount saved'],
+      variables: [
+        ['price', 'the original, undiscounted price'],
+        ['discount', 'the percentage taken off'],
+      ],
+      explain: [
+        'A percentage discount is always taken off the original price. The amount saved is the price multiplied by the rate, and the sale price is what remains.',
+        'Discounts applied one after another do not add. A 20% discount followed by a 10% discount is 28% off in total, because the second discount is calculated on the already reduced price, not on the original.',
+      ],
+    },
+    example: {
+      inputs: { price: 120, discountPercent: 25 },
+      text: (v, d) =>
+        `A ${fmtMoney(v.price)} item at ${fmtPct(v.discountPercent, 0)} off costs <strong>${fmtMoney(
+          d.finalPrice
+        )}</strong>, and the discount is worth ${fmtMoney(d.saved)}.`,
+    },
+    faq: [
+      {
+        q: 'How do I combine two discounts?',
+        a: 'Multiply the remaining fractions. With 20% off then 10% off, you pay 0.8 × 0.9 = 0.72 of the original price, which is 28% off. Adding the two rates together gives 30% and overstates the saving.',
+      },
+      {
+        q: 'Does sales tax apply before or after the discount?',
+        a: 'After, in most places. Tax is charged on the price you actually pay. Work out the discounted price first, then add tax with the sales tax calculator.',
+      },
+      {
+        q: 'Is a 50% discount the same as buy one get one free?',
+        a: 'On a single item at the same value, the money is the same. They differ when you would not have bought the second item at all: a discount saves cash, while a free second item gives you something you may not need.',
+      },
+      {
+        q: 'What does "extra 20% off sale prices" mean?',
+        a: 'That the 20% comes off the already reduced price, not the original. A $100 item already marked down 30% to $70 becomes $56, which is 44% off the original, not 50%.',
+      },
+    ],
+  },
+};

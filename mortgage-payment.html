@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage Payment Calculator with Tax and Insurance</title>
+<meta name="description" content="Estimate a monthly mortgage payment with principal, interest, property tax and home insurance broken out. See total interest over the term.">
+<link rel="canonical" href="https://example.com/mortgage-payment.html">
+<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F0D" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Finance Calculators">
+<meta property="og:title" content="Mortgage Payment Calculator with Tax and Insurance">
+<meta property="og:description" content="Estimate a monthly mortgage payment with principal, interest, property tax and home insurance broken out. See total interest over the term.">
+<meta property="og:url" content="https://example.com/mortgage-payment.html">
+<meta property="og:image" content="https://example.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="module" src="/assets/app.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a 15-year mortgage worth the higher payment?","acceptedAnswer":{"@type":"Answer","text":"It depends on what the lower rate buys you against the higher payment. A 15-year loan usually carries a lower rate and always has half as many payments, so total interest falls sharply. The cost is a payment roughly 40% higher than the 30-year version of the same loan. Run both terms here and compare the total interest line."}},{"@type":"Question","name":"What is an escrow account?","acceptedAnswer":{"@type":"Answer","text":"An escrow account is where a lender holds the portion of your payment that covers tax and insurance, then pays those bills when they come due. It smooths two large annual bills into twelve monthly amounts. The money is still yours; it is not a fee."}},{"@type":"Question","name":"Why does the calculator ignore mortgage insurance and HOA dues?","acceptedAnswer":{"@type":"Answer","text":"Because neither is part of the loan and both vary by lender and location. Mortgage insurance is typically required with a small down payment and drops off once you have enough equity. Association dues depend on the property. Add them to the monthly total yourself if they apply to you."}},{"@type":"Question","name":"Does a bigger down payment change the payment?","acceptedAnswer":{"@type":"Answer","text":"Yes, by reducing the amount borrowed. Enter the loan amount after the down payment, not the purchase price. A 20% down payment on a $375,000 house means a $300,000 loan, which is the figure this page expects."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Finance Calculators</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/#calculators" aria-current="page">All calculators</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+<div class="page-head">
+    <h1>Mortgage payment calculator</h1>
+    <p class="lede">Principal and interest, plus property tax and insurance, broken out monthly.</p>
+  </div>
+
+  <div class="calc-layout">
+    <section class="panel" aria-labelledby="inputs-heading">
+      <h2 class="panel-title" id="inputs-heading">Your numbers</h2>
+      <form data-calc="mortgage-payment" novalidate>
+  <div class="field" data-field="principal">
+    <label for="principal">Loan amount</label>
+    <div class="input-shell"><span class="affix" aria-hidden="true">$</span><input type="number" inputmode="decimal" id="principal" name="principal" value="300000" min="1" max="100000000" step="100" aria-describedby="principal-help principal-error"></div>
+    <p class="field-help" id="principal-help">The amount borrowed, after your down payment.</p>
+    <p class="field-error" id="principal-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="annualRate">
+    <label for="annualRate">Annual interest rate</label>
+    <div class="input-shell"><input type="number" inputmode="decimal" id="annualRate" name="annualRate" value="6.5" min="0" max="100" step="0.01" aria-describedby="annualRate-help annualRate-error"><span class="affix" aria-hidden="true">%</span></div>
+    <p class="field-help" id="annualRate-help">The nominal annual rate on the mortgage.</p>
+    <p class="field-error" id="annualRate-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="years">
+    <label for="years">Loan term</label>
+    <div class="input-shell"><input type="number" inputmode="decimal" id="years" name="years" value="30" min="1" max="50" step="1" aria-describedby="years-help years-error"><span class="affix" aria-hidden="true">years</span></div>
+    <p class="field-help" id="years-help">Whole years. The calculator converts this to monthly payments.</p>
+    <p class="field-error" id="years-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="annualTax">
+    <label for="annualTax">Property tax per year</label>
+    <div class="input-shell"><span class="affix" aria-hidden="true">$</span><input type="number" inputmode="decimal" id="annualTax" name="annualTax" value="3600" min="0" max="100000000" step="100" aria-describedby="annualTax-help annualTax-error"></div>
+    <p class="field-help" id="annualTax-help">Optional. Enter 0 if you pay tax separately or rent.</p>
+    <p class="field-error" id="annualTax-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="annualInsurance">
+    <label for="annualInsurance">Home insurance per year</label>
+    <div class="input-shell"><span class="affix" aria-hidden="true">$</span><input type="number" inputmode="decimal" id="annualInsurance" name="annualInsurance" value="1200" min="0" max="100000000" step="100" aria-describedby="annualInsurance-help annualInsurance-error"></div>
+    <p class="field-help" id="annualInsurance-help">Optional. Enter 0 if insurance is not escrowed with the loan.</p>
+    <p class="field-error" id="annualInsurance-error" aria-live="polite"></p>
+  </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Calculate</button>
+          <button type="reset" class="btn btn-secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="results" id="result" aria-live="polite" aria-atomic="true" aria-label="Result">
+<div class="result-hero">
+  <p class="result-label">Total monthly payment</p>
+  <p class="result-value" data-testid="primary-result">$2,296.20</p>
+  <p class="result-sub">360 payments</p>
+</div><dl class="result-rows"><div class="result-row"><dt>Principal and interest</dt><dd>$1,896.20</dd></div><div class="result-row"><dt>Property tax</dt><dd>$300.00</dd></div><div class="result-row"><dt>Home insurance</dt><dd>$100.00</dd></div><div class="result-row"><dt>Loan amount</dt><dd>$300,000.00</dd></div><div class="result-row"><dt>Total interest over the term</dt><dd>$382,633.47</dd></div><div class="result-row"><dt>Total paid over the term</dt><dd>$826,633.47</dd></div></dl><p class="result-note">Tax and insurance are divided by 12 and added to the principal and interest payment. They are not part of the loan balance and do not earn or pay interest.</p>
+    </section>
+  </div>
+
+  <section class="prose" aria-labelledby="answers-heading">
+    <h2 id="answers-heading">What this calculator answers</h2>
+    <p>A mortgage payment is usually four things added together: principal, interest, property tax and home insurance. This calculator shows the whole figure and then breaks it apart, so you can see how much of the payment actually reduces what you owe.</p>
+    <p>It handles the loan itself and the two costs most often paid through an escrow account. It does not include mortgage insurance, homeowners association dues, or maintenance, all of which belong in a household budget but are not part of the loan.</p>
+
+    <h2>The formula</h2>
+    <div class="formula"><code>P&I = P × r / (1 − (1 + r)^−n)<br>Monthly total = P&I + (annual tax ÷ 12) + (annual insurance ÷ 12)</code></div>
+    <ul>
+      <li><strong>P&I</strong>: principal and interest, the part that services the loan</li>
+      <li><strong>P</strong>: the amount borrowed, after the down payment</li>
+      <li><strong>r</strong>: the annual rate divided by 12</li>
+      <li><strong>n</strong>: the term in months</li>
+    </ul>
+    <p>Principal and interest use the same annuity formula as any fixed-rate loan. Tax and insurance are simple divisions: the yearly bill split into twelve equal parts.</p>
+    <p>Tax and insurance are not part of the loan balance. They do not earn interest and paying them early does not reduce the principal. If your lender collects them in escrow, the monthly figure is an estimate that is adjusted when the actual bills arrive.</p>
+
+    <h2>Worked example</h2>
+    <div class="example">
+      <p>A $300,000 mortgage at 6.5% over 30 years costs $1,896.20 a month in principal and interest. Add $300 of property tax and $100 of insurance and the monthly total is <strong>$2,296.20</strong>. Over the full term you pay $382,633.47 in interest, more than the amount borrowed.</p>
+      <dl>
+      <dt>Loan amount</dt><dd>$300,000.00</dd>
+      <dt>Annual interest rate</dt><dd>6.50%</dd>
+      <dt>Loan term</dt><dd>30 years</dd>
+      <dt>Property tax per year</dt><dd>$3,600.00</dd>
+      <dt>Home insurance per year</dt><dd>$1,200.00</dd>
+      </dl>
+    </div>
+
+    <h2>Questions people ask</h2>
+<div class="faq">
+  <details>
+    <summary>Is a 15-year mortgage worth the higher payment?</summary>
+    <p>It depends on what the lower rate buys you against the higher payment. A 15-year loan usually carries a lower rate and always has half as many payments, so total interest falls sharply. The cost is a payment roughly 40% higher than the 30-year version of the same loan. Run both terms here and compare the total interest line.</p>
+  </details>
+  <details>
+    <summary>What is an escrow account?</summary>
+    <p>An escrow account is where a lender holds the portion of your payment that covers tax and insurance, then pays those bills when they come due. It smooths two large annual bills into twelve monthly amounts. The money is still yours; it is not a fee.</p>
+  </details>
+  <details>
+    <summary>Why does the calculator ignore mortgage insurance and HOA dues?</summary>
+    <p>Because neither is part of the loan and both vary by lender and location. Mortgage insurance is typically required with a small down payment and drops off once you have enough equity. Association dues depend on the property. Add them to the monthly total yourself if they apply to you.</p>
+  </details>
+  <details>
+    <summary>Does a bigger down payment change the payment?</summary>
+    <p>Yes, by reducing the amount borrowed. Enter the loan amount after the down payment, not the purchase price. A 20% down payment on a $375,000 house means a $300,000 loan, which is the figure this page expects.</p>
+  </details>
+</div>
+  </section>
+
+<section class="related" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related calculators</h2>
+  <ul>
+    <li><a href="/loan-payment.html">Loan payment calculator</a></li>
+    <li><a href="/early-loan-payoff.html">Early loan payoff calculator</a></li>
+    <li><a href="/loan-comparison.html">Loan comparison calculator</a></li>
+  </ul>
+</section>
+
+<div class="disclaimer">
+  <p><strong>Estimates, not advice.</strong> Results on this page are estimates for planning and are not financial advice. They use the assumptions stated above and ignore anything not entered, including fees, taxes and changes in rates. Check anything that matters against your own agreement or statement.</p>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Finance Calculators. Estimates for planning, not financial advice.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

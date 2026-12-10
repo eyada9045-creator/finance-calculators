@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Early Loan Payoff Calculator: Extra Payments</title>
+<meta name="description" content="See how much time and interest an extra monthly payment saves on a loan. Compare the payoff date and total interest with and without the extra amount.">
+<link rel="canonical" href="https://example.com/early-loan-payoff.html">
+<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F0D" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Finance Calculators">
+<meta property="og:title" content="Early Loan Payoff Calculator: Extra Payments">
+<meta property="og:description" content="See how much time and interest an extra monthly payment saves on a loan. Compare the payoff date and total interest with and without the extra amount.">
+<meta property="og:url" content="https://example.com/early-loan-payoff.html">
+<meta property="og:image" content="https://example.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="module" src="/assets/app.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should the extra go to principal or to next month’s payment?","acceptedAnswer":{"@type":"Answer","text":"Principal. Paying ahead, where the lender just holds the money against a future payment, does not reduce the balance and saves nothing. Tell the lender the extra amount is a principal payment, and check that it is applied that way on the statement."}},{"@type":"Question","name":"Are there prepayment penalties?","acceptedAnswer":{"@type":"Answer","text":"Sometimes, especially on fixed-rate mortgages in some countries. A penalty is usually a percentage of the balance or a set number of months of interest. Ask before you start, because a penalty can wipe out the saving shown here."}},{"@type":"Question","name":"Is it better to pay extra or invest the money?","acceptedAnswer":{"@type":"Answer","text":"Paying extra earns a guaranteed return equal to the loan rate, tax-free and risk-free. Investing may earn more, with no guarantee. When the loan rate is high, the certain saving usually wins; when the rate is low, the comparison gets closer. This page gives you the saving; the decision also depends on your other savings."}},{"@type":"Question","name":"Why do the first extra payments save the most?","acceptedAnswer":{"@type":"Answer","text":"Because the interest saved on a principal payment is charged every month until the original payoff date. A dollar paid early avoids interest for years; the same dollar paid near the end avoids almost none."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Finance Calculators</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/#calculators" aria-current="page">All calculators</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+<div class="page-head">
+    <h1>Early loan payoff calculator</h1>
+    <p class="lede">Months and interest saved by adding a fixed amount to each payment.</p>
+  </div>
+
+  <div class="calc-layout">
+    <section class="panel" aria-labelledby="inputs-heading">
+      <h2 class="panel-title" id="inputs-heading">Your numbers</h2>
+      <form data-calc="early-loan-payoff" novalidate>
+  <div class="field" data-field="principal">
+    <label for="principal">Loan amount</label>
+    <div class="input-shell"><span class="affix" aria-hidden="true">$</span><input type="number" inputmode="decimal" id="principal" name="principal" value="20000" min="1" max="100000000" step="100" aria-describedby="principal-help principal-error"></div>
+    <p class="field-help" id="principal-help">The remaining balance on the loan today.</p>
+    <p class="field-error" id="principal-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="annualRate">
+    <label for="annualRate">Annual interest rate</label>
+    <div class="input-shell"><input type="number" inputmode="decimal" id="annualRate" name="annualRate" value="6.5" min="0" max="100" step="0.01" aria-describedby="annualRate-help annualRate-error"><span class="affix" aria-hidden="true">%</span></div>
+    <p class="field-help" id="annualRate-help">The nominal annual rate on the loan.</p>
+    <p class="field-error" id="annualRate-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="years">
+    <label for="years">Remaining term</label>
+    <div class="input-shell"><input type="number" inputmode="decimal" id="years" name="years" value="5" min="1" max="50" step="1" aria-describedby="years-help years-error"><span class="affix" aria-hidden="true">years</span></div>
+    <p class="field-help" id="years-help">Whole years. The calculator converts this to monthly payments.</p>
+    <p class="field-error" id="years-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="extraMonthly">
+    <label for="extraMonthly">Extra payment each month</label>
+    <div class="input-shell"><span class="affix" aria-hidden="true">$</span><input type="number" inputmode="decimal" id="extraMonthly" name="extraMonthly" value="100" min="0" max="100000000" step="25" aria-describedby="extraMonthly-help extraMonthly-error"></div>
+    <p class="field-help" id="extraMonthly-help">The amount added to every scheduled payment.</p>
+    <p class="field-error" id="extraMonthly-error" aria-live="polite"></p>
+  </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Calculate</button>
+          <button type="reset" class="btn btn-secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="results" id="result" aria-live="polite" aria-atomic="true" aria-label="Result">
+<div class="result-hero">
+  <p class="result-label">Interest saved</p>
+  <p class="result-value" data-testid="primary-result">$823.87</p>
+  <p class="result-sub">1 year 1 month off the loan</p>
+</div><dl class="result-rows"><div class="result-row"><dt>Months to payoff</dt><dd>47 instead of 60</dd></div><div class="result-row"><dt>New payoff date</dt><dd>November 2030</dd></div><div class="result-row"><dt>Payment with the extra amount</dt><dd>$491.32</dd></div><div class="result-row"><dt>Interest with extra payments</dt><dd>$2,655.51</dd></div><div class="result-row"><dt>Interest without extra payments</dt><dd>$3,479.38</dd></div><div class="result-row"><dt>Total paid with extra payments</dt><dd>$22,655.51</dd></div></dl><p class="result-note">The extra amount goes straight to principal, so it also reduces the interest charged in every later month. No prepayment penalty is assumed.</p>
+    </section>
+  </div>
+
+  <section class="prose" aria-labelledby="answers-heading">
+    <h2 id="answers-heading">What this calculator answers</h2>
+    <p>An extra payment works on the loan balance, not on next month’s interest. Every dollar you add above the scheduled payment goes straight to principal, which lowers the balance that interest is charged on, which lowers the interest in every month after that. The effect compounds quietly and adds up.</p>
+    <p>This calculator shows the result in the two units that matter: months off the loan and interest not paid. It assumes the extra amount is paid every month until the loan is cleared, and that the lender charges no prepayment penalty.</p>
+
+    <h2>The formula</h2>
+    <div class="formula"><code>New payment = M + E<br>Recalculate the schedule at the new payment until the balance reaches zero</code></div>
+    <ul>
+      <li><strong>M</strong>: the scheduled monthly payment from the loan formula</li>
+      <li><strong>E</strong>: the extra amount paid each month</li>
+    </ul>
+    <p>There is no closed formula worth using here. The calculator runs the amortization twice: once at the scheduled payment and once at the scheduled payment plus the extra amount. Each month it charges interest on the balance, applies the payment, and reduces the balance by the rest.</p>
+    <p>The months saved is the difference between the two payoff lengths, and the interest saved is the difference between the two interest totals. Because the extra payment shortens the loan, part of the saving comes from the payments you no longer make at all.</p>
+
+    <h2>Worked example</h2>
+    <div class="example">
+      <p>A $20,000 loan at 6.5% over 5 years has a scheduled payment of $391.32. Add $100.00 a month and it clears in 47 months instead of 60, saving <strong>$823.87</strong> in interest and 1 year 1 month of payments.</p>
+      <dl>
+      <dt>Loan amount</dt><dd>$20,000.00</dd>
+      <dt>Annual interest rate</dt><dd>6.50%</dd>
+      <dt>Remaining term</dt><dd>5 years</dd>
+      <dt>Extra payment each month</dt><dd>$100.00</dd>
+      </dl>
+    </div>
+
+    <h2>Questions people ask</h2>
+<div class="faq">
+  <details>
+    <summary>Should the extra go to principal or to next month’s payment?</summary>
+    <p>Principal. Paying ahead, where the lender just holds the money against a future payment, does not reduce the balance and saves nothing. Tell the lender the extra amount is a principal payment, and check that it is applied that way on the statement.</p>
+  </details>
+  <details>
+    <summary>Are there prepayment penalties?</summary>
+    <p>Sometimes, especially on fixed-rate mortgages in some countries. A penalty is usually a percentage of the balance or a set number of months of interest. Ask before you start, because a penalty can wipe out the saving shown here.</p>
+  </details>
+  <details>
+    <summary>Is it better to pay extra or invest the money?</summary>
+    <p>Paying extra earns a guaranteed return equal to the loan rate, tax-free and risk-free. Investing may earn more, with no guarantee. When the loan rate is high, the certain saving usually wins; when the rate is low, the comparison gets closer. This page gives you the saving; the decision also depends on your other savings.</p>
+  </details>
+  <details>
+    <summary>Why do the first extra payments save the most?</summary>
+    <p>Because the interest saved on a principal payment is charged every month until the original payoff date. A dollar paid early avoids interest for years; the same dollar paid near the end avoids almost none.</p>
+  </details>
+</div>
+  </section>
+
+<section class="related" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related calculators</h2>
+  <ul>
+    <li><a href="/loan-payment.html">Loan payment calculator</a></li>
+    <li><a href="/mortgage-payment.html">Mortgage payment calculator</a></li>
+    <li><a href="/credit-card-payoff.html">Credit card payoff calculator</a></li>
+  </ul>
+</section>
+
+<div class="disclaimer">
+  <p><strong>Estimates, not advice.</strong> Results on this page are estimates for planning and are not financial advice. They use the assumptions stated above and ignore anything not entered, including fees, taxes and changes in rates. Check anything that matters against your own agreement or statement.</p>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Finance Calculators. Estimates for planning, not financial advice.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Interest Calculator with Monthly Deposits</title>
+<meta name="description" content="See how a starting balance and monthly deposits grow with compound interest. Choose the compounding frequency and split contributions from interest.">
+<link rel="canonical" href="https://example.com/compound-interest.html">
+<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F0D" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Finance Calculators">
+<meta property="og:title" content="Compound Interest Calculator with Monthly Deposits">
+<meta property="og:description" content="See how a starting balance and monthly deposits grow with compound interest. Choose the compounding frequency and split contributions from interest.">
+<meta property="og:url" content="https://example.com/compound-interest.html">
+<meta property="og:image" content="https://example.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="module" src="/assets/app.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much difference does the compounding frequency make?","acceptedAnswer":{"@type":"Answer","text":"Less than most people expect. On $10,000 at 7% for one year, annual compounding gives $10,700, monthly gives $10,722.90, and daily gives $10,725.01. Frequency matters more over long periods, but the rate and the length of time dominate."}},{"@type":"Question","name":"Should I use the interest rate or the annual return?","acceptedAnswer":{"@type":"Answer","text":"For a savings account or a CD, use the rate the bank quotes. For an investment, use a long-run average return and treat the result as a rough projection, because real returns arrive unevenly: a bad first decade is not repaired by a good one in the same way arithmetic suggests."}},{"@type":"Question","name":"Does this account for tax on the interest?","acceptedAnswer":{"@type":"Answer","text":"No. Interest is usually taxed as it is paid, which slows compounding. To approximate the effect, enter the rate after tax: a 5% rate taxed at 20% behaves close to 4%."}},{"@type":"Question","name":"Why does my bank show a different balance?","acceptedAnswer":{"@type":"Answer","text":"Banks often quote an annual percentage yield, which already includes compounding, and some credit interest daily but pay it monthly. If you enter an APY as the rate and also choose monthly compounding, you will double-count the compounding effect."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Finance Calculators</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/#calculators" aria-current="page">All calculators</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+<div class="page-head">
+    <h1>Compound interest calculator</h1>
+    <p class="lede">Growth of a lump sum plus monthly deposits, at any compounding frequency.</p>
+  </div>
+
+  <div class="calc-layout">
+    <section class="panel" aria-labelledby="inputs-heading">
+      <h2 class="panel-title" id="inputs-heading">Your numbers</h2>
+      <form data-calc="compound-interest" novalidate>
+  <div class="field" data-field="initial">
+    <label for="initial">Starting amount</label>
+    <div class="input-shell"><span class="affix" aria-hidden="true">$</span><input type="number" inputmode="decimal" id="initial" name="initial" value="10000" min="0" max="100000000" step="100" aria-describedby="initial-help initial-error"></div>
+    <p class="field-help" id="initial-help">The balance you begin with.</p>
+    <p class="field-error" id="initial-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="monthlyContribution">
+    <label for="monthlyContribution">Monthly contribution</label>
+    <div class="input-shell"><span class="affix" aria-hidden="true">$</span><input type="number" inputmode="decimal" id="monthlyContribution" name="monthlyContribution" value="500" min="0" max="100000000" step="100" aria-describedby="monthlyContribution-help monthlyContribution-error"></div>
+    <p class="field-help" id="monthlyContribution-help">Added at the end of each month. Enter 0 for a single lump sum.</p>
+    <p class="field-error" id="monthlyContribution-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="annualRate">
+    <label for="annualRate">Annual interest rate</label>
+    <div class="input-shell"><input type="number" inputmode="decimal" id="annualRate" name="annualRate" value="7" min="0" max="100" step="0.01" aria-describedby="annualRate-help annualRate-error"><span class="affix" aria-hidden="true">%</span></div>
+    <p class="field-help" id="annualRate-help">The nominal annual rate before compounding.</p>
+    <p class="field-error" id="annualRate-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="years">
+    <label for="years">Years</label>
+    <div class="input-shell"><input type="number" inputmode="decimal" id="years" name="years" value="10" min="0" max="60" step="1" aria-describedby="years-error"><span class="affix" aria-hidden="true">years</span></div>
+    <p class="field-error" id="years-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="periodsPerYear">
+    <label for="periodsPerYear">Compounding frequency</label>
+    <div class="input-shell">
+      <select id="periodsPerYear" name="periodsPerYear" aria-describedby="periodsPerYear-help periodsPerYear-error"><option value="12" selected>Monthly</option><option value="4">Quarterly</option><option value="1">Annually</option><option value="365">Daily</option></select>
+    </div>
+    <p class="field-help" id="periodsPerYear-help">How often interest is added to the balance.</p>
+    <p class="field-error" id="periodsPerYear-error" aria-live="polite"></p>
+  </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Calculate</button>
+          <button type="reset" class="btn btn-secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="results" id="result" aria-live="polite" aria-atomic="true" aria-label="Result">
+<div class="result-hero">
+  <p class="result-label">Balance at the end</p>
+  <p class="result-value" data-testid="primary-result">$106,639.02</p>
+  <p class="result-sub">After 120 months</p>
+</div><dl class="result-rows"><div class="result-row"><dt>Total contributions</dt><dd>$70,000.00</dd></div><div class="result-row"><dt>Interest earned</dt><dd>$36,639.02</dd></div><div class="result-row"><dt>Effective annual rate</dt><dd>7.23%</dd></div><div class="result-row"><dt>Monthly rate used</dt><dd>0.5833%</dd></div></dl><p class="result-note">Contributions are made at the end of each month. The annual rate is nominal and is compounded at the frequency you chose, so a 7% rate compounded monthly earns slightly more than 7% a year.</p>
+    </section>
+  </div>
+
+  <section class="prose" aria-labelledby="answers-heading">
+    <h2 id="answers-heading">What this calculator answers</h2>
+    <p>Compounding means interest earns interest. The balance grows, the next interest payment is calculated on the larger balance, and the gap between what you put in and what you end up with widens every period. This calculator shows that gap: the contributions you made and the interest earned on top of them.</p>
+    <p>It handles a starting balance plus a fixed monthly deposit, at the compounding frequency you choose. That covers a savings account, a certificate of deposit, or a simple model of an investment account with a steady return.</p>
+
+    <h2>The formula</h2>
+    <div class="formula"><code>i = (1 + rate ÷ m)^(m ÷ 12) − 1<br>FV = P × (1 + i)^n + C × ((1 + i)^n − 1) ÷ i</code></div>
+    <ul>
+      <li><strong>FV</strong>: the balance at the end</li>
+      <li><strong>P</strong>: the starting amount</li>
+      <li><strong>C</strong>: the monthly contribution</li>
+      <li><strong>rate</strong>: the nominal annual rate, as a decimal</li>
+      <li><strong>m</strong>: compounding periods per year: 12 monthly, 4 quarterly, 1 annually, 365 daily</li>
+      <li><strong>i</strong>: the effective monthly rate</li>
+      <li><strong>n</strong>: the number of months</li>
+    </ul>
+    <p>The first term grows the starting balance. The second term is the future value of a series of equal monthly deposits, the same annuity formula used for loan payments, running in the other direction.</p>
+    <p>The convention: the annual rate is nominal and compounds m times a year, so a 7% rate compounded monthly is 0.5833% a month. Deposits go in at the end of each month, which is why the last deposit earns no interest in the final month. When i is zero the second term divides by zero, so the calculator falls back to adding the deposits directly.</p>
+
+    <h2>Worked example</h2>
+    <div class="example">
+      <p>Start with $10,000 and add $500 a month at 7% compounded monthly for 10 years. You contribute $70,000.00 in total and end with <strong>$106,639.02</strong>. The remaining $36,639.02 is interest earned on the balance, and it keeps earning interest itself in every later year.</p>
+      <dl>
+      <dt>Starting amount</dt><dd>$10,000.00</dd>
+      <dt>Monthly contribution</dt><dd>$500.00</dd>
+      <dt>Annual interest rate</dt><dd>7%</dd>
+      <dt>Years</dt><dd>10 years</dd>
+      <dt>Compounding frequency</dt><dd>Monthly</dd>
+      </dl>
+    </div>
+
+    <h2>Questions people ask</h2>
+<div class="faq">
+  <details>
+    <summary>How much difference does the compounding frequency make?</summary>
+    <p>Less than most people expect. On $10,000 at 7% for one year, annual compounding gives $10,700, monthly gives $10,722.90, and daily gives $10,725.01. Frequency matters more over long periods, but the rate and the length of time dominate.</p>
+  </details>
+  <details>
+    <summary>Should I use the interest rate or the annual return?</summary>
+    <p>For a savings account or a CD, use the rate the bank quotes. For an investment, use a long-run average return and treat the result as a rough projection, because real returns arrive unevenly: a bad first decade is not repaired by a good one in the same way arithmetic suggests.</p>
+  </details>
+  <details>
+    <summary>Does this account for tax on the interest?</summary>
+    <p>No. Interest is usually taxed as it is paid, which slows compounding. To approximate the effect, enter the rate after tax: a 5% rate taxed at 20% behaves close to 4%.</p>
+  </details>
+  <details>
+    <summary>Why does my bank show a different balance?</summary>
+    <p>Banks often quote an annual percentage yield, which already includes compounding, and some credit interest daily but pay it monthly. If you enter an APY as the rate and also choose monthly compounding, you will double-count the compounding effect.</p>
+  </details>
+</div>
+  </section>
+
+<section class="related" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related calculators</h2>
+  <ul>
+    <li><a href="/savings-goal.html">Savings goal calculator</a></li>
+    <li><a href="/cagr.html">CAGR calculator</a></li>
+    <li><a href="/retirement-savings.html">Retirement savings calculator</a></li>
+  </ul>
+</section>
+
+<div class="disclaimer">
+  <p><strong>Estimates, not advice.</strong> Results on this page are estimates for planning and are not financial advice. They use the assumptions stated above and ignore anything not entered, including fees, taxes and changes in rates. Check anything that matters against your own agreement or statement.</p>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Finance Calculators. Estimates for planning, not financial advice.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

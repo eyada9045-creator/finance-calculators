@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Tax and VAT Calculator: Add or Extract Tax</title>
+<meta name="description" content="Add sales tax or VAT to a net price, or extract the tax from a gross total. Works for state sales tax, county rates and national VAT.">
+<link rel="canonical" href="https://example.com/sales-tax-vat.html">
+<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F0D" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Finance Calculators">
+<meta property="og:title" content="Sales Tax and VAT Calculator: Add or Extract Tax">
+<meta property="og:description" content="Add sales tax or VAT to a net price, or extract the tax from a gross total. Works for state sales tax, county rates and national VAT.">
+<meta property="og:url" content="https://example.com/sales-tax-vat.html">
+<meta property="og:image" content="https://example.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="module" src="/assets/app.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is the tax not simply the rate times the total?","acceptedAnswer":{"@type":"Answer","text":"Because the rate applies to the pre-tax price, and the total is bigger than that. Taking 8.25% of $108.25 gives $8.93, but the real tax is $8.25. The difference is small on a single purchase and adds up in accounting."}},{"@type":"Question","name":"Is VAT calculated the same way?","acceptedAnswer":{"@type":"Answer","text":"Yes for this purpose. VAT is included in the displayed price in most countries, so extracting it is the common task. The arithmetic is identical: divide the gross by one plus the rate."}},{"@type":"Question","name":"Which rate do I enter where several taxes apply?","acceptedAnswer":{"@type":"Answer","text":"The combined rate, added together. If a city, county and state each charge a percentage of the same sale, the sum is the effective rate. Check the rate for the delivery address, not the shop, when buying online."}},{"@type":"Question","name":"Are all goods taxed at the same rate?","acceptedAnswer":{"@type":"Answer","text":"No. Many places charge reduced rates or nothing at all on food, medicine, or children’s clothing, and some charge extra on specific items such as hotel rooms or fuel. Use the rate that applies to what you are buying."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Finance Calculators</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/#calculators" aria-current="page">All calculators</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+<div class="page-head">
+    <h1>Sales tax and VAT calculator</h1>
+    <p class="lede">Add tax to a net price or pull the tax back out of a gross total.</p>
+  </div>
+
+  <div class="calc-layout">
+    <section class="panel" aria-labelledby="inputs-heading">
+      <h2 class="panel-title" id="inputs-heading">Your numbers</h2>
+      <form data-calc="sales-tax-vat" novalidate>
+  <div class="field" data-field="mode">
+    <label for="mode">What do you have?</label>
+    <div class="input-shell">
+      <select id="mode" name="mode" aria-describedby="mode-help mode-error"><option value="add" selected>A price before tax (add tax)</option><option value="extract">A total that includes tax (extract tax)</option></select>
+    </div>
+    <p class="field-help" id="mode-help">Adding tax turns a net price into a gross price. Extracting tax works backwards from a gross price.</p>
+    <p class="field-error" id="mode-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="amount">
+    <label for="amount">Amount</label>
+    <div class="input-shell"><span class="affix" aria-hidden="true">$</span><input type="number" inputmode="decimal" id="amount" name="amount" value="100" min="0" max="100000000" step="1" aria-describedby="amount-help amount-error"></div>
+    <p class="field-help" id="amount-help">The number you already know: net price, or the total with tax.</p>
+    <p class="field-error" id="amount-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="ratePercent">
+    <label for="ratePercent">Tax rate</label>
+    <div class="input-shell"><input type="number" inputmode="decimal" id="ratePercent" name="ratePercent" value="8.25" min="0" max="100" step="0.01" aria-describedby="ratePercent-help ratePercent-error"><span class="affix" aria-hidden="true">%</span></div>
+    <p class="field-help" id="ratePercent-help">Your state, county or national rate.</p>
+    <p class="field-error" id="ratePercent-error" aria-live="polite"></p>
+  </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Calculate</button>
+          <button type="reset" class="btn btn-secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="results" id="result" aria-live="polite" aria-atomic="true" aria-label="Result">
+<div class="result-hero">
+  <p class="result-label">Total with tax</p>
+  <p class="result-value" data-testid="primary-result">$108.25</p>
+  <p class="result-sub">Tax added: $8.25</p>
+</div><dl class="result-rows"><div class="result-row"><dt>Price before tax</dt><dd>$100.00</dd></div><div class="result-row"><dt>Tax</dt><dd>$8.25</dd></div><div class="result-row"><dt>Total with tax</dt><dd>$108.25</dd></div><div class="result-row"><dt>Tax rate</dt><dd>8.25%</dd></div></dl><p class="result-note">Extracting tax divides the total by one plus the rate, because the tax was charged on the pre-tax price. Taking the rate off the total instead would overstate the tax: at 8.25%, a $108.25 total contains $8.25 of tax, not $8.93.</p>
+    </section>
+  </div>
+
+  <section class="prose" aria-labelledby="answers-heading">
+    <h2 id="answers-heading">What this calculator answers</h2>
+    <p>Taxes on a price run in two directions. If you know the price before tax, you add the rate to reach the total. If you only know the total, you have to work backwards to find the price and the tax inside it.</p>
+    <p>The second direction is where most people go wrong. Multiplying a gross total by the rate overstates the tax, because the tax was charged on the smaller, pre-tax amount. This calculator does the division properly.</p>
+
+    <h2>The formula</h2>
+    <div class="formula"><code>Adding tax: total = net × (1 + rate)<br>Extracting tax: net = total ÷ (1 + rate)<br>Tax = total − net</code></div>
+    <ul>
+      <li><strong>net</strong>: the price before tax</li>
+      <li><strong>total</strong>: the price after tax</li>
+      <li><strong>rate</strong>: the tax rate as a decimal, so 8.25% becomes 0.0825</li>
+    </ul>
+    <p>Adding tax is multiplication: the net price plus the rate applied to it. Extracting tax is the inverse operation, so it divides instead of multiplying. Both operations use the same rate; only the direction changes.</p>
+    <p>The convention: a single combined rate. Where a sale is taxed by more than one authority, add the rates together first, because each is charged on the same net price. A 6% state rate plus a 2.25% county rate is 8.25% in total.</p>
+
+    <h2>Worked example</h2>
+    <div class="example">
+      <p>A $100.00 item with 8.25% tax comes to <strong>$108.25</strong>, of which $8.25 is tax. Working backwards, that same $108.25 total contains $8.25 of tax and $100.00 of goods, not $8.93 of tax.</p>
+      <dl>
+      <dt>What do you have?</dt><dd>A price before tax (add tax)</dd>
+      <dt>Amount</dt><dd>$100.00</dd>
+      <dt>Tax rate</dt><dd>8.25%</dd>
+      </dl>
+    </div>
+
+    <h2>Questions people ask</h2>
+<div class="faq">
+  <details>
+    <summary>Why is the tax not simply the rate times the total?</summary>
+    <p>Because the rate applies to the pre-tax price, and the total is bigger than that. Taking 8.25% of $108.25 gives $8.93, but the real tax is $8.25. The difference is small on a single purchase and adds up in accounting.</p>
+  </details>
+  <details>
+    <summary>Is VAT calculated the same way?</summary>
+    <p>Yes for this purpose. VAT is included in the displayed price in most countries, so extracting it is the common task. The arithmetic is identical: divide the gross by one plus the rate.</p>
+  </details>
+  <details>
+    <summary>Which rate do I enter where several taxes apply?</summary>
+    <p>The combined rate, added together. If a city, county and state each charge a percentage of the same sale, the sum is the effective rate. Check the rate for the delivery address, not the shop, when buying online.</p>
+  </details>
+  <details>
+    <summary>Are all goods taxed at the same rate?</summary>
+    <p>No. Many places charge reduced rates or nothing at all on food, medicine, or children’s clothing, and some charge extra on specific items such as hotel rooms or fuel. Use the rate that applies to what you are buying.</p>
+  </details>
+</div>
+  </section>
+
+<section class="related" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related calculators</h2>
+  <ul>
+    <li><a href="/discount-calculator.html">Discount calculator</a></li>
+    <li><a href="/loan-payment.html">Loan payment calculator</a></li>
+    <li><a href="/roi.html">ROI calculator</a></li>
+  </ul>
+</section>
+
+<div class="disclaimer">
+  <p><strong>Estimates, not advice.</strong> Results on this page are estimates for planning and are not financial advice. They use the assumptions stated above and ignore anything not entered, including fees, taxes and changes in rates. Check anything that matters against your own agreement or statement.</p>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Finance Calculators. Estimates for planning, not financial advice.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

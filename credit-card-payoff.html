@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit Card Payoff Calculator: Months and Interest</title>
+<meta name="description" content="See how long a card balance takes to clear at a fixed monthly payment, the interest it costs, and what a higher payment saves.">
+<link rel="canonical" href="https://example.com/credit-card-payoff.html">
+<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F0D" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Finance Calculators">
+<meta property="og:title" content="Credit Card Payoff Calculator: Months and Interest">
+<meta property="og:description" content="See how long a card balance takes to clear at a fixed monthly payment, the interest it costs, and what a higher payment saves.">
+<meta property="og:url" content="https://example.com/credit-card-payoff.html">
+<meta property="og:image" content="https://example.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="module" src="/assets/app.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do minimum payments take so long?","acceptedAnswer":{"@type":"Answer","text":"Because the minimum is often a small percentage of the balance, close to the monthly interest. On a $5,000 balance at 22.9%, the interest alone is about $95 a month. A minimum payment near that leaves almost nothing for principal, so the balance barely moves."}},{"@type":"Question","name":"Does the order of payments matter?","acceptedAnswer":{"@type":"Answer","text":"If you have several cards, pay the highest rate first while keeping the others current. That minimizes total interest. The alternative, paying the smallest balance first, costs more but clears cards faster, which some people find easier to sustain."}},{"@type":"Question","name":"What about a 0% introductory rate?","acceptedAnswer":{"@type":"Answer","text":"Enter the rate that applies once the introductory period ends, because that is when most of the balance will be repaid. A 0% offer helps only if you clear the balance before the rate rises."}},{"@type":"Question","name":"Is a balance transfer worth it?","acceptedAnswer":{"@type":"Answer","text":"Often, if the transfer fee is low and you can clear the balance before the promotional rate ends. A typical 3% fee on $5,000 is $150, which is less than a few months of interest at 22.9%. The risk is that the balance is still there when the higher rate returns."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Finance Calculators</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/#calculators" aria-current="page">All calculators</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+<div class="page-head">
+    <h1>Credit card payoff calculator</h1>
+    <p class="lede">Months to clear a card balance, the interest cost, and what paying more saves.</p>
+  </div>
+
+  <div class="calc-layout">
+    <section class="panel" aria-labelledby="inputs-heading">
+      <h2 class="panel-title" id="inputs-heading">Your numbers</h2>
+      <form data-calc="credit-card-payoff" novalidate>
+  <div class="field" data-field="balance">
+    <label for="balance">Card balance</label>
+    <div class="input-shell"><span class="affix" aria-hidden="true">$</span><input type="number" inputmode="decimal" id="balance" name="balance" value="5000" min="1" max="100000000" step="100" aria-describedby="balance-help balance-error"></div>
+    <p class="field-help" id="balance-help">The current balance you want to clear.</p>
+    <p class="field-error" id="balance-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="apr">
+    <label for="apr">Annual percentage rate (APR)</label>
+    <div class="input-shell"><input type="number" inputmode="decimal" id="apr" name="apr" value="22.9" min="0" max="100" step="0.01" aria-describedby="apr-help apr-error"><span class="affix" aria-hidden="true">%</span></div>
+    <p class="field-help" id="apr-help">The APR on the card, as a percentage.</p>
+    <p class="field-error" id="apr-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="payment">
+    <label for="payment">Fixed monthly payment</label>
+    <div class="input-shell"><span class="affix" aria-hidden="true">$</span><input type="number" inputmode="decimal" id="payment" name="payment" value="150" min="1" max="100000000" step="100" aria-describedby="payment-help payment-error"></div>
+    <p class="field-help" id="payment-help">The amount you will pay every month until the balance is zero.</p>
+    <p class="field-error" id="payment-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="higherPayment">
+    <label for="higherPayment">Higher monthly payment to compare</label>
+    <div class="input-shell"><span class="affix" aria-hidden="true">$</span><input type="number" inputmode="decimal" id="higherPayment" name="higherPayment" value="250" min="1" max="100000000" step="100" aria-describedby="higherPayment-help higherPayment-error"></div>
+    <p class="field-help" id="higherPayment-help">Used to show what paying more each month saves.</p>
+    <p class="field-error" id="higherPayment-error" aria-live="polite"></p>
+  </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Calculate</button>
+          <button type="reset" class="btn btn-secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="results" id="result" aria-live="polite" aria-atomic="true" aria-label="Result">
+<div class="result-hero">
+  <p class="result-label">Months to clear the balance</p>
+  <p class="result-value" data-testid="primary-result">4 years 6 months</p>
+  <p class="result-sub">Paying $150.00 a month</p>
+</div><dl class="result-rows"><div class="result-row"><dt>Total interest</dt><dd>$3,021.92</dd></div><div class="result-row"><dt>Total paid</dt><dd>$8,021.92</dd></div><div class="result-row"><dt>Debt-free in</dt><dd>June 2031</dd></div><div class="result-row"><dt>At $250.00 a month</dt><dd>2 years 2 months</dd></div><div class="result-row"><dt>Interest saved by paying more</dt><dd>$1,663.70</dd></div><div class="result-row"><dt>Months saved by paying more</dt><dd>2 years 4 months</dd></div></dl><p class="result-note">Interest is charged monthly at one twelfth of the APR on the balance, and no new purchases are added. A card that adds new spending will take longer.</p>
+    </section>
+  </div>
+
+  <section class="prose" aria-labelledby="answers-heading">
+    <h2 id="answers-heading">What this calculator answers</h2>
+    <p>Card debt is the most expensive common debt, and the minimum payment is designed to keep it that way. This calculator shows how long a balance lasts at a fixed payment, how much interest it collects on the way, and what a larger payment would save.</p>
+    <p>It assumes you stop adding new purchases, which is the assumption that matters most. A card that is still being used will outrun almost any payment plan.</p>
+
+    <h2>The formula</h2>
+    <div class="formula"><code>Months = −ln(1 − (B × i ÷ P)) ÷ ln(1 + i)<br>Total interest = (P × months) − B</code></div>
+    <ul>
+      <li><strong>B</strong>: the card balance</li>
+      <li><strong>i</strong>: the monthly rate: the APR divided by 12</li>
+      <li><strong>P</strong>: the fixed monthly payment</li>
+    </ul>
+    <p>Each month the card charges interest on the balance, then your payment reduces it. The formula above is the closed form of that loop. The calculator runs the loop month by month instead, which handles the final partial payment and matches what a statement shows.</p>
+    <p>The convention: the APR is divided by 12 to get the monthly rate, interest is charged before the payment is applied, and no new spending is added. A payment that does not exceed the monthly interest leaves the balance frozen or rising, and the calculator says so instead of returning a number.</p>
+
+    <h2>Worked example</h2>
+    <div class="example">
+      <p>A $5,000.00 balance at 22.90% APR with $150.00 a month takes <strong>4 years 6 months</strong> and costs $3,021.92 in interest. Paying $250.00 instead clears it in 2 years 2 months and saves $1,663.70.</p>
+      <dl>
+      <dt>Card balance</dt><dd>$5,000.00</dd>
+      <dt>Annual percentage rate (APR)</dt><dd>22.90%</dd>
+      <dt>Fixed monthly payment</dt><dd>$150.00</dd>
+      <dt>Higher monthly payment to compare</dt><dd>$250.00</dd>
+      </dl>
+    </div>
+
+    <h2>Questions people ask</h2>
+<div class="faq">
+  <details>
+    <summary>Why do minimum payments take so long?</summary>
+    <p>Because the minimum is often a small percentage of the balance, close to the monthly interest. On a $5,000 balance at 22.9%, the interest alone is about $95 a month. A minimum payment near that leaves almost nothing for principal, so the balance barely moves.</p>
+  </details>
+  <details>
+    <summary>Does the order of payments matter?</summary>
+    <p>If you have several cards, pay the highest rate first while keeping the others current. That minimizes total interest. The alternative, paying the smallest balance first, costs more but clears cards faster, which some people find easier to sustain.</p>
+  </details>
+  <details>
+    <summary>What about a 0% introductory rate?</summary>
+    <p>Enter the rate that applies once the introductory period ends, because that is when most of the balance will be repaid. A 0% offer helps only if you clear the balance before the rate rises.</p>
+  </details>
+  <details>
+    <summary>Is a balance transfer worth it?</summary>
+    <p>Often, if the transfer fee is low and you can clear the balance before the promotional rate ends. A typical 3% fee on $5,000 is $150, which is less than a few months of interest at 22.9%. The risk is that the balance is still there when the higher rate returns.</p>
+  </details>
+</div>
+  </section>
+
+<section class="related" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related calculators</h2>
+  <ul>
+    <li><a href="/loan-payment.html">Loan payment calculator</a></li>
+    <li><a href="/early-loan-payoff.html">Early loan payoff calculator</a></li>
+    <li><a href="/savings-goal.html">Savings goal calculator</a></li>
+  </ul>
+</section>
+
+<div class="disclaimer">
+  <p><strong>Estimates, not advice.</strong> Results on this page are estimates for planning and are not financial advice. They use the assumptions stated above and ignore anything not entered, including fees, taxes and changes in rates. Check anything that matters against your own agreement or statement.</p>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Finance Calculators. Estimates for planning, not financial advice.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

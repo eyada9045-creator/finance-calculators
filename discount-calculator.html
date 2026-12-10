@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discount Calculator: Sale Price and Savings</title>
+<meta name="description" content="Work out a sale price from an original price and a discount percentage, and see exactly how much the discount saves.">
+<link rel="canonical" href="https://example.com/discount-calculator.html">
+<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F0D" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Finance Calculators">
+<meta property="og:title" content="Discount Calculator: Sale Price and Savings">
+<meta property="og:description" content="Work out a sale price from an original price and a discount percentage, and see exactly how much the discount saves.">
+<meta property="og:url" content="https://example.com/discount-calculator.html">
+<meta property="og:image" content="https://example.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="module" src="/assets/app.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I combine two discounts?","acceptedAnswer":{"@type":"Answer","text":"Multiply the remaining fractions. With 20% off then 10% off, you pay 0.8 × 0.9 = 0.72 of the original price, which is 28% off. Adding the two rates together gives 30% and overstates the saving."}},{"@type":"Question","name":"Does sales tax apply before or after the discount?","acceptedAnswer":{"@type":"Answer","text":"After, in most places. Tax is charged on the price you actually pay. Work out the discounted price first, then add tax with the sales tax calculator."}},{"@type":"Question","name":"Is a 50% discount the same as buy one get one free?","acceptedAnswer":{"@type":"Answer","text":"On a single item at the same value, the money is the same. They differ when you would not have bought the second item at all: a discount saves cash, while a free second item gives you something you may not need."}},{"@type":"Question","name":"What does \"extra 20% off sale prices\" mean?","acceptedAnswer":{"@type":"Answer","text":"That the 20% comes off the already reduced price, not the original. A $100 item already marked down 30% to $70 becomes $56, which is 44% off the original, not 50%."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Finance Calculators</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/#calculators" aria-current="page">All calculators</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+<div class="page-head">
+    <h1>Discount calculator</h1>
+    <p class="lede">Sale price and money saved from an original price and a discount.</p>
+  </div>
+
+  <div class="calc-layout">
+    <section class="panel" aria-labelledby="inputs-heading">
+      <h2 class="panel-title" id="inputs-heading">Your numbers</h2>
+      <form data-calc="discount-calculator" novalidate>
+  <div class="field" data-field="price">
+    <label for="price">Original price</label>
+    <div class="input-shell"><span class="affix" aria-hidden="true">$</span><input type="number" inputmode="decimal" id="price" name="price" value="120" min="0" max="100000000" step="1" aria-describedby="price-help price-error"></div>
+    <p class="field-help" id="price-help">The price before the discount.</p>
+    <p class="field-error" id="price-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="discountPercent">
+    <label for="discountPercent">Discount</label>
+    <div class="input-shell"><input type="number" inputmode="decimal" id="discountPercent" name="discountPercent" value="25" min="0" max="100" step="0.1" aria-describedby="discountPercent-help discountPercent-error"><span class="affix" aria-hidden="true">%</span></div>
+    <p class="field-help" id="discountPercent-help">The percentage taken off the original price.</p>
+    <p class="field-error" id="discountPercent-error" aria-live="polite"></p>
+  </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Calculate</button>
+          <button type="reset" class="btn btn-secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="results" id="result" aria-live="polite" aria-atomic="true" aria-label="Result">
+<div class="result-hero">
+  <p class="result-label">Sale price</p>
+  <p class="result-value" data-testid="primary-result">$90.00</p>
+  <p class="result-sub">25.0% off $120.00</p>
+</div><dl class="result-rows"><div class="result-row"><dt>Amount saved</dt><dd>$30.00</dd></div><div class="result-row"><dt>Original price</dt><dd>$120.00</dd></div><div class="result-row"><dt>You pay</dt><dd>75.0% of the original price</dd></div></dl><p class="result-note">A discount of this kind is taken off the original price. Two discounts applied one after the other do not add up: 20% then 10% is 28% off, not 30%.</p>
+    </section>
+  </div>
+
+  <section class="prose" aria-labelledby="answers-heading">
+    <h2 id="answers-heading">What this calculator answers</h2>
+    <p>This calculator turns a percentage discount into the two numbers that matter in a shop: what you pay and what you save. Enter the original price and the discount, and it does the rest.</p>
+    <p>It is also useful in reverse: check whether a "was" price in an advertisement is a real discount, or whether a 30% off deal on an inflated original price is worth the trip.</p>
+
+    <h2>The formula</h2>
+    <div class="formula"><code>Amount saved = price × discount ÷ 100<br>Sale price = price − amount saved</code></div>
+    <ul>
+      <li><strong>price</strong>: the original, undiscounted price</li>
+      <li><strong>discount</strong>: the percentage taken off</li>
+    </ul>
+    <p>A percentage discount is always taken off the original price. The amount saved is the price multiplied by the rate, and the sale price is what remains.</p>
+    <p>Discounts applied one after another do not add. A 20% discount followed by a 10% discount is 28% off in total, because the second discount is calculated on the already reduced price, not on the original.</p>
+
+    <h2>Worked example</h2>
+    <div class="example">
+      <p>A $120.00 item at 25% off costs <strong>$90.00</strong>, and the discount is worth $30.00.</p>
+      <dl>
+      <dt>Original price</dt><dd>$120.00</dd>
+      <dt>Discount</dt><dd>25%</dd>
+      </dl>
+    </div>
+
+    <h2>Questions people ask</h2>
+<div class="faq">
+  <details>
+    <summary>How do I combine two discounts?</summary>
+    <p>Multiply the remaining fractions. With 20% off then 10% off, you pay 0.8 × 0.9 = 0.72 of the original price, which is 28% off. Adding the two rates together gives 30% and overstates the saving.</p>
+  </details>
+  <details>
+    <summary>Does sales tax apply before or after the discount?</summary>
+    <p>After, in most places. Tax is charged on the price you actually pay. Work out the discounted price first, then add tax with the sales tax calculator.</p>
+  </details>
+  <details>
+    <summary>Is a 50% discount the same as buy one get one free?</summary>
+    <p>On a single item at the same value, the money is the same. They differ when you would not have bought the second item at all: a discount saves cash, while a free second item gives you something you may not need.</p>
+  </details>
+  <details>
+    <summary>What does "extra 20% off sale prices" mean?</summary>
+    <p>That the 20% comes off the already reduced price, not the original. A $100 item already marked down 30% to $70 becomes $56, which is 44% off the original, not 50%.</p>
+  </details>
+</div>
+  </section>
+
+<section class="related" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related calculators</h2>
+  <ul>
+    <li><a href="/sales-tax-vat.html">Sales tax and VAT calculator</a></li>
+    <li><a href="/roi.html">ROI calculator</a></li>
+    <li><a href="/loan-payment.html">Loan payment calculator</a></li>
+  </ul>
+</section>
+
+<div class="disclaimer">
+  <p><strong>Estimates, not advice.</strong> Results on this page are estimates for planning and are not financial advice. They use the assumptions stated above and ignore anything not entered, including fees, taxes and changes in rates. Check anything that matters against your own agreement or statement.</p>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Finance Calculators. Estimates for planning, not financial advice.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

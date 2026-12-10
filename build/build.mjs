@@ -1,0 +1,408 @@
+/* Static site generator. Writes the finished HTML, sitemap and robots file.
+   Run from the site root: node build/build.mjs
+   The output is plain HTML; nothing here ships to the browser. */
+
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+
+import { CALCS } from '../assets/calculators.js';
+import { fmtMoney, fmtNumber, fmtPct } from '../assets/format.js';
+import { contentLoans } from './content-a.mjs';
+import { contentInvesting } from './content-b.mjs';
+import { contentBorrowing } from './content-c.mjs';
+import { ABOUT, CONTACT, HOME, NOT_FOUND, PRIVACY, SITE, TERMS } from './site.mjs';
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const CONTENT = { ...contentLoans, ...contentInvesting, ...contentBorrowing };
+
+const esc = (value) =>
+  String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+const absolute = (path) => `${SITE.url}${path}`;
+
+const ORDER = [
+  'loan-payment',
+  'mortgage-payment',
+  'compound-interest',
+  'savings-goal',
+  'early-loan-payoff',
+  'roi',
+  'cagr',
+  'discount-calculator',
+  'sales-tax-vat',
+  'loan-comparison',
+  'credit-card-payoff',
+  'retirement-savings',
+];
+
+/* ------------------------------------------------------------------ layout */
+
+function layout({ title, description, path, body, active = '', jsonld = null }) {
+  const canonical = absolute(path);
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${canonical}">
+<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F0D" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(SITE.name)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${canonical}">
+<meta property="og:image" content="${absolute('/assets/og-image.png')}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="module" src="/assets/app.js"></script>
+${jsonld ? `<script type="application/ld+json">${jsonld}</script>` : ''}
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>${esc(SITE.name)}</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/"${active === 'home' ? ' aria-current="page"' : ''}>Home</a>
+      <a href="/#calculators"${active === 'calculators' ? ' aria-current="page"' : ''}>All calculators</a>
+      <a href="/about.html"${active === 'about' ? ' aria-current="page"' : ''}>About</a>
+      <a href="/contact.html"${active === 'contact' ? ' aria-current="page"' : ''}>Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+${body}
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; ${SITE.year} ${esc(SITE.name)}. Estimates for planning, not financial advice.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
+`;
+}
+
+/* ------------------------------------------------------------------ fields */
+
+function renderField(field) {
+  const id = field.id;
+  const describedBy = [field.help ? `${id}-help` : null, `${id}-error`].filter(Boolean).join(' ');
+  const help = field.help
+    ? `\n    <p class="field-help" id="${id}-help">${field.help}</p>`
+    : '';
+  const error = `\n    <p class="field-error" id="${id}-error" aria-live="polite"></p>`;
+
+  if (field.type === 'select') {
+    const options = field.options
+      .map(
+        (option) =>
+          `<option value="${esc(option.value)}"${option.value === field.default ? ' selected' : ''}>${esc(
+            option.label
+          )}</option>`
+      )
+      .join('');
+    return `  <div class="field" data-field="${id}">
+    <label for="${id}">${esc(field.label)}</label>
+    <div class="input-shell">
+      <select id="${id}" name="${id}" aria-describedby="${describedBy}">${options}</select>
+    </div>${help}${error}
+  </div>`;
+  }
+
+  const attrs = [
+    'type="number"',
+    'inputmode="decimal"',
+    `id="${id}"`,
+    `name="${id}"`,
+    `value="${field.default}"`,
+  ];
+  if (field.min !== undefined) attrs.push(`min="${field.min}"`);
+  if (field.max !== undefined) attrs.push(`max="${field.max}"`);
+  if (field.step !== undefined) attrs.push(`step="${field.step}"`);
+  attrs.push(`aria-describedby="${describedBy}"`);
+
+  const prefix = field.prefix ? `<span class="affix" aria-hidden="true">${esc(field.prefix)}</span>` : '';
+  const suffix = field.suffix ? `<span class="affix" aria-hidden="true">${esc(field.suffix)}</span>` : '';
+
+  return `  <div class="field" data-field="${id}">
+    <label for="${id}">${esc(field.label)}</label>
+    <div class="input-shell">${prefix}<input ${attrs.join(' ')}>${suffix}</div>${help}${error}
+  </div>`;
+}
+
+function formatValue(field, value) {
+  if (field.type === 'select') {
+    const option = field.options.find((item) => item.value === String(value));
+    return option ? option.label : String(value);
+  }
+  if (field.prefix === '$') return fmtMoney(value);
+  if (field.suffix === '%') return fmtPct(value, Number.isInteger(value) ? 0 : 2);
+  if (field.suffix === 'years') return `${fmtNumber(value, Number.isInteger(value) ? 0 : 1)} years`;
+  if (field.suffix === 'months') return `${fmtNumber(value)} months`;
+  return fmtNumber(value);
+}
+
+const defaultValues = (fields) =>
+  Object.fromEntries(fields.map((field) => [field.id, field.default]));
+
+/* -------------------------------------------------------------- page parts */
+
+const disclaimer = `<div class="disclaimer">
+  <p><strong>Estimates, not advice.</strong> Results on this page are estimates for planning and are not financial advice. They use the assumptions stated above and ignore anything not entered, including fees, taxes and changes in rates. Check anything that matters against your own agreement or statement.</p>
+</div>`;
+
+function faqBlock(faq) {
+  return `<div class="faq">
+${faq
+  .map((item) => `  <details>
+    <summary>${item.q}</summary>
+    <p>${item.a}</p>
+  </details>`)
+  .join('\n')}
+</div>`;
+}
+
+function relatedBlock(slugs) {
+  return `<section class="related" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related calculators</h2>
+  <ul>
+${slugs
+  .map((slug) => `    <li><a href="/${slug}.html">${esc(CONTENT[slug].h1)}</a></li>`)
+  .join('\n')}
+  </ul>
+</section>`;
+}
+
+function calculatorPage(slug) {
+  const calc = CALCS[slug];
+  const content = CONTENT[slug];
+  const initial = calc.render(defaultValues(calc.fields), calc.compute(defaultValues(calc.fields)));
+  const exampleData = calc.compute(content.example.inputs);
+  const exampleNarrative = content.example.text(content.example.inputs, exampleData);
+
+  const exampleInputs = calc.fields
+    .map((field) => {
+      const value = content.example.inputs[field.id];
+      return `      <dt>${esc(field.label)}</dt><dd>${formatValue(field, value)}</dd>`;
+    })
+    .join('\n');
+
+  const body = `<div class="page-head">
+    <h1>${esc(content.h1)}</h1>
+    <p class="lede">${esc(content.summary)}</p>
+  </div>
+
+  <div class="calc-layout">
+    <section class="panel" aria-labelledby="inputs-heading">
+      <h2 class="panel-title" id="inputs-heading">Your numbers</h2>
+      <form data-calc="${slug}" novalidate>
+${calc.fields.map(renderField).join('\n')}
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Calculate</button>
+          <button type="reset" class="btn btn-secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="results" id="result" aria-live="polite" aria-atomic="true" aria-label="Result">
+${initial}
+    </section>
+  </div>
+
+  <section class="prose" aria-labelledby="answers-heading">
+    <h2 id="answers-heading">What this calculator answers</h2>
+${content.answers.map((paragraph) => `    <p>${paragraph}</p>`).join('\n')}
+
+    <h2>The formula</h2>
+    <div class="formula"><code>${content.formula.block.join('<br>')}</code></div>
+    <ul>
+${content.formula.variables.map(([symbol, meaning]) => `      <li><strong>${symbol}</strong>: ${meaning}</li>`).join('\n')}
+    </ul>
+${content.formula.explain.map((paragraph) => `    <p>${paragraph}</p>`).join('\n')}
+
+    <h2>Worked example</h2>
+    <div class="example">
+      <p>${exampleNarrative}</p>
+      <dl>
+${exampleInputs}
+      </dl>
+    </div>
+
+    <h2>Questions people ask</h2>
+${faqBlock(content.faq)}
+  </section>
+
+${relatedBlock(content.related)}
+
+${disclaimer}`;
+
+  const jsonld = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: content.faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  }).replace(/<\//g, '<\\/');
+
+  return layout({
+    title: content.title,
+    description: content.description,
+    path: `/${slug}.html`,
+    body,
+    active: 'calculators',
+    jsonld,
+  });
+}
+
+/* -------------------------------------------------------------------- home */
+
+function homePage() {
+  const cards = ORDER.map((slug) => {
+    const content = CONTENT[slug];
+    return `      <li class="calc-card">
+        <h3><a href="/${slug}.html">${esc(content.h1)}</a></h3>
+        <p>${esc(content.summary)}</p>
+      </li>`;
+  }).join('\n');
+
+  const body = `<div class="home-intro">
+    <h1>${esc(HOME.h1)}</h1>
+    <p>${esc(HOME.lede)}</p>
+  </div>
+
+  <section aria-labelledby="calculators">
+    <div class="section-head">
+      <h2 id="calculators">All twelve calculators</h2>
+    </div>
+    <ul class="card-grid">
+${cards}
+    </ul>
+  </section>
+
+  <section class="prose" aria-labelledby="how-heading">
+    <h2 id="how-heading">How the numbers are produced</h2>
+${HOME.how.map((paragraph) => `    <p>${paragraph}</p>`).join('\n')}
+    <h2>What these calculators leave out</h2>
+${HOME.limits.map((paragraph) => `    <p>${paragraph}</p>`).join('\n')}
+  </section>
+
+${disclaimer}`;
+
+  return layout({
+    title: HOME.title,
+    description: HOME.description,
+    path: '/',
+    body,
+    active: 'home',
+  });
+}
+
+/* ------------------------------------------------------------- static pages */
+
+function staticPage(page, path, active) {
+  const sections = page.sections
+    .map(
+      (section) => `    <h2>${section.h}</h2>
+${section.p.map((paragraph) => `    <p>${paragraph}</p>`).join('\n')}`
+    )
+    .join('\n\n');
+
+  const body = `<div class="page-head">
+    <h1>${esc(page.h1)}</h1>
+${page.updated ? `    <p class="lede">Last updated ${esc(page.updated)}.</p>` : ''}
+  </div>
+
+  <section class="prose">
+${sections}
+  </section>`;
+
+  return layout({ title: page.title, description: page.description, path, body, active });
+}
+
+function notFoundPage() {
+  const body = `<div class="not-found">
+    <h1>${esc(NOT_FOUND.h1)}</h1>
+    <p class="lede">${esc(NOT_FOUND.body)}</p>
+    <p><a href="/">Go to the home page</a> or pick a calculator from the list there.</p>
+  </div>`;
+
+  return layout({
+    title: NOT_FOUND.title,
+    description: NOT_FOUND.description,
+    path: '/404.html',
+    body,
+  });
+}
+
+/* ------------------------------------------------------------------ output */
+
+const files = [];
+function write(name, contents) {
+  const target = join(ROOT, name);
+  mkdirSync(join(target, '..'), { recursive: true });
+  writeFileSync(target, contents);
+  files.push(name);
+}
+
+write('index.html', homePage());
+ORDER.forEach((slug) => write(`${slug}.html`, calculatorPage(slug)));
+write('about.html', staticPage(ABOUT, '/about.html', 'about'));
+write('contact.html', staticPage(CONTACT, '/contact.html', 'contact'));
+write('privacy.html', staticPage(PRIVACY, '/privacy.html', ''));
+write('terms.html', staticPage(TERMS, '/terms.html', ''));
+write('404.html', notFoundPage());
+
+const urls = ['/', ...ORDER.map((slug) => `/${slug}.html`), '/about.html', '/contact.html', '/privacy.html', '/terms.html'];
+write(
+  'sitemap.xml',
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls
+  .map(
+    (path) => `  <url>
+    <loc>${absolute(path)}</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>`
+  )
+  .join('\n')}
+</urlset>
+`
+);
+
+write(
+  'robots.txt',
+  `User-agent: *
+Allow: /
+Disallow: /build/
+Disallow: /tests/
+
+Sitemap: ${absolute('/sitemap.xml')}
+`
+);
+
+console.log(`Wrote ${files.length} files:`);
+files.forEach((name) => console.log(`  ${name}`));
