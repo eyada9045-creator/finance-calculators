@@ -86,32 +86,43 @@ python3 -m http.server 8000
 
 then open http://localhost:8000/.
 
+## Deploying
+
+The site is a static-assets-only Cloudflare Worker. `wrangler.jsonc` points the Worker at `dist/`
+and `npm run build` fills it, so nothing but the pages, their assets and the crawler files is ever
+published:
+
+```sh
+npm run check      # 97 unit tests, rebuild, package into dist/, 2344 page checks
+npx wrangler deploy
+```
+
+`dist/` holds 48 files: the 33 pages, `assets/`, `sitemap.xml`, `robots.txt` and the icons. Tests,
+build scripts, `README.md` and the rest of the repository stay out of it.
+
+On Cloudflare's Workers "From Git repository" flow the values are: project name
+`finance-calculators`, build command `npm run check`, deploy command `npx wrangler deploy`,
+preview command `npx wrangler versions upload`. 404s are served from `dist/404.html`
+(`not_found_handling: 404-page`), and `/articles/` resolves to `articles/index.html`
+(`html_handling: auto-trailing-slash`).
+
 ## The automated check
 
-Two scripts do the checking, and neither needs a browser or any dependency:
+`npm run check` is the whole check, and it needs no browser and no dependencies beyond `wrangler`
+for deploying:
 
 ```sh
 node tests/run-tests.mjs   # 97 unit tests for the twelve calculators
+node build/build.mjs       # regenerate every page from the modules
+node scripts/package.mjs   # copy the deployable files into dist/
 node tests/smoke.mjs       # 2344 page checks over all 33 pages
 ```
 
 The smoke test covers metadata lengths, canonical and social tags, every internal link, one `h1`
 per page, the formula, worked example, FAQ and related sections on each calculator, a label for
 every input, article word counts, banned words, placeholders, trackers, and whether `sitemap.xml`
-and `robots.txt` match the files that exist.
-
-To run them automatically on every push, set the Cloudflare Pages build command to:
-
-```sh
-node tests/run-tests.mjs && node build/build.mjs && node tests/smoke.mjs
-```
-
-with the output directory set to `/`. A broken calculator, a broken link, a page missing its
-metadata or an article outside the 800 to 1,200 word range fails the build and the deploy does
-not go out.
-
-(The same three commands work as a GitHub Actions job. Adding one needs a token with the
-`workflow` scope, which the publishing token here does not have.)
+and `robots.txt` match the files that exist. Because it runs as the build command, a broken
+calculator, a broken link or a bad article length stops the deploy instead of going live.
 
 ## Notes on the numbers
 
