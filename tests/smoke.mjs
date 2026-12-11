@@ -254,6 +254,9 @@ for (const [scheme, t] of palettes) {
     ['button label on accent', t['on-accent'], t.accent, 4.5],
     ['pill label', t.muted, pill, 4.5],
     ['icon on its tile', t.accent, tile, 3],
+    ['eyebrow on page background', t.accent, t.bg, 4.5],
+    ['header pill label', t['nav-cta-fg'], t['nav-cta-bg'], 4.5],
+    ['hero result on surface', t.accent, t.surface, 4.5],
   ];
   for (const [label, fg, bg, min] of pairs) {
     const value = contrast(fg, bg);

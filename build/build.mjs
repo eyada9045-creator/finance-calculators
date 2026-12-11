@@ -42,9 +42,17 @@ const ORDER = [
   'retirement-savings',
 ];
 
+const NAV_TOPICS = [
+  { label: 'Mortgage', href: '/mortgage-payment', slug: 'mortgage-payment' },
+  { label: 'Loans', href: '/loan-payment', slug: 'loan-payment' },
+  { label: 'Savings', href: '/savings-goal', slug: 'savings-goal' },
+  { label: 'Retirement', href: '/retirement-savings', slug: 'retirement-savings' },
+  { label: 'Tax', href: '/sales-tax-vat', slug: 'sales-tax-vat' },
+];
+
 /* ------------------------------------------------------------------ layout */
 
-function layout({ title, description, path, body, active = '', jsonld = null }) {
+function layout({ title, description, path, body, active = '', jsonld = null, extraScript = '' }) {
   const canonical = absolute(path);
   return `<!doctype html>
 <html lang="en">
@@ -70,20 +78,18 @@ function layout({ title, description, path, body, active = '', jsonld = null }) 
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/styles.css">
 <script type="module" src="/assets/app.js"></script>
+${extraScript}
 ${jsonld ? `<script type="application/ld+json">${jsonld}</script>` : ''}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap">
+  <div class="wrap header-inner">
     <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>${esc(SITE.name)}</a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="/"${active === 'home' ? ' aria-current="page"' : ''}>Home</a>
-      <a href="/#calculators"${active === 'calculators' ? ' aria-current="page"' : ''}>Calculators</a>
-      <a href="/articles/"${active === 'articles' ? ' aria-current="page"' : ''}>Guides</a>
-      <a href="/about.html"${active === 'about' ? ' aria-current="page"' : ''}>About</a>
-      <a href="/contact.html"${active === 'contact' ? ' aria-current="page"' : ''}>Contact</a>
+    <nav class="site-nav" aria-label="Calculators by topic">
+${NAV_TOPICS.map((topic) => `      <a href="${topic.href}"${active === topic.slug ? ' aria-current="page"' : ''}>${topic.label}</a>`).join('\n')}
     </nav>
+    <a class="nav-cta" href="/#all-calculators">All calculators</a>
   </div>
 </header>
 <main id="main">
@@ -286,25 +292,26 @@ ${disclaimer}`;
 
 /* -------------------------------------------------------------------- home */
 
+const POPULAR = [
+  'mortgage-payment',
+  'loan-payment',
+  'compound-interest',
+  'retirement-savings',
+  'early-loan-payoff',
+  'savings-goal',
+];
+
 function homePage() {
-  const cards = ORDER.map((slug) => {
-    const content = CONTENT[slug];
-    const meta = CARD_META[slug];
-    if (!meta) throw new Error(`no card content for ${slug}`);
-    const href = `/${slug}`;
-    return `      <li class="calc-card">
-        <div class="calc-card-top">
-          <span class="icon-tile" aria-hidden="true">${meta.icon}</span>
-          <span class="pill">${esc(meta.category)}</span>
-        </div>
-        <h3 class="calc-card-title"><a href="${href}">${esc(content.h1)}</a></h3>
-        <p class="calc-card-desc">${esc(content.summary)}</p>
-        <ul class="calc-card-list">
-${meta.bullets.map((bullet) => `          <li>${esc(bullet)}</li>`).join('\n')}
-        </ul>
-        <a class="calc-card-cta" href="${href}">${esc(meta.cta)}</a>
-      </li>`;
-  }).join('\n');
+  const popular = POPULAR.map(
+    (slug) => `      <li class="popular-card">
+        <h3><a href="/${slug}">${esc(CONTENT[slug].h1.replace(' calculator', ''))}</a></h3>
+        <p>${esc(CONTENT[slug].summary)}</p>
+      </li>`
+  ).join('\n');
+
+  const allLinks = ORDER.map(
+    (slug) => `        <li><a href="/${slug}">${esc(CONTENT[slug].h1)}</a></li>`
+  ).join('\n');
 
   const featuredGuides = ARTICLES.slice(0, 6)
     .map(
@@ -317,17 +324,73 @@ ${meta.bullets.map((bullet) => `          <li>${esc(bullet)}</li>`).join('\n')}
     )
     .join('\n');
 
-  const body = `<div class="home-intro">
-    <h1>${esc(HOME.h1)}</h1>
-    <p>${esc(HOME.lede)}</p>
-  </div>
+  // The hero card is server-rendered with the same code the page runs, so the
+  // numbers are right before any script loads.
+  const hero = CALCS['loan-payment'].compute({ principal: 350000, annualRate: 6.5, years: 30 });
 
-  <section aria-labelledby="calculators">
-    <div class="section-head">
-      <h2 id="calculators">All twelve calculators</h2>
+  const body = `<section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-copy">
+      <p class="eyebrow">Free financial calculators</p>
+      <h1 id="hero-heading">Know your numbers before you commit.</h1>
+      <p class="hero-lede">Mortgage, loan, savings and retirement calculators that show the full breakdown, not just one number. Every page prints the formula it uses and works an example with real numbers.</p>
+      <div class="hero-actions">
+        <a class="button-primary" href="/mortgage-payment">Try the mortgage calculator</a>
+        <a class="button-secondary" href="#all-calculators">Browse all</a>
+      </div>
     </div>
-    <ul class="card-grid">
-${cards}
+
+    <div class="hero-card">
+      <h2 class="hero-card-title">Mortgage calculator</h2>
+      <form class="hero-form" data-hero-calc novalidate>
+        <div class="hero-field hero-field--full">
+          <label for="hero-amount">Loan amount ($)</label>
+          <div class="hero-input">
+            <span class="hero-affix" aria-hidden="true">$</span>
+            <input id="hero-amount" type="number" inputmode="decimal" min="1000" max="10000000" step="1000" value="350000">
+          </div>
+        </div>
+        <div class="hero-field">
+          <label for="hero-rate">Interest rate (%)</label>
+          <div class="hero-input">
+            <input id="hero-rate" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="6.5">
+            <span class="hero-affix" aria-hidden="true">%</span>
+          </div>
+        </div>
+        <div class="hero-field">
+          <label for="hero-years">Term (years)</label>
+          <div class="hero-input">
+            <input id="hero-years" type="number" inputmode="numeric" min="1" max="40" step="1" value="30">
+            <span class="hero-affix" aria-hidden="true">years</span>
+          </div>
+        </div>
+      </form>
+      <div class="hero-result" aria-live="polite">
+        <p class="hero-result-label">Estimated monthly payment</p>
+        <p class="hero-result-value" id="hero-payment">${fmtMoney(hero.payment)}</p>
+        <dl class="hero-result-rows">
+          <div><dt>Total interest</dt><dd id="hero-interest">${fmtMoney(hero.totalInterest)}</dd></div>
+          <div><dt>Total paid</dt><dd id="hero-total">${fmtMoney(hero.totalPaid)}</dd></div>
+        </dl>
+        <p class="hero-note" id="hero-note">Example values. Estimates only.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="popular" aria-labelledby="popular-heading">
+    <div class="section-head">
+      <h2 id="popular-heading">Popular calculators</h2>
+    </div>
+    <ul class="popular-grid">
+${popular}
+    </ul>
+  </section>
+
+  <section class="all-calculators" id="all-calculators" aria-labelledby="all-heading">
+    <div class="section-head">
+      <h2 id="all-heading">All twelve calculators</h2>
+    </div>
+    <ul class="all-list">
+${allLinks}
     </ul>
   </section>
 
@@ -336,17 +399,9 @@ ${cards}
       <h2 id="guides-heading">Guides</h2>
       <a class="button-secondary" href="/articles/">All ${ARTICLES.length} guides</a>
     </div>
-    <p class="lede">The questions behind the calculators, answered at length: how interest compounds, what a rate change costs, and what a projection leaves out.</p>
     <ul class="guide-cards">
 ${featuredGuides}
     </ul>
-  </section>
-
-  <section class="prose" aria-labelledby="how-heading">
-    <h2 id="how-heading">How the numbers are produced</h2>
-${HOME.how.map((paragraph) => `    <p>${paragraph}</p>`).join('\n')}
-    <h2>What these calculators leave out</h2>
-${HOME.limits.map((paragraph) => `    <p>${paragraph}</p>`).join('\n')}
   </section>
 
 ${disclaimer}`;
@@ -357,10 +412,9 @@ ${disclaimer}`;
     path: '/',
     body,
     active: 'home',
+    extraScript: '<script type="module" src="/assets/hero.js"></script>',
   });
 }
-
-/* ------------------------------------------------------------- static pages */
 
 function staticPage(page, path, active) {
   const sections = page.sections
