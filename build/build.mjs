@@ -112,6 +112,7 @@ function layout({ title, description, path, body, active = '', jsonld = null, ex
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
+${SITE.verification && SITE.verification.google ? `<meta name="google-site-verification" content="${esc(SITE.verification.google)}">` : ''}
 <meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E0F0D" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">

@@ -213,6 +213,12 @@ for (const file of ['404.html', 'about.html', 'contact.html', 'privacy.html', 't
 }
 ok(text('contact.html').includes('qr.generator.contact@gmail.com'), 'contact.html', 'contact address missing');
 
+// Search Console verification tag: present on every page, exact token.
+const VERIFICATION = 'Ngt52U1uq7Ob7id_no13tJJAy6NHIY1na_IG79wvY_4';
+for (const file of htmlFiles) {
+  ok(text(file).includes(`<meta name="google-site-verification" content="${VERIFICATION}">`), file, 'missing Search Console verification tag');
+}
+
 // Structured data: every page carries one @graph that parses and has the right
 // types for its page kind, plus a breadcrumb trail.
 const pageKind = (file) => {

@@ -13,6 +13,10 @@ export const SITE = {
   contactEmail: 'qr.generator.contact@gmail.com',
   year: 2026,
   updated: '2026-12-11',
+  // Search Console verification token. One place to change if it is ever reissued.
+  verification: {
+    google: 'Ngt52U1uq7Ob7id_no13tJJAy6NHIY1na_IG79wvY_4',
+  },
 };
 
 export const HOME = {
