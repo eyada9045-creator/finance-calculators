@@ -105,7 +105,7 @@ npx wrangler deploy
 build scripts, `README.md` and the rest of the repository stay out of it.
 
 On Cloudflare's Workers "From Git repository" flow the values are: project name
-`finance-calculators`, build command `npm run check`, deploy command `npx wrangler deploy`,
+`calc`, build command `npm run check`, deploy command `npx wrangler deploy`,
 preview command `npx wrangler versions upload`. 404s are served from `dist/404.html`
 (`not_found_handling: 404-page`), and `/articles/` resolves to `articles/index.html`
 (`html_handling: auto-trailing-slash`).

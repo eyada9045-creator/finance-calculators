@@ -2,7 +2,7 @@
   // Static-assets-only Worker: no server code, no bindings, no routes to guess.
   // Everything served comes from dist/, which `npm run build` produces.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "finance-calculators",
+  "name": "calc",
   "compatibility_date": "2026-12-11",
   "assets": {
     "directory": "./dist",
