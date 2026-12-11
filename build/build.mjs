@@ -111,6 +111,7 @@ function layout({ title, description, path, body, active = '', jsonld = null, ex
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${SITE.analytics && SITE.analytics.ga4 ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.analytics.ga4}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${SITE.analytics.ga4}');</script>` : ''}
+${SITE.adsense && SITE.adsense.client ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsense.client}" crossorigin="anonymous"></script>` : ''}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">

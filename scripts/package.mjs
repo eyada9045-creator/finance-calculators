@@ -12,7 +12,7 @@ mkdirSync(dist, { recursive: true });
 
 const rootFiles = readdirSync(root);
 const pages = rootFiles.filter((f) => f.endsWith('.html'));
-const extras = ['sitemap.xml', 'robots.txt', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png'];
+const extras = ['sitemap.xml', 'robots.txt', 'ads.txt', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png'];
 
 let copied = 0;
 for (const file of [...pages, ...extras]) {

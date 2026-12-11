@@ -238,6 +238,37 @@ for (const file of htmlFiles) {
   }
 }
 
+// Google AdSense: the approved client script on every page, ads.txt at the root.
+const ADSENSE_CLIENT = 'ca-pub-7977763391059806';
+const ADSENSE_SRC = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
+for (const file of htmlFiles) {
+  const html = text(file);
+  ok(html.includes(`src="${ADSENSE_SRC}"`), file, 'missing the AdSense script');
+  ok(html.includes('crossorigin="anonymous"'), file, 'AdSense script has no crossorigin attribute');
+  for (const other of ['media.net', 'taboola.com', 'outbrain.com', 'ezoic', 'propellerads']) {
+    ok(!html.includes(other), file, `loads an unapproved ad network: ${other}`);
+  }
+}
+
+const ADS_TXT = 'google.com, pub-7977763391059806, DIRECT, f08c47fec0942fa0';
+const adsTxt = text('ads.txt').trim();
+ok(adsTxt === ADS_TXT, 'ads.txt', `expected exactly "${ADS_TXT}", found "${adsTxt}"`);
+ok(text('scripts/package.mjs').includes("'ads.txt'"), 'scripts/package.mjs', 'ads.txt is not copied into dist');
+if (existsSync(join(root, 'dist/ads.txt'))) {
+  ok(text('dist/ads.txt').trim() === ADS_TXT, 'dist/ads.txt', 'built ads.txt does not match the source');
+}
+
+// The privacy policy has to disclose AdSense and link Google's own pages.
+const privacy = text('privacy.html');
+for (const required of [
+  'Google AdSense',
+  'policies.google.com/technologies/partner-sites',
+  'google.com/settings/ads',
+  'aboutads.info',
+]) {
+  ok(privacy.includes(required), 'privacy.html', `missing "${required}"`);
+}
+
 // Search Console verification tag: present on every page, exact token.
 const VERIFICATION = 'Ngt52U1uq7Ob7id_no13tJJAy6NHIY1na_IG79wvY_4';
 for (const file of htmlFiles) {

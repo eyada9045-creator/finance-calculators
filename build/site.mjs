@@ -21,6 +21,10 @@ export const SITE = {
   analytics: {
     ga4: 'G-HRQT6H2NS0',
   },
+  // Google AdSense. Empty string removes the script from every page.
+  adsense: {
+    client: 'ca-pub-7977763391059806',
+  },
 };
 
 export const HOME = {
@@ -70,7 +74,7 @@ export const ABOUT = {
     {
       h: 'How the site is paid for',
       p: [
-        'The calculators are free and there is nothing to buy. If the site carries advertising, it is served by Google AdSense and is clearly separated from the results. No advertiser can influence a formula, a default value or a result, because the arithmetic is fixed in code and tested against independent calculations.',
+        'The calculators are free and there is nothing to buy. The site is paid for by advertising served through Google AdSense, which is kept clearly separate from the results. No advertiser can influence a formula, a default value or a result, because the arithmetic is fixed in code and tested against independent calculations.',
         'There is no affiliate link in any calculator, and no product recommendation anywhere on the site. That is a deliberate choice: a calculator that earns a commission from one of its answers is a calculator you have to check twice.',
       ],
     },
@@ -124,7 +128,7 @@ export const PRIVACY = {
   ldType: 'WebPage',
   title: 'Privacy Policy',
   description:
-    'What this site collects: your calculations stay in your browser, Google Analytics counts page views, and what happens if advertising is enabled.',
+    'What this site collects: your calculations stay in your browser, Google Analytics counts page views, and Google AdSense serves the ads you see.',
   h1: 'Privacy policy',
   updated: '10 December 2026',
   sections: [
@@ -132,7 +136,7 @@ export const PRIVACY = {
       h: 'The short version',
       p: [
         'This site does not ask you to create an account, and everything you type into a calculator stays in your browser: no input and no result is ever sent anywhere. There is no sign-up form and no profile of you on this site.',
-        'Two things do leave your browser. Google Analytics 4 records which pages are viewed, and advertising, if it is enabled, may set cookies through Google AdSense. Both are described below, with the links to control them.',
+        'Two things do leave your browser. Google Analytics 4 records which pages are viewed, and Google AdSense serves advertising and sets cookies for it. Both are described below, with the links to control them.',
       ],
     },
     {
@@ -153,21 +157,22 @@ export const PRIVACY = {
       h: 'Cookies and local storage',
       p: [
         'The site itself sets no cookies and writes nothing to local storage or session storage. It does not remember your inputs between visits. The only first-party cookies come from Google Analytics, described above.',
-        'If advertising is enabled, Google and its partners may set cookies on your device to serve and measure ads. Those cookies are controlled by Google, not by this site, and you can manage them through the links in the advertising section.',
+        'Google AdSense sets cookies on your device to serve and measure ads. Those cookies are controlled by Google, not by this site, and you can manage them through the links in the advertising section.',
       ],
     },
     {
       h: 'Advertising',
       p: [
-        'This site may display advertising served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites.',
+        'This site shows advertising served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites.',
         'Google’s use of advertising cookies enables it and its partners to serve ads based on your visits to this site and other sites on the internet. You can opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads" rel="nofollow noopener">Google Ads Settings</a>, and you can opt out of some third-party vendors’ use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow noopener">aboutads.info</a>.',
+        'You can read how Google uses information from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener">policies.google.com/technologies/partner-sites</a>.',
         'If you are in a region that requires consent for advertising cookies, a consent prompt will appear before any such cookie is set, and declining it will not affect the calculators, which do not depend on advertising at all.',
       ],
     },
     {
       h: 'Third parties',
       p: [
-        'The site loads one third-party script, Google Analytics, from googletagmanager.com, and advertising if it is enabled. Everything else, including the typeface, is served from this domain.',
+        'The site loads two third-party scripts: Google Analytics from googletagmanager.com and Google AdSense from pagead2.googlesyndication.com. Everything else, including the typeface, is served from this domain.',
       ],
     },
     {
