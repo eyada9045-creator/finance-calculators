@@ -143,8 +143,12 @@ const home = text('index.html');
 for (const slug of CALCULATOR_PAGES) {
   ok(home.includes(`href="/${slug}"`), 'index.html', `does not link to /${slug}`);
 }
+ok(home.includes('href="/articles/"'), 'index.html', 'does not link to the guides index');
+const featured = ARTICLES.filter((article) => home.includes(`href="/articles/${article.slug}"`)).length;
+ok(featured >= 6, 'index.html', `links only ${featured} guides`);
+const guidesIndex = text('articles/index.html');
 for (const article of ARTICLES) {
-  ok(home.includes(`href="/articles/${article.slug}"`), 'index.html', `does not link to article ${article.slug}`);
+  ok(guidesIndex.includes(`href="/articles/${article.slug}"`), 'articles/index.html', `does not link to ${article.slug}`);
 }
 
 // Articles: length, links, and that each one links at least two calculators.
@@ -208,6 +212,54 @@ for (const file of ['404.html', 'about.html', 'contact.html', 'privacy.html', 't
   ok(htmlFiles.includes(file), 'site', `missing ${file}`);
 }
 ok(text('contact.html').includes('qr.generator.contact@gmail.com'), 'contact.html', 'contact address missing');
+
+// Palette contrast: WCAG AA needs 4.5:1 for text and 3:1 for graphics.
+const css = text('assets/styles.css');
+function tokenBlock(from) {
+  const rootAt = css.indexOf(':root {', from);
+  const endAt = css.indexOf('}', rootAt);
+  const map = {};
+  for (const m of css.slice(rootAt, endAt).matchAll(/--([a-z-]+):\s*(#[0-9a-f]{3,8})/gi)) map[m[1]] = m[2];
+  return map;
+}
+const rgb = (hexValue) => hexValue.replace('#', '').match(/../g).map((x) => parseInt(x, 16));
+const relLum = (hexValue) => {
+  const [r, g, b] = rgb(hexValue).map((c) => {
+    const v = c / 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a, b) => {
+  const l1 = relLum(a);
+  const l2 = relLum(b);
+  const [hi, lo] = l1 > l2 ? [l1, l2] : [l2, l1];
+  return (hi + 0.05) / (lo + 0.05);
+};
+const mixHex = (fg, bg, pct) =>
+  '#' + rgb(fg).map((v, i) => Math.round(v * pct + rgb(bg)[i] * (1 - pct)).toString(16).padStart(2, '0')).join('');
+
+const palettes = [
+  ['light', tokenBlock(0)],
+  ['dark', tokenBlock(css.indexOf('@media (prefers-color-scheme: dark)'))],
+];
+for (const [scheme, t] of palettes) {
+  const pill = mixHex(t.text, t.surface, 0.05);
+  const tile = mixHex(t.accent, t.surface, 0.08);
+  const pairs = [
+    ['text on surface', t.text, t.surface, 4.5],
+    ['muted on surface', t.muted, t.surface, 4.5],
+    ['muted on page background', t.muted, t.bg, 4.5],
+    ['accent link on surface', t.accent, t.surface, 4.5],
+    ['button label on accent', t['on-accent'], t.accent, 4.5],
+    ['pill label', t.muted, pill, 4.5],
+    ['icon on its tile', t.accent, tile, 3],
+  ];
+  for (const [label, fg, bg, min] of pairs) {
+    const value = contrast(fg, bg);
+    ok(value >= min, `palette (${scheme})`, `${label} is ${value.toFixed(2)}:1, needs ${min}:1`);
+  }
+}
 
 if (failures.length) {
   console.error(`\n${checks} checks, ${failures.length} failed:\n`);

@@ -13,6 +13,7 @@ import { contentInvesting } from './content-b.mjs';
 import { contentBorrowing } from './content-c.mjs';
 import { ABOUT, CONTACT, HOME, NOT_FOUND, PRIVACY, SITE, TERMS } from './site.mjs';
 import { ARTICLES, ARTICLES_BY_SLUG, articlesForCalculator, checkArticles, readingMinutes } from './articles.mjs';
+import { CARD_META } from './cards.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const CONTENT = { ...contentLoans, ...contentInvesting, ...contentBorrowing };
@@ -78,7 +79,7 @@ ${jsonld ? `<script type="application/ld+json">${jsonld}</script>` : ''}
     <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>${esc(SITE.name)}</a>
     <nav class="site-nav" aria-label="Main">
       <a href="/"${active === 'home' ? ' aria-current="page"' : ''}>Home</a>
-      <a href="/#calculators"${active === 'calculators' ? ' aria-current="page"' : ''}>All calculators</a>
+      <a href="/#calculators"${active === 'calculators' ? ' aria-current="page"' : ''}>Calculators</a>
       <a href="/articles/"${active === 'articles' ? ' aria-current="page"' : ''}>Guides</a>
       <a href="/about.html"${active === 'about' ? ' aria-current="page"' : ''}>About</a>
       <a href="/contact.html"${active === 'contact' ? ' aria-current="page"' : ''}>Contact</a>
@@ -288,15 +289,33 @@ ${disclaimer}`;
 function homePage() {
   const cards = ORDER.map((slug) => {
     const content = CONTENT[slug];
+    const meta = CARD_META[slug];
+    if (!meta) throw new Error(`no card content for ${slug}`);
+    const href = `/${slug}`;
     return `      <li class="calc-card">
-        <h3><a href="/${slug}.html">${esc(content.h1)}</a></h3>
-        <p>${esc(content.summary)}</p>
+        <div class="calc-card-top">
+          <span class="icon-tile" aria-hidden="true">${meta.icon}</span>
+          <span class="pill">${esc(meta.category)}</span>
+        </div>
+        <h3 class="calc-card-title"><a href="${href}">${esc(content.h1)}</a></h3>
+        <p class="calc-card-desc">${esc(content.summary)}</p>
+        <ul class="calc-card-list">
+${meta.bullets.map((bullet) => `          <li>${esc(bullet)}</li>`).join('\n')}
+        </ul>
+        <a class="calc-card-cta" href="${href}">${esc(meta.cta)}</a>
       </li>`;
   }).join('\n');
 
-  const guideLinks = ARTICLES.map(
-    (article) => `      <li><a href="/articles/${article.slug}.html">${esc(article.title)}</a></li>`
-  ).join('\n');
+  const featuredGuides = ARTICLES.slice(0, 6)
+    .map(
+      (article) => `      <li class="guide-card">
+        <span class="pill">Guide</span>
+        <h3 class="guide-card-title"><a href="/articles/${article.slug}">${esc(article.title)}</a></h3>
+        <p class="guide-card-desc">${esc(article.standfirst)}</p>
+        <p class="guide-card-meta">${readingMinutes(article)} min read</p>
+      </li>`
+    )
+    .join('\n');
 
   const body = `<div class="home-intro">
     <h1>${esc(HOME.h1)}</h1>
@@ -315,10 +334,11 @@ ${cards}
   <section class="guides-section" aria-labelledby="guides-heading">
     <div class="section-head">
       <h2 id="guides-heading">Guides</h2>
+      <a class="button-secondary" href="/articles/">All ${ARTICLES.length} guides</a>
     </div>
-    <p class="lede">Fourteen guides on the maths behind the calculators, from how amortization works to what inflation does to a projection.</p>
-    <ul class="guide-grid">
-${guideLinks}
+    <p class="lede">The questions behind the calculators, answered at length: how interest compounds, what a rate change costs, and what a projection leaves out.</p>
+    <ul class="guide-cards">
+${featuredGuides}
     </ul>
   </section>
 
@@ -468,9 +488,14 @@ function articlesIndexPage() {
       .map((slug) => `<a href="/${slug}.html">${esc(CONTENT[slug].h1.replace(' calculator', ''))}</a>`)
       .join(', ');
     return `      <li class="article-card">
-        <h2><a href="/articles/${article.slug}.html">${esc(article.title)}</a></h2>
+        <div class="calc-card-top">
+          <span class="pill">Guide</span>
+          <span class="article-read">${readingMinutes(article)} min read</span>
+        </div>
+        <h2><a href="/articles/${article.slug}">${esc(article.title)}</a></h2>
         <p>${esc(article.standfirst)}</p>
-        <p class="article-meta">${dateText(article.date)} &middot; ${readingMinutes(article)} min read &middot; ${tags}</p>
+        <p class="article-meta">${dateText(article.date)} &middot; ${tags}</p>
+        <a class="article-card-cta" href="/articles/${article.slug}">Read the guide</a>
       </li>`;
   }).join('\n');
 
