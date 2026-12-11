@@ -3,4 +3,4 @@ Allow: /
 Disallow: /build/
 Disallow: /tests/
 
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://finance-calculators.eyada9045.workers.dev/sitemap.xml

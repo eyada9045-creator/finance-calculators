@@ -33,8 +33,8 @@ if [ -n "$files" ]; then
     python3 - "$file" "$old" "$new" <<'PY'
 import sys
 path, old, new = sys.argv[1], sys.argv[2], sys.argv[3]
-data = open(path, encoding='utf-8').read()
-open(path, 'w', encoding='utf-8').write(data.replace(old, new))
+data = open(path, 'rb').read()
+open(path, 'wb').write(data.replace(old.encode(), new.encode()))
 PY
   done
 fi
