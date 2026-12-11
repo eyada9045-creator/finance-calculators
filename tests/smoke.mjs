@@ -213,6 +213,20 @@ for (const file of ['404.html', 'about.html', 'contact.html', 'privacy.html', 't
 }
 ok(text('contact.html').includes('qr.generator.contact@gmail.com'), 'contact.html', 'contact address missing');
 
+// Theme toggle: a real button on every page, and the theme applied before paint.
+for (const file of htmlFiles) {
+  const html = text(file);
+  const button = (html.match(/<button[^>]*data-theme-toggle[^>]*>/) || [''])[0];
+  ok(button.length > 0, file, 'no theme toggle button');
+  ok(/type="button"/.test(button), file, 'theme toggle is not type="button"');
+  ok(/aria-label="[^"]+"/.test(button), file, 'theme toggle has no aria-label');
+  ok(/aria-pressed="(true|false)"/.test(button), file, 'theme toggle has no aria-pressed state');
+  const bootstrap = html.indexOf("localStorage.getItem('theme')");
+  const stylesheet = html.indexOf('/assets/styles.css');
+  ok(bootstrap > -1 && stylesheet > -1 && bootstrap < stylesheet, file, 'theme is not applied before the stylesheet loads');
+  ok(html.includes('/assets/theme.js'), file, 'theme script is missing');
+}
+
 // Google Analytics 4: the one approved tag, on every page, and nothing else.
 const GA4 = 'G-HRQT6H2NS0';
 for (const file of htmlFiles) {
@@ -334,11 +348,11 @@ for (const file of htmlFiles) {
 
 // Palette contrast: WCAG AA needs 4.5:1 for text and 3:1 for graphics.
 const css = text('assets/styles.css');
-function tokenBlock(from) {
-  const rootAt = css.indexOf(':root {', from);
-  const endAt = css.indexOf('}', rootAt);
+function tokenBlockAt(pattern) {
+  const match = css.match(new RegExp(pattern + '\\s*\\{([^}]*)\\}'));
+  if (!match) return null;
   const map = {};
-  for (const m of css.slice(rootAt, endAt).matchAll(/--([a-z-]+):\s*(#[0-9a-f]{3,8})/gi)) map[m[1]] = m[2];
+  for (const token of match[1].matchAll(/--([a-z-]+):\s*(#[0-9a-f]{3,8})/gi)) map[token[1]] = token[2];
   return map;
 }
 const rgb = (hexValue) => hexValue.replace('#', '').match(/../g).map((x) => parseInt(x, 16));
@@ -358,9 +372,19 @@ const contrast = (a, b) => {
 const mixHex = (fg, bg, pct) =>
   '#' + rgb(fg).map((v, i) => Math.round(v * pct + rgb(bg)[i] * (1 - pct)).toString(16).padStart(2, '0')).join('');
 
+const lightTokens = tokenBlockAt(':root');
+const darkSystem = tokenBlockAt(":root:not\\(\\[data-theme='light'\\]\\)");
+const darkExplicit = tokenBlockAt(":root\\[data-theme='dark'\\]");
+ok(Boolean(lightTokens), 'palette', 'no light token block');
+ok(Boolean(darkSystem), 'palette', 'no dark token block for the system preference');
+ok(Boolean(darkExplicit), 'palette', 'no dark token block for the toggle');
+for (const key of new Set([...Object.keys(darkSystem || {}), ...Object.keys(darkExplicit || {})])) {
+  ok((darkSystem || {})[key] === (darkExplicit || {})[key], 'palette', `dark token --${key} differs between the system block and the toggle block`);
+}
+
 const palettes = [
-  ['light', tokenBlock(0)],
-  ['dark', tokenBlock(css.indexOf('@media (prefers-color-scheme: dark)'))],
+  ['light', lightTokens],
+  ['dark', darkExplicit],
 ];
 for (const [scheme, t] of palettes) {
   const pill = mixHex(t.text, t.surface, 0.05);

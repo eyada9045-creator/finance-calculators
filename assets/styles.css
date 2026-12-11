@@ -19,6 +19,7 @@
   --on-accent: #ffffff;
   --nav-cta-bg: #1a1a17;
   --nav-cta-fg: #ffffff;
+  color-scheme: light;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -36,8 +37,11 @@
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
+/* Dark tokens. Declared twice on purpose: once for the system preference, once
+   for an explicit choice from the header toggle. The smoke test fails if the
+   two blocks ever drift apart. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --bg: #0e0f0d;
     --surface: #17181a;
     --border: #2a2c28;
@@ -50,7 +54,24 @@
     --on-accent: #0e0f0d;
     --nav-cta-bg: #2c2e2b;
     --nav-cta-fg: #f2f2ee;
+    color-scheme: dark;
   }
+}
+
+:root[data-theme='dark'] {
+    --bg: #0e0f0d;
+    --surface: #17181a;
+    --border: #2a2c28;
+    --text: #f2f2ee;
+    --muted: #a1a19a;
+    --accent: #2f9e86;
+    --accent-hover: #3fb49a;
+    --success: #57c57e;
+    --danger: #ff8a80;
+    --on-accent: #0e0f0d;
+    --nav-cta-bg: #2c2e2b;
+    --nav-cta-fg: #f2f2ee;
+    color-scheme: dark;
 }
 
 *,
@@ -1616,4 +1637,73 @@ tbody th {
   border-radius: var(--radius-control);
   background: color-mix(in srgb, var(--accent) 6%, var(--surface));
   font-size: 15px;
+}
+
+/* Theme toggle ---------------------------------------------------------- */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  color: var(--accent);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.theme-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.theme-icon--sun {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .theme-icon--sun {
+    display: block;
+  }
+
+  :root:not([data-theme='light']) .theme-icon--moon {
+    display: none;
+  }
+}
+
+:root[data-theme='dark'] .theme-icon--sun {
+  display: block;
+}
+
+:root[data-theme='dark'] .theme-icon--moon {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .header-actions {
+    order: 2;
+    margin-left: auto;
+  }
 }
