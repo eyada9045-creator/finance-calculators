@@ -213,6 +213,17 @@ for (const file of ['404.html', 'about.html', 'contact.html', 'privacy.html', 't
 }
 ok(text('contact.html').includes('qr.generator.contact@gmail.com'), 'contact.html', 'contact address missing');
 
+// Google Analytics 4: the one approved tag, on every page, and nothing else.
+const GA4 = 'G-HRQT6H2NS0';
+for (const file of htmlFiles) {
+  const html = text(file);
+  ok(html.includes(`https://www.googletagmanager.com/gtag/js?id=${GA4}`), file, 'missing the GA4 tag');
+  ok(html.includes(`gtag('config','${GA4}')`), file, 'GA4 tag does not configure the measurement ID');
+  for (const other of ['googletagmanager.com/gtm.js', 'connect.facebook.net', 'static.hotjar.com', 'plausible.io', 'umami.is']) {
+    ok(!html.includes(other), file, `loads an unapproved tracker: ${other}`);
+  }
+}
+
 // Search Console verification tag: present on every page, exact token.
 const VERIFICATION = 'Ngt52U1uq7Ob7id_no13tJJAy6NHIY1na_IG79wvY_4';
 for (const file of htmlFiles) {

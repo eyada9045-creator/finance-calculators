@@ -1,7 +1,7 @@
 # Finance Calculators
 
 A static site with twelve finance calculators and fourteen guides. No framework, no build step
-needed to deploy, no server, no database, no accounts, no analytics. Every calculation runs in
+needed to deploy, no server, no database, no accounts. Every calculation runs in
 the browser.
 
 Live address: https://calc.finlycalc.workers.dev
@@ -134,6 +134,7 @@ Every calculator states its assumptions on the page, including how the annual ra
 to a monthly rate and whether payments are assumed at the start or end of the period. Results
 are estimates, not financial advice, and each page says so.
 
-There is no analytics, no tracking script, no cookie set by the site itself and no console
+The only third-party script is Google Analytics 4 (`G-HRQT6H2NS0`, set in `build/site.mjs`), which
+counts page views and sets its own cookies. Nothing you type into a calculator leaves the browser. There is no console
 output in the shipped JavaScript. The privacy policy covers advertising cookies for the case
 where Google AdSense is enabled.

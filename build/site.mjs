@@ -17,6 +17,10 @@ export const SITE = {
   verification: {
     google: 'Ngt52U1uq7Ob7id_no13tJJAy6NHIY1na_IG79wvY_4',
   },
+  // Google Analytics 4. Empty string turns the tag off everywhere.
+  analytics: {
+    ga4: 'G-HRQT6H2NS0',
+  },
 };
 
 export const HOME = {
@@ -24,7 +28,7 @@ export const HOME = {
   description:
     'Twelve free finance calculators for loans, mortgages, savings, investing, sales tax and discounts. Each one prints the formula and works an example.',
   h1: 'Know your numbers before you commit.',
-  lede: 'Twelve calculators for loans, mortgages, savings, investing and everyday prices. Every page shows the formula it uses, a worked example with real numbers, and answers to the questions people actually ask. No accounts, no trackers, nothing leaves your browser.',
+  lede: 'Twelve calculators for loans, mortgages, savings, investing and everyday prices. Every page shows the formula it uses, a worked example with real numbers, and answers to the questions people actually ask. No accounts, and nothing you type into a calculator leaves your browser.',
   how: [
     'Each calculator runs in your browser and uses the standard formula for the job: the annuity formula for loan payments, the future value of an annuity for savings, the compound growth formula for returns. The formula is printed on the page, so you can check the arithmetic by hand rather than taking a number on trust.',
     'The worked example on each page is generated from the same code that runs the calculator, using the default inputs. Where a convention matters, such as whether the annual rate is divided by 12 or compounded, the page states which one it uses and why.',
@@ -120,15 +124,15 @@ export const PRIVACY = {
   ldType: 'WebPage',
   title: 'Privacy Policy',
   description:
-    'What this site does and does not collect: calculations run in your browser, no accounts, no analytics, and what happens if advertising is enabled.',
+    'What this site collects: your calculations stay in your browser, Google Analytics counts page views, and what happens if advertising is enabled.',
   h1: 'Privacy policy',
   updated: '10 December 2026',
   sections: [
     {
       h: 'The short version',
       p: [
-        'This site does not collect personal information. There are no accounts, no sign-up, no analytics and no tracking scripts of its own. Everything you type into a calculator stays in your browser and is gone when you close the tab.',
-        'The one exception is advertising, if it is enabled. This site intends to carry advertising through Google AdSense, and Google and its partners may set cookies for that purpose. The advertising section below explains what that means and how to control it.',
+        'This site does not ask you to create an account, and everything you type into a calculator stays in your browser: no input and no result is ever sent anywhere. There is no sign-up form and no profile of you on this site.',
+        'Two things do leave your browser. Google Analytics 4 records which pages are viewed, and advertising, if it is enabled, may set cookies through Google AdSense. Both are described below, with the links to control them.',
       ],
     },
     {
@@ -138,9 +142,17 @@ export const PRIVACY = {
       ],
     },
     {
+      h: 'Analytics',
+      p: [
+        'This site uses Google Analytics 4 to count page views and to see which pages are read, which country a visit comes from, which browser and device were used, and which site referred the visit. The measurement ID is G-HRQT6H2NS0.',
+        'Google Analytics sets first-party cookies named _ga and _ga_<container id> to recognise a returning browser. The data is processed by Google on its own systems, and this site never receives your name, your email address or anything you typed into a calculator.',
+        'If you would rather not be measured, install the <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow noopener">Google Analytics opt-out browser add-on</a>, or block cookies for this site in your browser settings. Every calculator works either way.',
+      ],
+    },
+    {
       h: 'Cookies and local storage',
       p: [
-        'The site itself sets no cookies and writes nothing to local storage or session storage. It does not remember your inputs between visits.',
+        'The site itself sets no cookies and writes nothing to local storage or session storage. It does not remember your inputs between visits. The only first-party cookies come from Google Analytics, described above.',
         'If advertising is enabled, Google and its partners may set cookies on your device to serve and measure ads. Those cookies are controlled by Google, not by this site, and you can manage them through the links in the advertising section.',
       ],
     },
@@ -155,7 +167,7 @@ export const PRIVACY = {
     {
       h: 'Third parties',
       p: [
-        'Apart from advertising, if it is enabled, the site loads no fonts, scripts, images or styles from other domains. The typeface is served from this domain, so visiting a page here does not tell any third party that you did.',
+        'The site loads one third-party script, Google Analytics, from googletagmanager.com, and advertising if it is enabled. Everything else, including the typeface, is served from this domain.',
       ],
     },
     {
@@ -179,7 +191,7 @@ export const PRIVACY = {
     {
       h: 'Your choices',
       p: [
-        'Because the site collects no personal data of its own, there is no profile to access, correct or delete. For advertising cookies, use the opt-out links above or your browser settings. Blocking cookies does not affect any calculator.',
+        'This site holds no personal data of its own, so there is no account or profile here to access, correct or delete. For analytics and advertising cookies, use the opt-out links above or your browser settings. Blocking cookies does not affect any calculator.',
       ],
     },
     {
