@@ -1,1 +1,1 @@
-https://finance-calculators.eyada9045.workers.dev
+https://calc.finlycalc.workers.dev
