@@ -27,6 +27,56 @@ const esc = (value) =>
 
 const absolute = (path) => `${SITE.url}${path}`;
 
+/* Structured data. Every page carries a @graph so the entities can reference
+   each other by @id instead of repeating the publisher on every page. */
+const ORG_ID = `${SITE.url}/#organization`;
+const SITE_ID = `${SITE.url}/#website`;
+
+const ld = (graph) => JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/<\//g, '<\\/');
+
+const organizationLd = {
+  '@type': 'Organization',
+  '@id': ORG_ID,
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.tagline,
+  logo: {
+    '@type': 'ImageObject',
+    url: absolute('/apple-touch-icon.png'),
+    width: 180,
+    height: 180,
+  },
+};
+
+const websiteLd = {
+  '@type': 'WebSite',
+  '@id': SITE_ID,
+  name: SITE.name,
+  url: SITE.url,
+  inLanguage: 'en',
+  publisher: { '@id': ORG_ID },
+};
+
+const webPageLd = (type, { name, description, path }) => ({
+  '@type': type,
+  name,
+  description,
+  url: absolute(path),
+  inLanguage: 'en',
+  isPartOf: { '@id': SITE_ID },
+  publisher: { '@id': ORG_ID },
+});
+
+const breadcrumbLd = (items) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.name,
+    item: absolute(item.path),
+  })),
+});
+
 const ORDER = [
   'loan-payment',
   'mortgage-payment',
@@ -270,15 +320,31 @@ ${furtherReading(slug)}
 
 ${disclaimer}`;
 
-  const jsonld = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: content.faq.map((item) => ({
-      '@type': 'Question',
-      name: item.q,
-      acceptedAnswer: { '@type': 'Answer', text: item.a },
-    })),
-  }).replace(/<\//g, '<\\/');
+  const jsonld = ld([
+    {
+      '@type': 'WebApplication',
+      name: content.h1.charAt(0).toUpperCase() + content.h1.slice(1),
+      url: absolute(`/${slug}`),
+      description: content.description,
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'Any',
+      browserRequirements: 'Works in any modern browser. Results update as you type.',
+      isPartOf: { '@id': SITE_ID },
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: content.faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+    breadcrumbLd([
+      { name: 'Home', path: '/' },
+      { name: content.h1, path: `/${slug}` },
+    ]),
+  ]);
 
   return layout({
     title: content.title,
@@ -331,7 +397,7 @@ function homePage() {
   const body = `<section class="hero" aria-labelledby="hero-heading">
     <div class="hero-copy">
       <p class="eyebrow">Free financial calculators</p>
-      <h1 id="hero-heading">Know your numbers before you commit.</h1>
+      <h1 id="hero-heading">${esc(HOME.h1)}</h1>
       <p class="hero-lede">Mortgage, loan, savings and retirement calculators that show the full breakdown, not just one number. Every page prints the formula it uses and works an example with real numbers.</p>
       <div class="hero-actions">
         <a class="button-primary" href="/mortgage-payment">Try the mortgage calculator</a>
@@ -406,12 +472,19 @@ ${featuredGuides}
 
 ${disclaimer}`;
 
+  const jsonld = ld([
+    websiteLd,
+    organizationLd,
+    webPageLd('WebPage', { name: HOME.title, description: HOME.description, path: '/' }),
+  ]);
+
   return layout({
     title: HOME.title,
     description: HOME.description,
     path: '/',
     body,
     active: 'home',
+    jsonld,
     extraScript: '<script type="module" src="/assets/hero.js"></script>',
   });
 }
@@ -433,7 +506,15 @@ ${page.updated ? `    <p class="lede">Last updated ${esc(page.updated)}.</p>` : 
 ${sections}
   </section>`;
 
-  return layout({ title: page.title, description: page.description, path, body, active });
+  const jsonld = ld([
+    webPageLd(page.ldType || 'WebPage', { name: page.title, description: page.description, path }),
+    breadcrumbLd([
+      { name: 'Home', path: '/' },
+      { name: page.h1, path },
+    ]),
+  ]);
+
+  return layout({ title: page.title, description: page.description, path, body, active, jsonld });
 }
 
 function notFoundPage() {
@@ -483,6 +564,11 @@ ${section.p.map((paragraph) => `    <p>${paragraph}</p>`).join('\n')}`
     .map((slug) => `      <li><a href="/${slug}.html">${esc(CONTENT[slug].h1)}</a></li>`)
     .join('\n');
 
+  const calculatorPhrase = article.calculators
+    .map((slug) => `<a href="/${slug}">${esc(CONTENT[slug].h1)}</a>`)
+    .join(article.calculators.length === 3 ? ', ' : ' and ')
+    .replace(/, ([^,]*)$/, ' and $1');
+
   const relatedLinks = article.related
     .map((slug) => `      <li><a href="/articles/${slug}.html">${esc(ARTICLES_BY_SLUG[slug].title)}</a></li>`)
     .join('\n');
@@ -504,6 +590,8 @@ ${calculatorLinks}
 
 ${sections}
 
+    <p class="article-cta">Work your own numbers through ${calculatorPhrase}.</p>
+
     <div class="related" aria-labelledby="more-heading">
       <h2 id="more-heading">More guides</h2>
       <ul>
@@ -514,17 +602,31 @@ ${relatedLinks}
 
 ${disclaimer}`;
 
-  const jsonld = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: article.h1,
-    description: article.description,
-    datePublished: article.date,
-    dateModified: article.date,
-    author: { '@type': 'Organization', name: SITE.name },
-    publisher: { '@type': 'Organization', name: SITE.name },
-    mainEntityOfPage: absolute(`/articles/${article.slug}.html`),
-  }).replace(/<\//g, '<\\/');
+  const jsonld = ld([
+    {
+      '@type': 'Article',
+      headline: article.h1,
+      description: article.description,
+      datePublished: article.date,
+      dateModified: article.date,
+      inLanguage: 'en',
+      image: absolute('/assets/og-image.png'),
+      author: { '@id': ORG_ID },
+      publisher: { '@id': ORG_ID },
+      isPartOf: { '@id': SITE_ID },
+      mainEntityOfPage: absolute(`/articles/${article.slug}`),
+      about: article.calculators.map((slug) => ({
+        '@type': 'WebApplication',
+        name: CONTENT[slug].h1,
+        url: absolute(`/${slug}`),
+      })),
+    },
+    breadcrumbLd([
+      { name: 'Home', path: '/' },
+      { name: 'Guides', path: '/articles/' },
+      { name: article.h1, path: `/articles/${article.slug}` },
+    ]),
+  ]);
 
   return layout({
     title: article.title,
@@ -562,6 +664,19 @@ function articlesIndexPage() {
 ${items}
   </ul>`;
 
+  const jsonld = ld([
+    webPageLd('CollectionPage', {
+      name: 'Guides: The Maths Behind the Calculators',
+      description:
+        'Fourteen guides on interest, loans, mortgages, credit cards, savings and retirement. Each one links to the calculators it explains.',
+      path: '/articles/',
+    }),
+    breadcrumbLd([
+      { name: 'Home', path: '/' },
+      { name: 'Guides', path: '/articles/' },
+    ]),
+  ]);
+
   return layout({
     title: 'Guides: The Maths Behind the Calculators',
     description:
@@ -569,6 +684,7 @@ ${items}
     path: '/articles/',
     body,
     active: 'articles',
+    jsonld,
   });
 }
 
@@ -621,7 +737,7 @@ ${urls
   .map(
     (path) => `  <url>
     <loc>${absolute(path)}</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>${SITE.updated}</lastmod>
   </url>`
   )
   .join('\n')}

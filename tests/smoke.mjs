@@ -213,6 +213,108 @@ for (const file of ['404.html', 'about.html', 'contact.html', 'privacy.html', 't
 }
 ok(text('contact.html').includes('qr.generator.contact@gmail.com'), 'contact.html', 'contact address missing');
 
+// Structured data: every page carries one @graph that parses and has the right
+// types for its page kind, plus a breadcrumb trail.
+const pageKind = (file) => {
+  if (file === 'index.html') return 'home';
+  if (file === 'articles/index.html') return 'guidesIndex';
+  if (file.startsWith('articles/')) return 'article';
+  if (CALCULATOR_PAGES.includes(file.replace(/\.html$/, ''))) return 'calculator';
+  return 'static';
+};
+const expectedTypes = {
+  home: ['WebSite', 'Organization', 'WebPage'],
+  guidesIndex: ['CollectionPage', 'BreadcrumbList'],
+  article: ['Article', 'BreadcrumbList'],
+  calculator: ['WebApplication', 'FAQPage', 'BreadcrumbList'],
+  static: ['BreadcrumbList'],
+};
+for (const file of htmlFiles) {
+  if (file === '404.html') continue;
+  const html = text(file);
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  ok(blocks.length === 1, file, `${blocks.length} structured data blocks, expected 1`);
+  if (blocks.length !== 1) continue;
+  let data = null;
+  try {
+    data = JSON.parse(blocks[0][1]);
+  } catch {
+    ok(false, file, 'structured data is not valid JSON');
+    continue;
+  }
+  ok(data['@context'] === 'https://schema.org', file, 'structured data has no schema.org context');
+  const graph = data['@graph'] || [];
+  const types = graph.map((node) => node['@type']);
+  for (const type of expectedTypes[pageKind(file)]) {
+    ok(types.includes(type), file, `structured data is missing ${type}`);
+  }
+  ok(!JSON.stringify(data).includes('"undefined"'), file, 'structured data contains undefined');
+  const crumbs = graph.find((node) => node['@type'] === 'BreadcrumbList');
+  if (pageKind(file) !== 'home') {
+    ok(Boolean(crumbs), file, 'no BreadcrumbList');
+    if (crumbs) {
+      const items = crumbs.itemListElement || [];
+      ok(items.length >= 2, file, `breadcrumb has ${items.length} items`);
+      ok(items.every((item, i) => item.position === i + 1 && item.name && item.item), file, 'breadcrumb items are incomplete');
+      ok(items.every((item) => item.item.startsWith(DOMAIN)), file, 'breadcrumb points outside the site');
+    }
+  }
+}
+
+// Required fields for the schema types the site uses.
+const required = {
+  WebApplication: ['name', 'url', 'applicationCategory', 'offers'],
+  FAQPage: ['mainEntity'],
+  Article: ['headline', 'image', 'datePublished', 'dateModified', 'author', 'publisher', 'mainEntityOfPage'],
+  BreadcrumbList: ['itemListElement'],
+  WebSite: ['name', 'url'],
+  Organization: ['name', 'url', 'logo'],
+  WebPage: ['name', 'url'],
+  CollectionPage: ['name', 'url'],
+  AboutPage: ['name', 'url'],
+  ContactPage: ['name', 'url'],
+};
+for (const file of htmlFiles) {
+  if (file === '404.html') continue;
+  const html = text(file);
+  const block = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  if (!block) continue;
+  const graph = JSON.parse(block[1])['@graph'] || [];
+  for (const node of graph) {
+    const fields = required[node['@type']];
+    if (!fields) continue;
+    for (const field of fields) {
+      ok(node[field] !== undefined && node[field] !== '' && node[field] !== null, file, `${node['@type']} is missing ${field}`);
+    }
+  }
+  const faq = graph.find((node) => node['@type'] === 'FAQPage');
+  if (faq) {
+    ok(faq.mainEntity.length >= 3, file, `FAQPage has ${faq.mainEntity.length} questions`);
+    ok(faq.mainEntity.every((q) => q.name && q.acceptedAnswer && q.acceptedAnswer.text), file, 'FAQPage entry is incomplete');
+  }
+  const app = graph.find((node) => node['@type'] === 'WebApplication');
+  if (app) {
+    ok(app.offers && app.offers.price === '0', file, 'WebApplication is not marked free');
+    ok(app.url.startsWith(DOMAIN), file, 'WebApplication url is off-site');
+  }
+}
+
+// Every guide links to its calculators inside the body, not only in the header panel.
+for (const article of ARTICLES) {
+  const html = text(`articles/${article.slug}.html`);
+  const bodyLinks = (html.match(/<p class="article-cta">[\s\S]*?<\/p>/) || [''])[0];
+  ok(bodyLinks.includes('href="/'), `articles/${article.slug}.html`, 'no in-body calculator link');
+}
+
+// Anchor text: internal links describe where they go.
+for (const file of htmlFiles) {
+  const html = text(file);
+  for (const match of html.matchAll(/<a\s[^>]*href="\/(?:[a-z0-9-]+|articles\/[a-z0-9-]+)"[^>]*>([^<]{0,40})<\/a>/g)) {
+    const label = match[1].trim().toLowerCase();
+    ok(!['click here', 'read more', 'learn more', 'here', 'more'].includes(label), file, `weak anchor text "${label}"`);
+  }
+}
+
 // Palette contrast: WCAG AA needs 4.5:1 for text and 3:1 for graphics.
 const css = text('assets/styles.css');
 function tokenBlock(from) {

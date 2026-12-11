@@ -1606,3 +1606,14 @@ tbody th {
       0 10px 28px rgba(0, 0, 0, 0.3);
   }
 }
+
+/* In-body link from a guide to the calculators it explains -------------- */
+
+.article-cta {
+  margin: var(--space-5) 0 0;
+  padding: var(--space-4) var(--space-5);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+  font-size: 15px;
+}

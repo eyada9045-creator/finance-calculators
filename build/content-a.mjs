@@ -7,7 +7,7 @@ import { fmtMoney, fmtNumber, fmtPct, monthsText } from '../assets/format.js';
 export const contentLoans = {
   'loan-payment': {
     h1: 'Loan payment calculator',
-    title: 'Loan Payment Calculator: Monthly Payment and Interest',
+    title: 'Loan Calculator: Monthly Payment, Interest and Total Cost',
     description:
       'Work out the monthly payment on a fixed-rate loan, plus total interest and total repaid. Enter the amount, rate and term to see the full amortization.',
     summary: 'Monthly payment, total interest and total repaid on a fixed-rate loan.',
@@ -67,7 +67,7 @@ export const contentLoans = {
     description:
       'Estimate a monthly mortgage payment with principal, interest, property tax and home insurance broken out. See total interest over the term.',
     summary: 'Principal and interest, plus property tax and insurance, broken out monthly.',
-    related: ['loan-payment', 'early-loan-payoff', 'loan-comparison'],
+    related: ['loan-payment', 'early-loan-payoff', 'loan-comparison', 'savings-goal'],
     answers: [
       'A mortgage payment is usually four things added together: principal, interest, property tax and home insurance. This calculator shows the whole figure and then breaks it apart, so you can see how much of the payment actually reduces what you owe.',
       'It handles the loan itself and the two costs most often paid through an escrow account. It does not include mortgage insurance, homeowners association dues, or maintenance, all of which belong in a household budget but are not part of the loan.',

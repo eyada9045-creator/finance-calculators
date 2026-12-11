@@ -5,7 +5,7 @@ import { fmtMoney, fmtNumber, fmtPct, monthsText } from '../assets/format.js';
 export const contentInvesting = {
   'early-loan-payoff': {
     h1: 'Early loan payoff calculator',
-    title: 'Early Loan Payoff Calculator: Extra Payments',
+    title: 'Extra Payment Calculator: Payoff Time and Interest Saved',
     description:
       'See how much time and interest an extra monthly payment saves on a loan. Compare the payoff date and total interest with and without the extra amount.',
     summary: 'Months and interest saved by adding a fixed amount to each payment.',
@@ -173,7 +173,7 @@ export const contentInvesting = {
 
   'discount-calculator': {
     h1: 'Discount calculator',
-    title: 'Discount Calculator: Sale Price and Savings',
+    title: 'Discount Calculator: Percent Off and Sale Price',
     description:
       'Work out a sale price from an original price and a discount percentage, and see exactly how much the discount saves.',
     summary: 'Sale price and money saved from an original price and a discount.',

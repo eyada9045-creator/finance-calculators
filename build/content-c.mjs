@@ -6,7 +6,7 @@ import { fmtMoney, fmtNumber, fmtPct, monthsText } from '../assets/format.js';
 export const contentBorrowing = {
   'sales-tax-vat': {
     h1: 'Sales tax and VAT calculator',
-    title: 'Sales Tax and VAT Calculator: Add or Extract Tax',
+    title: 'Sales Tax Calculator: Add or Remove Tax From a Price',
     description:
       'Add sales tax or VAT to a net price, or extract the tax from a gross total. Works for state sales tax, county rates and national VAT.',
     summary: 'Add tax to a net price or pull the tax back out of a gross total.',
@@ -68,7 +68,7 @@ export const contentBorrowing = {
     description:
       'Compare two loan offers side by side on monthly payment, total interest, fees and total cost, and see which one is cheaper overall.',
     summary: 'Two offers side by side: payment, interest, fees and total cost.',
-    related: ['loan-payment', 'mortgage-payment', 'early-loan-payoff'],
+    related: ['loan-payment', 'mortgage-payment', 'early-loan-payoff', 'credit-card-payoff'],
     answers: [
       'Lenders compete on the numbers that look best in an advertisement: the monthly payment, or the rate. Neither tells you which loan costs less. A longer term lowers the payment and raises the total; a low rate with high fees can lose to a higher rate with none.',
       'This calculator puts two offers on the same loan amount and compares them on total cost: every payment plus the fees paid up front. That is the number that decides which offer is cheaper.',

@@ -12,13 +12,14 @@ export const SITE = {
     'Twelve calculators for loans, savings, investing and everyday prices. Each page shows the formula, a worked example and a result that updates as you type.',
   contactEmail: 'qr.generator.contact@gmail.com',
   year: 2026,
+  updated: '2026-12-11',
 };
 
 export const HOME = {
-  title: 'Finance Calculators: Loans, Savings and Investing',
+  title: 'Free Finance Calculators: Loans, Savings, Investing',
   description:
-    'Twelve free finance calculators for loans, mortgages, savings, investing, tax and discounts. Each one shows the formula, a worked example and a live result.',
-  h1: 'Finance calculators you can check yourself',
+    'Twelve free finance calculators for loans, mortgages, savings, investing, sales tax and discounts. Each one prints the formula and works an example.',
+  h1: 'Know your numbers before you commit.',
   lede: 'Twelve calculators for loans, mortgages, savings, investing and everyday prices. Every page shows the formula it uses, a worked example with real numbers, and answers to the questions people actually ask. No accounts, no trackers, nothing leaves your browser.',
   how: [
     'Each calculator runs in your browser and uses the standard formula for the job: the annuity formula for loan payments, the future value of an annuity for savings, the compound growth formula for returns. The formula is printed on the page, so you can check the arithmetic by hand rather than taking a number on trust.',
@@ -31,6 +32,7 @@ export const HOME = {
 };
 
 export const ABOUT = {
+  ldType: 'AboutPage',
   title: 'About This Site',
   description:
     'What this site is, how the calculators work, how the numbers are checked, and what it deliberately does not do.',
@@ -74,6 +76,7 @@ export const ABOUT = {
 };
 
 export const CONTACT = {
+  ldType: 'ContactPage',
   title: 'Contact',
   description:
     'How to reach the person who runs this site, how to report a wrong result, and what this site cannot help with.',
@@ -110,6 +113,7 @@ export const CONTACT = {
 };
 
 export const PRIVACY = {
+  ldType: 'WebPage',
   title: 'Privacy Policy',
   description:
     'What this site does and does not collect: calculations run in your browser, no accounts, no analytics, and what happens if advertising is enabled.',
@@ -184,6 +188,7 @@ export const PRIVACY = {
 };
 
 export const TERMS = {
+  ldType: 'WebPage',
   title: 'Terms of Use',
   description:
     'The terms for using this site: estimates only, no financial advice, no warranty, and limits on liability.',
