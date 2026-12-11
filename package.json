@@ -10,7 +10,8 @@
     "check": "node tests/run-tests.mjs && node build/build.mjs && node scripts/package.mjs && node tests/smoke.mjs",
     "deploy": "wrangler deploy",
     "preview": "wrangler versions upload",
-    "deploy:check": "npm run check && wrangler deploy"
+    "deploy:check": "npm run check && wrangler deploy",
+    "dev": "wrangler dev"
   },
   "devDependencies": {
     "wrangler": "^4.173.1"

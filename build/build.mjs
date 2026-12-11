@@ -496,10 +496,21 @@ ${items}
 /* ------------------------------------------------------------------ output */
 
 const files = [];
+
+// Cloudflare serves an individual page at /name and redirects /name.html to it
+// (html_handling: auto-trailing-slash). Every link, canonical and sitemap entry
+// therefore uses the extensionless form, so no internal link takes a redirect.
+function prettyUrls(text) {
+  const domain = SITE.url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return text
+    .replace(new RegExp(`${domain}/([^"'\\s<>#?]*?)\\.html`, 'g'), `${SITE.url}/$1`)
+    .replace(/href="\/([^"#?]*?)\.html"/g, 'href="/$1"');
+}
+
 function write(name, contents) {
   const target = join(ROOT, name);
   mkdirSync(join(target, '..'), { recursive: true });
-  writeFileSync(target, contents);
+  writeFileSync(target, name.endsWith('.html') || name.endsWith('.xml') ? prettyUrls(contents) : contents);
   files.push(name);
 }
 

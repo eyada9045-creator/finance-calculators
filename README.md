@@ -29,6 +29,13 @@ calculators it explains, and each linked from them.
 
 **Static pages**: `/about.html`, `/contact.html`, `/privacy.html`, `/terms.html`, `/404.html`.
 
+## URLs
+
+Cloudflare serves an individual page at `/loan-payment` and redirects `/loan-payment.html` to it
+(`html_handling: auto-trailing-slash`). Every internal link, canonical tag, `og:url` and sitemap
+entry therefore uses the extensionless form, so nothing on the site takes a redirect. The files on
+disk keep their `.html` names.
+
 ## The domain lives in one place
 
 `build/domain.txt` holds the live address. It is the only source. To point the site at a real
@@ -78,13 +85,10 @@ node tests/run-tests.mjs  # 97 unit tests for the twelve calculators
 node tests/smoke.mjs      # structure, metadata, links, article length, no placeholders
 ```
 
-To look at it locally:
-
-```sh
-python3 -m http.server 8000
-```
-
-then open http://localhost:8000/.
+To look at it locally, run `npm run dev`, which starts `wrangler dev` and serves `dist/` with the
+same routing rules as production, so `/loan-payment` and `/articles/` both work the way they do
+live. A plain static file server will not: the pages link to extensionless URLs, which Cloudflare
+resolves to the matching `.html` file.
 
 ## Deploying
 

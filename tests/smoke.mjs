@@ -60,6 +60,8 @@ function resolveInternal(href, fromFile) {
     : resolve(dirname(join(root, fromFile)), clean);
   if (existsSync(base)) return true;
   if (existsSync(join(base, 'index.html'))) return true;
+  // extensionless URLs: /loan-payment is served from loan-payment.html
+  if (!/\.[a-z0-9]+$/i.test(clean) && existsSync(`${base}.html`)) return true;
   return base;
 }
 
@@ -84,7 +86,7 @@ for (const file of htmlFiles) {
     ? '/'
     : file.endsWith('index.html')
       ? `/${dirname(file)}/`
-      : `/${file}`;
+      : `/${file.replace(/\.html$/, '')}`;
   ok(canonical === DOMAIN + expectedPath, file, `canonical ${canonical} should be ${DOMAIN + expectedPath}`);
 
   for (const prop of ['og:title', 'og:description', 'og:url', 'og:image', 'og:type']) {
@@ -139,10 +141,10 @@ for (const slug of CALCULATOR_PAGES) {
 // Home page: lists every calculator and every guide.
 const home = text('index.html');
 for (const slug of CALCULATOR_PAGES) {
-  ok(home.includes(`href="/${slug}.html"`), 'index.html', `does not link to ${slug}.html`);
+  ok(home.includes(`href="/${slug}"`), 'index.html', `does not link to /${slug}`);
 }
 for (const article of ARTICLES) {
-  ok(home.includes(`href="/articles/${article.slug}.html"`), 'index.html', `does not link to article ${article.slug}`);
+  ok(home.includes(`href="/articles/${article.slug}"`), 'index.html', `does not link to article ${article.slug}`);
 }
 
 // Articles: length, links, and that each one links at least two calculators.
@@ -153,10 +155,10 @@ for (const article of ARTICLES) {
   const words = wordCount(article);
   ok(words >= 800 && words <= 1200, file, `${words} words (must be 800-1200)`);
   const html = text(file);
-  const calcLinks = new Set([...html.matchAll(/href="\/([a-z-]+)\.html"/g)].map((m) => m[1]));
+  const calcLinks = new Set([...html.matchAll(/href="\/([a-z-]+)"/g)].map((m) => m[1]));
   const linked = CALCULATOR_PAGES.filter((slug) => calcLinks.has(slug));
   ok(linked.length >= 2, file, `links only ${linked.length} calculators`);
-  const articleLinks = [...html.matchAll(/href="\/articles\/([a-z-]+)\.html"/g)].map((m) => m[1]);
+  const articleLinks = [...html.matchAll(/href="\/articles\/([a-z-]+)"/g)].map((m) => m[1]);
   ok(articleLinks.length >= 2, file, 'links fewer than 2 other guides');
   ok(/application\/ld\+json/.test(html), file, 'missing article structured data');
   ok(!visibleHas(html, 'placeholder'), file, 'contains the word placeholder');
@@ -172,15 +174,19 @@ const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const listed = new Set(locs);
 const pages = htmlFiles.filter((f) => f !== '404.html');
 for (const file of pages) {
-  const url = DOMAIN + (file === 'index.html' ? '/' : `/${file}`);
-  const dir = DOMAIN + '/' + dirname(file) + '/';
-  ok(listed.has(url) || (file.endsWith('index.html') && listed.has(dir)), 'sitemap.xml', `missing ${url}`);
+  const url = DOMAIN + (file === 'index.html'
+    ? '/'
+    : file.endsWith('index.html')
+      ? `/${dirname(file)}/`
+      : `/${file.replace(/\.html$/, '')}`);
+  ok(listed.has(url), 'sitemap.xml', `missing ${url}`);
 }
 for (const loc of locs) {
   const path = loc.slice(DOMAIN.length) || '/';
   let target = path.slice(1);
   if (path === '/') target = 'index.html';
   else if (path.endsWith('/')) target = path.slice(1) + 'index.html';
+  else if (!/\.[a-z0-9]+$/i.test(target)) target += '.html';
   ok(existsSync(join(root, target)), 'sitemap.xml', `lists ${loc} but no such file`);
 }
 ok(!listed.has(DOMAIN + '/404.html'), 'sitemap.xml', '404 page should not be in the sitemap');
