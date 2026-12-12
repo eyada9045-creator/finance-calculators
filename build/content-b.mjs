@@ -66,6 +66,7 @@ export const contentInvesting = {
     answers: [
       'Return on investment compares what you put in with what you got out. The total return is simple: profit divided by cost. The annualized return is the same idea adjusted for time, expressed as a yearly rate.',
       'The annualized figure is the one to use when comparing two investments held for different lengths of time. A 50% total return over ten years and a 50% total return over two years are the same total and very different performance.',
+      'What counts as cost is where most calculations go wrong. It is everything needed to own the investment and to get out of it: the purchase price, commission, platform fees, and the tax on the way out if the figure you enter is after tax. A return measured on the purchase price alone is gross of the costs that decided the outcome.',
     ],
     formula: {
       block: [
@@ -80,6 +81,7 @@ export const contentInvesting = {
       explain: [
         'The annualized return is the constant yearly rate that would turn the cost into the final value over the holding period if it compounded smoothly. It is the same calculation as CAGR, applied to a single purchase and a single sale.',
         'Both figures ignore tax and inflation, and both assume no money was added or withdrawn along the way. If you bought in installments or took dividends out, the result is an approximation of the return, not the internal rate of return.',
+        'The annualized figure also assumes a single purchase and a single sale on the dates you enter. Money that moved in between makes the number less reliable the larger those flows were, so treat it as a description of the period rather than a verdict on the investment.',
       ],
     },
     example: {
@@ -112,6 +114,10 @@ export const contentInvesting = {
         q: 'Does this handle regular contributions?',
         a: 'No. It assumes one amount in and one amount out. For monthly deposits use the compound interest calculator, which models contributions and growth separately.',
       },
+      {
+        q: 'Is ROI the same as profit?',
+        a: 'Profit is a dollar amount and ROI is a percentage. A $500 profit on a $10,000 investment is a 5% return, and the same $500 on a $1,000 investment is 50%. The dollar figure says what you made; the percentage says how hard the money worked.',
+      },
     ],
   },
 
@@ -125,6 +131,7 @@ export const contentInvesting = {
     answers: [
       'CAGR is the single yearly rate that would take a starting value to an ending value over a given number of years, assuming steady compounding. It smooths out the bumpy path in between and gives you one number to compare against other investments, other companies, or another period.',
       'It is a description, not a promise. Two investments with the same CAGR can have very different histories, and a CAGR hides every drawdown along the way.',
+      'The figure is also only as good as its endpoints. A starting value taken at a peak and an ending value taken at a trough will produce a CAGR that describes the two dates rather than the investment, which is why the period belongs next to the number whenever it is quoted.',
     ],
     formula: {
       block: ['CAGR = (ending value ÷ starting value)^(1 ÷ years) − 1'],
@@ -136,6 +143,7 @@ export const contentInvesting = {
       explain: [
         'The ratio of ending to starting value is the total multiple. Taking the n-th root of that multiple, where n is the number of years, spreads it evenly across the period. Subtracting one turns the multiple into a growth rate.',
         'The convention: the period is measured in years and partial years are allowed, so 18 months is 1.5 years. The result is an annual rate compounded once a year.',
+        'A CAGR of 12% over ten years does not mean 12% in any single year. It is the constant rate that would have produced the same ending value, and the real path can include years well above it and years below zero.',
       ],
     },
     example: {
@@ -168,6 +176,10 @@ export const contentInvesting = {
         q: 'Why does a short period give a strange CAGR?',
         a: 'Compounding annualizes small moves. A 10% gain in one month becomes an annual rate of over 200% when expressed as a CAGR, which is arithmetically correct and practically meaningless. Treat CAGR over periods shorter than a year with care.',
       },
+      {
+        q: 'What period should I use?',
+        a: 'One that includes at least one decline, if the data allows it. Five to ten years is usual for an investment and three to five for a business. A window chosen to start at a low point and end at a high one flatters the figure, and readers assume the choice was deliberate.',
+      },
     ],
   },
 
@@ -181,6 +193,8 @@ export const contentInvesting = {
     answers: [
       'This calculator turns a percentage discount into the two numbers that matter in a shop: what you pay and what you save. Enter the original price and the discount, and it does the rest.',
       'It is also useful in reverse: check whether a "was" price in an advertisement is a real discount, or whether a 30% off deal on an inflated original price is worth the trip.',
+      'A discount is a saving only if you were going to buy the item at the full price. Twenty percent off something you did not need means spending the other eighty percent, which is the part of the arithmetic shops would rather you did not run.',
+      'Successive discounts are the other common trap. Offers of 20% and then 10% come to 28%, not 30%, because the second one is taken off the reduced price. The same logic makes a pack with 20% extra free a 16.7% discount rather than a 20% one.',
     ],
     formula: {
       block: ['Amount saved = price × discount ÷ 100', 'Sale price = price − amount saved'],
@@ -191,6 +205,7 @@ export const contentInvesting = {
       explain: [
         'A percentage discount is always taken off the original price. The amount saved is the price multiplied by the rate, and the sale price is what remains.',
         'Discounts applied one after another do not add. A 20% discount followed by a 10% discount is 28% off in total, because the second discount is calculated on the already reduced price, not on the original.',
+        'The base matters more than the rate. A discount is a percentage of the original price, and a second discount is a percentage of the price after the first, so two rates cannot simply be added together.',
       ],
     },
     example: {
@@ -216,6 +231,10 @@ export const contentInvesting = {
       {
         q: 'What does "extra 20% off sale prices" mean?',
         a: 'That the 20% comes off the already reduced price, not the original. A $100 item already marked down 30% to $70 becomes $56, which is 44% off the original, not 50%.',
+      },
+      {
+        q: 'How do I find the original price from a sale price?',
+        a: 'Divide by the fraction you paid. If an item is 30% off and costs $70, you paid 70% of the original, so the original was 70 divided by 0.7, which is $100. Multiplying by the discount rate instead is the mistake that produces a wrong answer.',
       },
     ],
   },

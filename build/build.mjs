@@ -31,6 +31,16 @@ const absolute = (path) => `${SITE.url}${path}`;
    each other by @id instead of repeating the publisher on every page. */
 const ORG_ID = `${SITE.url}/#organization`;
 const SITE_ID = `${SITE.url}/#website`;
+const AUTHOR_ID = `${SITE.url}/#author`;
+
+const authorLd = {
+  '@type': 'Person',
+  '@id': AUTHOR_ID,
+  name: SITE.authorName,
+  url: absolute('/about'),
+  description: SITE.authorBio,
+  worksFor: { '@id': ORG_ID },
+};
 
 const ld = (graph) => JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/<\//g, '<\\/');
 
@@ -528,6 +538,7 @@ ${sections}
 
   const jsonld = ld([
     webPageLd(page.ldType || 'WebPage', { name: page.title, description: page.description, path }),
+    ...(page.ldType === 'AboutPage' ? [authorLd] : []),
     breadcrumbLd([
       { name: 'Home', path: '/' },
       { name: page.h1, path },
@@ -597,7 +608,7 @@ ${section.p.map((paragraph) => `    <p>${paragraph}</p>`).join('\n')}`
     <p class="eyebrow">Guide</p>
     <h1>${esc(article.h1)}</h1>
     <p class="lede">${esc(article.standfirst)}</p>
-    <p class="article-meta">${dateText(article.date)} &middot; ${readingMinutes(article)} min read</p>
+    <p class="article-meta">By ${esc(SITE.authorName)} &middot; ${dateText(article.date)} &middot; ${readingMinutes(article)} min read</p>
   </div>
 
   <article class="prose">
@@ -623,6 +634,7 @@ ${relatedLinks}
 ${disclaimer}`;
 
   const jsonld = ld([
+    authorLd,
     {
       '@type': 'Article',
       headline: article.h1,
@@ -631,7 +643,7 @@ ${disclaimer}`;
       dateModified: article.date,
       inLanguage: 'en',
       image: absolute('/assets/og-image.png'),
-      author: { '@id': ORG_ID },
+      author: { '@id': AUTHOR_ID },
       publisher: { '@id': ORG_ID },
       isPartOf: { '@id': SITE_ID },
       mainEntityOfPage: absolute(`/articles/${article.slug}`),

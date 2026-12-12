@@ -5,9 +5,10 @@ import { articlesA } from './articles-a.mjs';
 import { articlesB } from './articles-b.mjs';
 import { articlesC } from './articles-c.mjs';
 import { articlesD } from './articles-d.mjs';
+import { articlesE } from './articles-e.mjs';
 import { CALCS } from '../assets/calculators.js';
 
-export const ARTICLES = [...articlesA, ...articlesB, ...articlesC, ...articlesD];
+export const ARTICLES = [...articlesA, ...articlesB, ...articlesC, ...articlesD, ...articlesE];
 
 export const ORDERED_CALCULATORS = Object.keys(CALCS);
 

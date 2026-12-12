@@ -1,6 +1,6 @@
 # Finance Calculators
 
-A static site with twelve finance calculators and fourteen guides. No framework, no build step
+A static site with twelve finance calculators and twenty guides. No framework, no build step
 needed to deploy, no server, no database, no accounts. Every calculation runs in
 the browser.
 
@@ -24,7 +24,7 @@ example, four FAQs, and links to related calculators)
 11. Credit card payoff: `/credit-card-payoff.html`
 12. Retirement projection: `/retirement-savings.html`
 
-**Guides**: fourteen articles of 800 to 1,200 words under `/articles/`, each linking to the
+**Guides**: twenty articles of 800 to 1,200 words under `/articles/`, each linking to the
 calculators it explains, and each linked from them.
 
 **Static pages**: `/about.html`, `/contact.html`, `/privacy.html`, `/terms.html`, `/404.html`.
@@ -72,6 +72,7 @@ build/articles-a.mjs  guides 1 to 4
 build/articles-b.mjs  guides 5 to 8
 build/articles-c.mjs  guides 9 to 11
 build/articles-d.mjs  guides 12 to 14
+build/articles-e.mjs  guides 15 to 20
 build/articles.mjs    guide index, word counts, cross-link checks
 build/build.mjs       writes every HTML page, sitemap.xml and robots.txt
 build/make-assets.py  regenerates the favicons and the social preview image
@@ -97,11 +98,11 @@ and `npm run build` fills it, so nothing but the pages, their assets and the cra
 published:
 
 ```sh
-npm run check      # 97 unit tests, rebuild, package into dist/, 2344 page checks
+npm run check      # 97 unit tests, rebuild, package into dist/, 5139 page checks
 npx wrangler deploy
 ```
 
-`dist/` holds 48 files: the 33 pages, `assets/`, `sitemap.xml`, `robots.txt` and the icons. Tests,
+`dist/` holds 57 files: the 39 pages, `assets/`, `sitemap.xml`, `robots.txt` and the icons. Tests,
 build scripts, `README.md` and the rest of the repository stay out of it.
 
 On Cloudflare's Workers "From Git repository" flow the values are: project name
@@ -119,7 +120,7 @@ for deploying:
 node tests/run-tests.mjs   # 97 unit tests for the twelve calculators
 node build/build.mjs       # regenerate every page from the modules
 node scripts/package.mjs   # copy the deployable files into dist/
-node tests/smoke.mjs       # 2344 page checks over all 33 pages
+node tests/smoke.mjs       # 5139 page checks over all 39 pages
 ```
 
 The smoke test covers metadata lengths, canonical and social tags, every internal link, one `h1`

@@ -37,7 +37,7 @@
 <script type="module" src="/assets/theme.js"></script>
 <script type="module" src="/assets/app.js"></script>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ROI calculator","url":"https://finlycalc.pages.dev/roi","description":"Calculate return on investment from cost, final value and holding period, with both total return and annualized return so different investments compare fairly.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Works in any modern browser. Results update as you type.","isPartOf":{"@id":"https://finlycalc.pages.dev/#website"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is the annualized return lower than the total return?","acceptedAnswer":{"@type":"Answer","text":"Because the total is spread over several years. A 35% total return over three years is about 10.5% a year compounded, not 11.7% a year (35 divided by 3). Dividing by the number of years overstates the yearly rate, which is why compounding has to be built into the calculation."}},{"@type":"Question","name":"Should fees be in the cost?","acceptedAnswer":{"@type":"Answer","text":"Yes. Include commissions, platform fees, and any costs of buying or selling. A fee that looks small at the start compounds against you: 2% a year on a 7% return takes close to a third of the growth over twenty years."}},{"@type":"Question","name":"What if the investment lost money?","acceptedAnswer":{"@type":"Answer","text":"Enter a final value below the cost. The total return comes out negative and the annualized return is negative too. A total loss, where the final value is zero, gives an annualized return of minus 100%."}},{"@type":"Question","name":"Does this handle regular contributions?","acceptedAnswer":{"@type":"Answer","text":"No. It assumes one amount in and one amount out. For monthly deposits use the compound interest calculator, which models contributions and growth separately."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://finlycalc.pages.dev/"},{"@type":"ListItem","position":2,"name":"ROI calculator","item":"https://finlycalc.pages.dev/roi"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ROI calculator","url":"https://finlycalc.pages.dev/roi","description":"Calculate return on investment from cost, final value and holding period, with both total return and annualized return so different investments compare fairly.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Works in any modern browser. Results update as you type.","isPartOf":{"@id":"https://finlycalc.pages.dev/#website"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is the annualized return lower than the total return?","acceptedAnswer":{"@type":"Answer","text":"Because the total is spread over several years. A 35% total return over three years is about 10.5% a year compounded, not 11.7% a year (35 divided by 3). Dividing by the number of years overstates the yearly rate, which is why compounding has to be built into the calculation."}},{"@type":"Question","name":"Should fees be in the cost?","acceptedAnswer":{"@type":"Answer","text":"Yes. Include commissions, platform fees, and any costs of buying or selling. A fee that looks small at the start compounds against you: 2% a year on a 7% return takes close to a third of the growth over twenty years."}},{"@type":"Question","name":"What if the investment lost money?","acceptedAnswer":{"@type":"Answer","text":"Enter a final value below the cost. The total return comes out negative and the annualized return is negative too. A total loss, where the final value is zero, gives an annualized return of minus 100%."}},{"@type":"Question","name":"Does this handle regular contributions?","acceptedAnswer":{"@type":"Answer","text":"No. It assumes one amount in and one amount out. For monthly deposits use the compound interest calculator, which models contributions and growth separately."}},{"@type":"Question","name":"Is ROI the same as profit?","acceptedAnswer":{"@type":"Answer","text":"Profit is a dollar amount and ROI is a percentage. A $500 profit on a $10,000 investment is a 5% return, and the same $500 on a $1,000 investment is 50%. The dollar figure says what you made; the percentage says how hard the money worked."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://finlycalc.pages.dev/"},{"@type":"ListItem","position":2,"name":"ROI calculator","item":"https://finlycalc.pages.dev/roi"}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -109,6 +109,7 @@
     <h2 id="answers-heading">What this calculator answers</h2>
     <p>Return on investment compares what you put in with what you got out. The total return is simple: profit divided by cost. The annualized return is the same idea adjusted for time, expressed as a yearly rate.</p>
     <p>The annualized figure is the one to use when comparing two investments held for different lengths of time. A 50% total return over ten years and a 50% total return over two years are the same total and very different performance.</p>
+    <p>What counts as cost is where most calculations go wrong. It is everything needed to own the investment and to get out of it: the purchase price, commission, platform fees, and the tax on the way out if the figure you enter is after tax. A return measured on the purchase price alone is gross of the costs that decided the outcome.</p>
 
     <h2>The formula</h2>
     <div class="formula"><code>Total return = (final value − cost) ÷ cost × 100<br>Annualized return = ((final value ÷ cost)^(1 ÷ years) − 1) × 100</code></div>
@@ -119,6 +120,7 @@
     </ul>
     <p>The annualized return is the constant yearly rate that would turn the cost into the final value over the holding period if it compounded smoothly. It is the same calculation as CAGR, applied to a single purchase and a single sale.</p>
     <p>Both figures ignore tax and inflation, and both assume no money was added or withdrawn along the way. If you bought in installments or took dividends out, the result is an approximation of the return, not the internal rate of return.</p>
+    <p>The annualized figure also assumes a single purchase and a single sale on the dates you enter. Money that moved in between makes the number less reliable the larger those flows were, so treat it as a description of the period rather than a verdict on the investment.</p>
 
     <h2>Worked example</h2>
     <div class="example">
@@ -148,6 +150,10 @@
     <summary>Does this handle regular contributions?</summary>
     <p>No. It assumes one amount in and one amount out. For monthly deposits use the compound interest calculator, which models contributions and growth separately.</p>
   </details>
+  <details>
+    <summary>Is ROI the same as profit?</summary>
+    <p>Profit is a dollar amount and ROI is a percentage. A $500 profit on a $10,000 investment is a 5% return, and the same $500 on a $1,000 investment is 50%. The dollar figure says what you made; the percentage says how hard the money worked.</p>
+  </details>
 </div>
   </section>
 
@@ -164,6 +170,7 @@
   <h2 id="reading-heading">Guides that go further</h2>
   <ul>
     <li><a href="/articles/cagr-versus-average-return">CAGR vs Average Return: Why the Average Lies</a></li>
+    <li><a href="/articles/unit-price-and-discounts">Unit Price: The Number That Beats a Discount</a></li>
   </ul>
 </section>
 

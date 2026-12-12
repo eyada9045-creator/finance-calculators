@@ -11,8 +11,11 @@ export const SITE = {
   tagline:
     'Twelve calculators for loans, savings, investing and everyday prices. Each page shows the formula, a worked example and a result that updates as you type.',
   contactEmail: 'qr.generator.contact@gmail.com',
+  authorName: 'Eyad',
+  authorBio:
+    'Builds and maintains this site: the calculators, the guides, and the tests that check every number against a second calculation.',
   year: 2026,
-  updated: '2026-12-11',
+  updated: '2026-12-12',
   // Search Console verification token. One place to change if it is ever reissued.
   verification: {
     google: 'Ngt52U1uq7Ob7id_no13tJJAy6NHIY1na_IG79wvY_4',
@@ -58,6 +61,13 @@ export const ABOUT = {
       ],
     },
     {
+      h: 'Who runs this site',
+      p: [
+        'My name is Eyad. I build and maintain this site: the calculators, the guides, and the tests that check every number against a second calculation. The email on the contact page reaches me directly.',
+        'I am not a licensed financial adviser and I sell no financial products. The site exists to make the arithmetic visible, which is why every page prints its formula and works an example with real numbers instead of asking you to trust a result.',
+      ],
+    },
+    {
       h: 'How the numbers are produced',
       p: [
         'Every calculation runs in your browser in plain JavaScript. Nothing is sent to a server, nothing is stored, and there is no account to create. The maths lives in one file that the pages and the test suite both use, so the numbers on the page and the numbers under test cannot drift apart.',
@@ -97,7 +107,7 @@ export const CONTACT = {
     {
       h: 'Email',
       p: [
-        'Write to <a href="mailto:qr.generator.contact@gmail.com">qr.generator.contact@gmail.com</a>. Every message is read by the person who maintains the site, usually within a few days.',
+        'Write to <a href="mailto:qr.generator.contact@gmail.com">qr.generator.contact@gmail.com</a>. Every message is read by Eyad, who builds and maintains the site, usually within a few days.',
         'The address is also the one to use for questions about how a calculator works, corrections to a guide, and permission requests for reusing content.',
       ],
     },

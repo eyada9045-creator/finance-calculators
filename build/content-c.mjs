@@ -14,6 +14,7 @@ export const contentBorrowing = {
     answers: [
       'Taxes on a price run in two directions. If you know the price before tax, you add the rate to reach the total. If you only know the total, you have to work backwards to find the price and the tax inside it.',
       'The second direction is where most people go wrong. Multiplying a gross total by the rate overstates the tax, because the tax was charged on the smaller, pre-tax amount. This calculator does the division properly.',
+      'The direction matters in bookkeeping as much as in shopping. A business that records tax as a percentage of the gross total overstates its tax and understates its sales, and the error repeats on every invoice it issues.',
     ],
     formula: {
       block: [
@@ -29,6 +30,7 @@ export const contentBorrowing = {
       explain: [
         'Adding tax is multiplication: the net price plus the rate applied to it. Extracting tax is the inverse operation, so it divides instead of multiplying. Both operations use the same rate; only the direction changes.',
         'The convention: a single combined rate. Where a sale is taxed by more than one authority, add the rates together first, because each is charged on the same net price. A 6% state rate plus a 2.25% county rate is 8.25% in total.',
+        'Where a price already includes tax, the rate applies to the smaller amount inside it. That is why the tax on a gross total is always less than the rate multiplied by the total, and why the division is not optional.',
       ],
     },
     example: {
@@ -58,6 +60,10 @@ export const contentBorrowing = {
       {
         q: 'Are all goods taxed at the same rate?',
         a: 'No. Many places charge reduced rates or nothing at all on food, medicine, or children\u2019s clothing, and some charge extra on specific items such as hotel rooms or fuel. Use the rate that applies to what you are buying.',
+      },
+      {
+        q: 'How do I add two tax rates?',
+        a: 'Add the rates, then apply the total once. A 6% state rate and a 2.25% local rate on the same sale come to 8.25%. Applying the second rate to the running total instead gives 8.385% and overstates the tax.',
       },
     ],
   },
