@@ -1707,3 +1707,30 @@ tbody th {
     margin-left: auto;
   }
 }
+
+/* Ad slot: reserved height so the unit cannot shift the page, and quiet
+   enough to sit inside the prose without competing with the content. */
+
+.ad-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-6) 0;
+  min-height: 320px;
+}
+
+.ad-slot-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ad-slot .adsbygoogle {
+  width: 100%;
+  /* A 336x280 rectangle is the largest common creative; reserving its height
+     means the unit fills reserved space instead of pushing the page. */
+  min-height: 280px;
+}

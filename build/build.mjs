@@ -110,6 +110,17 @@ const NAV_TOPICS = [
   { label: 'Tax', href: '/sales-tax-vat', slug: 'sales-tax-vat' },
 ];
 
+/* One responsive AdSense unit, reserved to a fixed height so it cannot push the
+   page around when it fills. Used once per calculator page and once per guide. */
+const adSlot = () =>
+  SITE.adsense && SITE.adsense.slot
+    ? `<aside class="ad-slot" aria-label="Advertisement">
+  <span class="ad-slot-label">Advertisement</span>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="${SITE.adsense.client}" data-ad-slot="${SITE.adsense.slot}" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>`
+    : '';
+
 /* ------------------------------------------------------------------ layout */
 
 function layout({ title, description, path, body, active = '', jsonld = null, extraScript = '' }) {
@@ -332,6 +343,8 @@ ${content.answers.map((paragraph) => `    <p>${paragraph}</p>`).join('\n')}
 ${content.formula.variables.map(([symbol, meaning]) => `      <li><strong>${symbol}</strong>: ${meaning}</li>`).join('\n')}
     </ul>
 ${content.formula.explain.map((paragraph) => `    <p>${paragraph}</p>`).join('\n')}
+
+${adSlot()}
 
     <h2>Worked example</h2>
     <div class="example">
@@ -585,11 +598,18 @@ const dateText = (iso) => {
 };
 
 function articlePage(article) {
-  const sections = article.sections
-    .map(
-      (section) => `    <h2>${esc(section.h)}</h2>
-${section.p.map((paragraph) => `    <p>${paragraph}</p>`).join('\n')}`
-    )
+  const renderSection = (section) => `    <h2>${esc(section.h)}</h2>
+${section.p.map((paragraph) => `    <p>${paragraph}</p>`).join('\n')}`;
+  // The ad goes after the third section, and only when at least two sections
+  // follow it, so it never lands next to the conclusion.
+  const adAfter = article.sections.length >= 5 ? 3 : 2;
+  const hasAd = article.sections.length > adAfter + 1;
+  const sections = [
+    ...article.sections.slice(0, adAfter).map(renderSection),
+    ...(hasAd ? [adSlot()] : []),
+    ...article.sections.slice(adAfter).map(renderSection),
+  ]
+    .filter(Boolean)
     .join('\n\n');
 
   const calculatorLinks = article.calculators

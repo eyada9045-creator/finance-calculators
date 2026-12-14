@@ -213,6 +213,38 @@ for (const file of ['404.html', 'about.html', 'contact.html', 'privacy.html', 't
 }
 ok(text('contact.html').includes('qr.generator.contact@gmail.com'), 'contact.html', 'contact address missing');
 
+// Ad unit placement: one responsive unit per calculator page and per guide,
+// never on any other page, never duplicated, and never above the tool.
+const AD_SLOT = '6131827212';
+for (const file of htmlFiles) {
+  const html = text(file);
+  const ads = (html.match(new RegExp(`data-ad-slot="${AD_SLOT}"`, 'g')) || []).length;
+  const pushes = (html.match(/\(adsbygoogle = window\.adsbygoogle \|\| \[\]\)\.push/g) || []).length;
+  const loader = (html.match(/<script async src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/g) || []).length;
+  const isCalc = CALCULATOR_PAGES.includes(file.replace(/\.html$/, ''));
+  const isArticle = file.startsWith('articles/') && file !== 'articles/index.html';
+  const kind = isCalc ? 'calculator' : isArticle ? 'article' : 'other';
+  if (kind === 'calculator' || kind === 'article') {
+    ok(ads === 1, file, `${ads} ad units, expected 1`);
+    ok(pushes === 1, file, `${pushes} ad pushes, expected 1`);
+    if (kind === 'calculator') {
+      const formulaAt = html.indexOf('<h2>The formula</h2>');
+      const adAt = html.indexOf(`data-ad-slot="${AD_SLOT}"`);
+      const exampleAt = html.indexOf('<h2>Worked example</h2>');
+      ok(formulaAt > -1 && adAt > formulaAt && adAt < exampleAt, file, 'ad is not between the formula and the worked example');
+    } else {
+      const adAt = html.indexOf(`data-ad-slot="${AD_SLOT}"`);
+      const before = (html.slice(0, adAt).match(/<h2/g) || []).length;
+      const after = (html.slice(adAt).match(/<h2/g) || []).length;
+      ok(before >= 2, file, `ad appears after only ${before} sections`);
+      ok(after >= 2, file, `ad is ${after} sections from the end`);
+    }
+  } else {
+    ok(ads === 0, file, `ad unit on a page that should not carry one (${kind})`);
+  }
+  ok(loader === 1, file, `${loader} AdSense loader scripts, expected exactly 1`);
+}
+
 // Theme toggle: a real button on every page, and the theme applied before paint.
 for (const file of htmlFiles) {
   const html = text(file);

@@ -27,6 +27,8 @@ export const SITE = {
   // Google AdSense. Empty string removes the script from every page.
   adsense: {
     client: 'ca-pub-7977763391059806',
+    // One responsive unit, used once per calculator page and once per guide.
+    slot: '6131827212',
   },
 };
 
