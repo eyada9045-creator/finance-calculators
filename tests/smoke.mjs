@@ -411,6 +411,10 @@ for (const file of htmlFiles) {
 
 // Palette contrast: WCAG AA needs 4.5:1 for text and 3:1 for graphics.
 const css = text('assets/styles.css');
+// Ad slot sizing: the space is reserved when a unit fills, and the slot takes no
+// space at all while AdSense reports it unfilled, so pages show no blank gap.
+ok(/\.ad-slot \.adsbygoogle\s*\{[^}]*min-height:\s*280px/.test(css), 'assets/styles.css', 'ad slot no longer reserves 280px for the creative');
+ok(/\.ad-slot:has\(ins\.adsbygoogle\[data-ad-status='unfilled'\]\)\s*\{\s*display:\s*none/.test(css), 'assets/styles.css', 'ad slot is not collapsed while unfilled');
 function tokenBlockAt(pattern) {
   const match = css.match(new RegExp(pattern + '\\s*\\{([^}]*)\\}'));
   if (!match) return null;

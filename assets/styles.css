@@ -1734,3 +1734,12 @@ tbody th {
      means the unit fills reserved space instead of pushing the page. */
   min-height: 280px;
 }
+
+/* While AdSense reports the unit unfilled (no ad to show, including the whole
+   review period), the slot takes no space at all, so the page has no blank gap.
+   The moment a unit fills, the reserved height above applies again and the
+   space is there before the creative paints. The slot sits below the fold, so
+   collapsing it cannot register as layout shift in the viewport. */
+.ad-slot:has(ins.adsbygoogle[data-ad-status='unfilled']) {
+  display: none;
+}
