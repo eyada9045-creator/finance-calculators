@@ -3,12 +3,12 @@
    server-rendered with the same maths, so the numbers are correct before this
    script runs and stay correct if it never does. */
 
-import { CALCS } from './calculators.js';
 import { fmtMoney } from './format.js';
 
 const form = document.querySelector('[data-hero-calc]');
 
 if (form) {
+  const { CALCS } = await import('./calculators.js');
   const calc = CALCS['loan-payment'];
   const amountInput = form.querySelector('#hero-amount');
   const rateInput = form.querySelector('#hero-rate');

@@ -1,17 +1,18 @@
 /* Wires a calculator page to its form: reads inputs, validates, recomputes on
    every change, and writes the result panel. No framework, no build step. */
 
-import { CALCS } from './calculators.js';
-
 function readField(field, el) {
   if (field.type === 'select') return el.value;
   const raw = el.value.trim();
   return raw === '' ? NaN : Number(raw);
 }
 
-function init() {
+async function init() {
   const root = document.querySelector('[data-calc]');
   if (!root) return;
+  // The registry and the calculator modules are fetched only on pages that have
+  // a form, so the guide and static pages skip about 25 KB of JavaScript.
+  const { CALCS } = await import('./calculators.js');
   const calc = CALCS[root.dataset.calc];
   if (!calc) return;
 
