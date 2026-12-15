@@ -598,16 +598,18 @@ ${table(
           'Months to clear and interest paid at three payment levels',
           ['Monthly payment', 'Months to clear', 'Interest paid', 'Total paid'],
           [
-            [m(100), n(p100.months), m(p100.interest), m(p100.totalPaid)],
+            [m(100), 'Never clears', 'Rises each month', 'Rises each month'],
             [m(150), n(p150.months), m(p150.interest), m(p150.totalPaid)],
             [m(250), n(p250.months), m(p250.interest), m(p250.totalPaid)],
           ]
         )}
-<p>Moving from $100 to $150 a month cuts the interest from ${m(p100.interest)} to ${m(
-          p150.interest
-        )}, a saving of ${m(p100.interest - p150.interest)}, and clears the balance ${n(
-          p100.months - p150.months
-        )} months sooner. That is the whole case for paying more than the minimum.</p>
+<p>At $100 a month the payment is exactly the interest of ${m(
+          (balance * apr) / 100 / 12
+        )}, so the balance never falls and there is no payoff date at all. That is the floor, and anything at or below it leaves the debt growing. At $150 a month the card clears in ${term(
+          p150.months
+        )} for ${m(p150.interest)} of interest, and at $250 in ${term(
+          p250.months
+        )} for ${m(p250.interest)}. That is the whole case for paying more than the minimum.</p>
 <h2>Why the minimum payment is a trap</h2>
 <p>Card minimums are usually a small percentage of the balance, so they fall as the balance falls. A payment that shrinks with the debt stretches the payoff out, and most of each payment goes to interest. The arithmetic above assumes a fixed payment, which is the version that actually clears the balance on a predictable date.</p>
 <p>The <a href="/credit-card-payoff">credit card payoff calculator</a> takes your own balance, APR and payment, shows the months to clear and the interest, and compares a higher payment against the current one.</p>`,
@@ -640,23 +642,25 @@ ${table(
       const apr = 24;
       const base = creditCardPayoff({ balance, apr, payment: 100, higherPayment: 200 });
       return {
-        lede: `On a $5,000 balance at 24%, paying $200 a month instead of $100 saves ${m(
-          base.interestSaved
-        )} in interest and clears the card ${n(base.monthsSaved)} months sooner.`,
+        lede: `On a $5,000 balance at 24%, $100 a month never clears the card: it is exactly the ${m(
+          (balance * apr) / 100 / 12
+        )} of interest charged each month. Add the extra $100 and the payment is $200, which clears the balance in ${term(
+          base.higherMonths
+        )} for ${m(base.higherInterest)} of interest.`,
         html: `<p>The extra $100 does two things at once. It reduces the balance faster, and it reduces the interest charged next month, which leaves more of the following payment to reduce the balance again. On a high-rate balance the second effect is large.</p>
 ${table(
           'The same $5,000 balance at 24% with and without the extra $100',
           ['Monthly payment', 'Months to clear', 'Interest paid', 'Total paid'],
           [
-            [m(100), n(base.months), m(base.interest), m(base.totalPaid)],
+            [m(100), 'Never clears', 'Rises each month', 'Rises each month'],
             [m(200), n(base.higherMonths), m(base.higherInterest), m(base.higherInterest + balance)],
           ]
         )}
-<p>Interest falls from ${m(base.interest)} to ${m(
+<p>Without the extra, there is no payoff date to shorten and no total to compare: the balance stays where it is while the interest compounds against you. At $200 the card clears in ${term(
+          base.higherMonths
+        )}, and the total paid is ${m(base.higherInterest + balance)}, of which ${m(
           base.higherInterest
-        )}, which is ${pct((base.interestSaved / base.interest) * 100, 0)} less interest for the same debt. The total paid falls from ${m(
-          base.totalPaid
-        )} to ${m(base.higherInterest + balance)}.</p>
+        )} is interest.</p>
 <h2>Why the saving is so large</h2>
 <p>A 24% APR is a 2% monthly rate, and 2% of $5,000 is ${m(
           (balance * apr) / 100 / 12
@@ -673,9 +677,7 @@ ${table(
           },
           {
             q: 'Is it better to save the $100 instead?',
-            a: `At 24%, no: the card costs more than any savings account pays. ${m(
-              base.interestSaved
-            )} of avoided interest is the return on that $100 a month, and it is not taxed.`,
+            a: 'At 24%, no: the card costs more than any savings account pays. Every $100 sent to the card is a certain saving at that rate, and no savings account pays anything close. The only exception is keeping enough cash for an emergency, because money paid to a card is not easily available again.',
           },
         ],
       };

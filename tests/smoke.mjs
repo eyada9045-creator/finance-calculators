@@ -101,7 +101,7 @@ for (const file of htmlFiles) {
   ok(/<meta name="viewport"/.test(html), file, 'missing viewport');
   ok(/<meta name="theme-color"/.test(html), file, 'missing theme-color');
 
-  for (const bad of ['NaN', 'Infinity', 'undefined', '[object Object]', 'hello@', 'Lorem ipsum', 'TODO', 'PLACEHOLDER']) {
+  for (const bad of ['NaN', 'Infinity', 'undefined', '[object Object]', 'hello@', 'Lorem ipsum', 'TODO', 'PLACEHOLDER', 'n/a']) {
     ok(!visible.includes(bad), file, `visible text contains "${bad}"`);
   }
   ok(!visible.includes('\u2014'), file, 'visible text contains an emdash');
