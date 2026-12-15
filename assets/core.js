@@ -145,6 +145,27 @@ export function compoundInterest({ initial, monthlyContribution, annualRate, yea
   };
 }
 
+/* 3b. Simple interest --------------------------------------------------- */
+/**
+ * Simple interest: charged on the original amount for the whole term, never on
+ * interest already earned. I = P x r x t, with r the annual rate as a decimal
+ * and t the term in years. Time is a plain multiplier, so a fraction of a year
+ * earns that fraction of the yearly interest, and nothing is divided by twelve.
+ */
+export function simpleInterest({ principal, annualRate, years }) {
+  const rate = annualRate / 100;
+  const yearlyInterest = principal * rate;
+  const interest = yearlyInterest * years;
+  return {
+    months: years * 12,
+    rate,
+    interest,
+    total: principal + interest,
+    yearlyInterest,
+    shareOfPrincipal: principal > 0 ? interest / principal : NaN,
+  };
+}
+
 /* 4. Savings goal ------------------------------------------------------- */
 export function savingsGoal({ target, current, annualRate, monthlyContribution, monthsGoal }) {
   const monthlyRate = monthlyNominalRate(annualRate);

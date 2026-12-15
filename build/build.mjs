@@ -92,6 +92,7 @@ const ORDER = [
   'loan-payment',
   'mortgage-payment',
   'compound-interest',
+  'simple-interest-calculator',
   'savings-goal',
   'early-loan-payoff',
   'roi',

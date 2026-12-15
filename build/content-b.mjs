@@ -3,6 +3,59 @@
 import { fmtMoney, fmtNumber, fmtPct, monthsText } from '../assets/format.js';
 
 export const contentInvesting = {
+  'simple-interest-calculator': {
+    h1: 'Simple interest calculator',
+    title: 'Simple Interest Calculator: Interest and Total',
+    description:
+      'Work out simple interest on a lump sum: the interest for the whole term, the total at the end, and the interest earned in a year.',
+    summary: 'Interest on the original amount only, for any rate and term.',
+    related: ['compound-interest', 'loan-payment', 'savings-goal'],
+    answers: [
+      'Simple interest is charged on the original amount for the whole term, and never on interest already earned. Put $10,000 at 5% for three years and you earn $500 a year and $1,500 in total, and the interest never earns interest of its own.',
+      'This is the contrast case to compound interest, which is what most of this site is about. On the same money over the same term, compound interest returns more as soon as the term runs past the first period, because the interest joins the balance and starts earning too. Enter the same numbers in the compound interest calculator to see the gap in dollars.',
+    ],
+    formula: {
+      block: ['I = P × r × t', 'Total = P + I'],
+      variables: [
+        ['I', 'the interest for the whole term'],
+        ['P', 'the amount the interest is charged on'],
+        ['r', 'the annual rate as a decimal: 5% is 0.05'],
+        ['t', 'the term in years, which may be a fraction'],
+      ],
+      explain: [
+        'Nothing is divided by twelve and nothing compounds: time is a plain multiplier, so half a year earns half the yearly interest and six months earns exactly six twelfths of it.',
+        'The convention here: the rate is a nominal annual rate, the term is in years and can be a quarter at a time, and no fees are added to the amount.',
+      ],
+    },
+    example: {
+      inputs: { principal: 10000, annualRate: 5, years: 3 },
+      text: (v, d) =>
+        `$10,000 at 5% simple interest for 3 years earns ${fmtMoney(
+          d.interest
+        )}: ${fmtMoney(d.yearlyInterest)} a year for three years, with nothing added to the amount in between. The total at the end is ${fmtMoney(
+          d.total
+        )}. The same money compounded annually at 5% would end higher, because each year's interest would earn interest in the years after it.`,
+    },
+    faq: [
+      {
+        q: 'When is simple interest actually used?',
+        a: 'Short-term and informal lending, some car finance quoted as simple interest, late-payment charges, and simple savings products. Mortgages and credit cards are not simple interest: they charge interest on a declining balance each month, which is a different calculation and the one the loan and credit card pages here model.',
+      },
+      {
+        q: 'Why does my loan not work like this?',
+        a: 'Because most installment loans charge interest on the balance that is left, not on the original amount. The payment stays the same, but the split between interest and principal changes every month. The loan payment calculator and the amortization schedule show that version, and the total interest is lower than simple interest on the original amount for the same rate and term.',
+      },
+      {
+        q: 'Can I use this to check a rate I was quoted?',
+        a: 'Yes, by rearranging the formula: r = I ÷ (P × t). Enter the amount, the term and the interest you were quoted, and compare the rate it implies with the rate on the paperwork. A mismatch usually means the quoted figure is an APR with fees folded in, not the interest rate itself.',
+      },
+      {
+        q: 'Does simple interest always mean cheaper?',
+        a: 'It means less interest than compounding at the same rate over the same term, which is good when you are paying and bad when you are saving. Fees, the term and the rate move the total by more than the choice between simple and compound usually does.',
+      },
+    ],
+  },
+
   'early-loan-payoff': {
     h1: 'Loan payoff calculator',
     title: 'Loan Payoff Calculator: Extra Payments and Interest',

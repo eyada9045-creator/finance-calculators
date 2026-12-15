@@ -1,7 +1,7 @@
 /* Calculator registry, part 2: saving and investing (compound interest,
    savings goal, ROI, CAGR, retirement projection). */
 
-import { cagr, compoundInterest, retirementProjection, roi, savingsGoal } from './core.js';
+import { cagr, compoundInterest, retirementProjection, roi, savingsGoal, simpleInterest } from './core.js';
 import { addMonths, fmtMoney, fmtNumber, fmtPct, hero, monthsText, note, rows, success, warning } from './format.js';
 
 const MONEY = (id, label, def, extra = {}) => ({
@@ -47,6 +47,31 @@ const YEARS = (id, label, def, extra = {}) => ({
 });
 
 export const investingCalculators = {
+  'simple-interest-calculator': {
+    fields: [
+      MONEY('principal', 'Amount', 10000, { help: 'The amount the interest is charged on.' }),
+      RATE('annualRate', 'Annual interest rate', 5, 'The yearly rate. It is applied to the original amount only.'),
+      YEARS('years', 'Term', 3, {
+        min: 0.25,
+        step: 0.25,
+        example: '3',
+        help: 'Whole years, or a quarter of a year at a time. Nothing compounds, so half a year earns half a year of interest.',
+        minMessage: 'Enter a term of at least 0.25 years, which is three months.',
+      }),
+    ],
+    compute: (v) => simpleInterest(v),
+    render: (v, d) =>
+      hero('Interest', fmtMoney(d.interest), `Over ${monthsText(d.months)}, not compounded`) +
+      rows([
+        ['Total at the end', fmtMoney(d.total)],
+        ['Interest per year', fmtMoney(d.yearlyInterest)],
+        ['Interest as a share of the amount', fmtPct(d.shareOfPrincipal * 100, 1)],
+      ]) +
+      note(
+        'Simple interest is charged on the original amount for the whole term. Interest already earned never earns interest of its own, which is the difference between this page and the compound interest calculator.'
+      ),
+  },
+
   'compound-interest': {
     fields: [
       MONEY('initial', 'Starting amount', 10000, { help: 'The balance you begin with.' }),

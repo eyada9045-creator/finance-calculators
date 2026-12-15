@@ -19,6 +19,7 @@ import {
   roi,
   salesTax,
   savingsGoal,
+  simpleInterest,
 } from '../assets/core.js';
 import { CALCS } from '../assets/calculators.js';
 
@@ -141,6 +142,30 @@ function simulatePayoff(balance, monthlyRate, payment, limit = 1200) {
 
   const noEscrow = mortgagePayment({ principal: 300000, annualRate: 6.5, years: 30, annualTax: 0, annualInsurance: 0 });
   expectClose('2e zero tax and insurance leaves principal and interest', noEscrow.monthlyTotal, pi, 0.0001);
+}
+
+/* --- 2b. Simple interest ------------------------------------------------ */
+
+{
+  const three = simpleInterest({ principal: 10000, annualRate: 5, years: 3 });
+  expectClose('2b1 $10,000 at 5% for 3 years earns $1,500', three.interest, 1500, 1e-9);
+  expectClose('2b2 total is principal plus interest', three.total, 11500, 1e-9);
+  expectClose('2b3 yearly interest is P x r', three.yearlyInterest, 500, 1e-9);
+  expectClose('2b4 3 years is 36 months', three.months, 36, 1e-9);
+
+  const published = simpleInterest({ principal: 5000, annualRate: 6, years: 2 });
+  expectClose('2b5 $5,000 at 6% for 2 years earns $600', published.interest, 600, 1e-9);
+
+  const halfYear = simpleInterest({ principal: 10000, annualRate: 4, years: 0.5 });
+  expectClose('2b6 half a year earns half the yearly interest', halfYear.interest, 200, 1e-9);
+  expectClose('2b7 half a year is 6 months', halfYear.months, 6, 1e-9);
+
+  const zero = simpleInterest({ principal: 8000, annualRate: 0, years: 5 });
+  expectClose('2b8 zero rate earns nothing', zero.interest, 0, 1e-9);
+  expectClose('2b9 zero rate leaves the amount untouched', zero.total, 8000, 1e-9);
+
+  const none = simpleInterest({ principal: 0, annualRate: 5, years: 2 });
+  expectTrue('2b10 a zero amount reports no share rather than dividing by zero', Number.isNaN(none.shareOfPrincipal));
 }
 
 /* --- 3. Compound interest ---------------------------------------------- */

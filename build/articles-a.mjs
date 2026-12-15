@@ -57,12 +57,12 @@ export const articlesA = [
       {
         h: 'Check the numbers yourself',
         p: [
-          'The compound interest calculator runs this arithmetic with a starting balance, a monthly deposit and the compounding frequency you choose, and it splits the result into money you paid in and money the interest added.',
+          'The simple interest calculator runs the first half of this arithmetic on its own: an amount, a rate and a term, with nothing compounding. The compound interest calculator runs the second half with a starting balance, a monthly deposit and the compounding frequency you choose, and it splits the result into money you paid in and money the interest added.',
           'For the debt side, the credit card payoff calculator shows how long a balance lasts at a fixed payment, and what a higher payment saves. Both pages print the formula they use, so you can follow the working rather than taking the number on trust.',
         ],
       },
     ],
-    calculators: ['compound-interest', 'credit-card-payoff', 'savings-goal'],
+    calculators: ['compound-interest', 'simple-interest-calculator', 'credit-card-payoff', 'savings-goal'],
     related: ['why-minimum-payments-keep-you-in-debt', 'what-return-to-assume-retirement'],
   },
 

@@ -95,6 +95,22 @@ for (let t = 0; t < 200; t += 1) {
   near(out.interest, out.futureValue - out.contributions, 0.001, 'interest identity');
 }
 
+console.log('3b. simple interest');
+for (let t = 0; t < 200; t += 1) {
+  const P = pick(100, 500000, 100);
+  const rate = t % 19 === 0 ? 0 : pick(0.25, 30, 0.01);
+  const years = pick(1, 50) / 4;
+  const out = core.simpleInterest({ principal: P, annualRate: rate, years });
+  // independent: accrue the monthly share of the annual interest, month by month,
+  // on the original amount only, and add it up
+  const months = Math.round(years * 12);
+  let interest = 0;
+  for (let m = 0; m < months; m += 1) interest += P * (rate / 100 / 12);
+  near(out.interest, interest, 0.005, `interest P=${P} r=${rate} y=${years}`);
+  near(out.total, P + interest, 0.005, 'total');
+  near(out.months, months, 1e-9, 'months');
+}
+
 console.log('4. savings goal');
 for (let t = 0; t < 200; t += 1) {
   const target = pick(1000, 500000, 500);
