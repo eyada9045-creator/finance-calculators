@@ -486,6 +486,15 @@ ${items.map((question) => `    <li><a href="/${question.slug}.html">${esc(questi
    behind it, the follow-up questions, and a way back to the calculator. */
 function questionPage(question) {
   const parent = CONTENT[question.parent];
+  // One ad unit mid-article, the same rule the guides use: never at the top,
+  // never in the last section, so it cannot sit above the answer or beside the
+  // close of the page. When the page has two or more sections the unit goes
+  // before the last of them; otherwise it lands after the body, before the FAQ.
+  const sectionParts = question.html.split(/(?=<h2)/);
+  const withAd =
+    sectionParts.length >= 3
+      ? [...sectionParts.slice(0, -1), adSlot(), sectionParts[sectionParts.length - 1]].join('')
+      : `${question.html}\n${adSlot()}`;
   const siblings = QUESTION_PAGES.filter(
     (other) => other.parent === question.parent && other.slug !== question.slug
   ).slice(0, 3);
@@ -497,7 +506,7 @@ function questionPage(question) {
   </div>
 
   <article class="prose">
-${question.html}
+${withAd}
 
     <h2>Questions people ask</h2>
 ${faqBlock(question.faqs)}

@@ -248,8 +248,9 @@ for (const file of htmlFiles) {
   const loader = (html.match(/<script async src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/g) || []).length;
   const isCalc = CALCULATOR_PAGES.includes(file.replace(/\.html$/, ''));
   const isArticle = file.startsWith('articles/') && file !== 'articles/index.html';
-  const kind = isCalc ? 'calculator' : isArticle ? 'article' : 'other';
-  if (kind === 'calculator' || kind === 'article') {
+  const isQuestion = QUESTIONS.some((question) => `${question.slug}.html` === file);
+  const kind = isCalc ? 'calculator' : isArticle ? 'article' : isQuestion ? 'question' : 'other';
+  if (kind === 'calculator' || kind === 'article' || kind === 'question') {
     ok(ads === 1, file, `${ads} ad units, expected 1`);
     ok(pushes === 1, file, `${pushes} ad pushes, expected 1`);
     if (kind === 'calculator') {
@@ -257,12 +258,20 @@ for (const file of htmlFiles) {
       const adAt = html.indexOf(`data-ad-slot="${AD_SLOT}"`);
       const exampleAt = html.indexOf('<h2>Worked example</h2>');
       ok(formulaAt > -1 && adAt > formulaAt && adAt < exampleAt, file, 'ad is not between the formula and the worked example');
-    } else {
+    } else if (kind === 'article') {
       const adAt = html.indexOf(`data-ad-slot="${AD_SLOT}"`);
       const before = (html.slice(0, adAt).match(/<h2/g) || []).length;
       const after = (html.slice(adAt).match(/<h2/g) || []).length;
       ok(before >= 2, file, `ad appears after only ${before} sections`);
       ok(after >= 2, file, `ad is ${after} sections from the end`);
+    } else {
+      // Question pages: one unit, never above the fold and never in the last
+      // section, so it sits mid-article the way the guides do.
+      const adAt = html.indexOf(`data-ad-slot="${AD_SLOT}"`);
+      const before = (html.slice(0, adAt).match(/<h2/g) || []).length;
+      const after = (html.slice(adAt).match(/<h2/g) || []).length;
+      ok(before >= 1, file, `ad appears before any section (${before})`);
+      ok(after >= 1, file, `ad is in the last section (${after} headings follow)`);
     }
   } else {
     ok(ads === 0, file, `ad unit on a page that should not carry one (${kind})`);
@@ -334,11 +343,13 @@ for (const file of htmlFiles) {
 
 // Structured data: every page carries one @graph that parses and has the right
 // types for its page kind, plus a breadcrumb trail.
+const QUESTION_SLUGS = QUESTIONS.map((question) => question.slug);
 const pageKind = (file) => {
   if (file === 'index.html') return 'home';
   if (file === 'articles/index.html') return 'guidesIndex';
   if (file.startsWith('articles/')) return 'article';
   if (CALCULATOR_PAGES.includes(file.replace(/\.html$/, ''))) return 'calculator';
+  if (QUESTION_SLUGS.includes(file.replace(/\.html$/, ''))) return 'question';
   return 'static';
 };
 const expectedTypes = {
@@ -346,6 +357,7 @@ const expectedTypes = {
   guidesIndex: ['CollectionPage', 'BreadcrumbList'],
   article: ['Article', 'BreadcrumbList'],
   calculator: ['WebApplication', 'FAQPage', 'BreadcrumbList'],
+  question: ['WebPage', 'FAQPage', 'BreadcrumbList'],
   static: ['BreadcrumbList'],
 };
 for (const file of htmlFiles) {

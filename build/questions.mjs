@@ -12,6 +12,10 @@ import {
   compoundInterest,
   savingsGoal,
   mortgagePayment,
+  retirementProjection,
+  roi,
+  cagr,
+  earlyPayoff,
 } from '../assets/core.js';
 import { fmtMoney, fmtNumber, fmtPct } from '../assets/format.js';
 
@@ -1219,6 +1223,588 @@ ${grid(amount, [6, 9, 12], [2, 3, 5])}
           {
             q: 'Should I borrow more to get a lower rate?',
             a: 'Sometimes a larger loan gets a better rate, but the total interest still rises with the amount borrowed. Compare the total cost, not the rate alone.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'mortgage-payment-on-a-250000-house',
+    parent: 'mortgage-payment',
+    title: 'Mortgage Payment on a $250,000 House',
+    description:
+      'The monthly principal and interest on a $250,000 mortgage at 6% and 6.5% over 15 and 30 years, plus what tax and insurance add to the payment.',
+    h1: 'What is the mortgage payment on a $250,000 house?',
+    build() {
+      const amount = 250000;
+      const thirty = mortgagePayment({ principal: amount, annualRate: 6.5, years: 30 });
+      const fifteen = mortgagePayment({ principal: amount, annualRate: 6.5, years: 15 });
+      const withCosts = mortgagePayment({ principal: amount, annualRate: 6.5, years: 30, annualTax: 3000, annualInsurance: 1200 });
+      return {
+        lede: `At 6.5% over 30 years, principal and interest on a $250,000 mortgage come to ${m(
+          thirty.payment
+        )} a month. Over 15 years at the same rate the payment is ${m(
+          fifteen.payment
+        )}. Add ${m(3000)} of property tax and ${m(1200)} of insurance a year and the monthly figure becomes ${m(
+          withCosts.payment
+        )}.`,
+        html: `<p>The payment has two parts that go to the lender, principal and interest, and two that are collected with it but go elsewhere: property tax and homeowners insurance. Only the first two reduce the balance.</p>
+${table(
+          'Principal and interest on a $250,000 mortgage at 6.5%',
+          ['Term', 'Monthly payment', 'Total interest', 'Total paid'],
+          [
+            ['30 years', m(thirty.payment), m(thirty.totalInterest), m(thirty.totalPaid)],
+            ['15 years', m(fifteen.payment), m(fifteen.totalInterest), m(fifteen.totalPaid)],
+          ]
+        )}
+<p>The 15-year loan costs ${m(
+          fifteen.payment - thirty.payment
+        )} more each month and saves ${m(thirty.totalInterest - fifteen.totalInterest)} of interest. That trade is the single biggest decision in a mortgage.</p>
+<h2>What tax and insurance add</h2>
+<p>Property tax and insurance are usually collected monthly into an escrow account and paid on your behalf. On a $250,000 home, ${m(
+          3000
+        )} of tax and ${m(1200)} of insurance add ${m(
+          withCosts.payment - thirty.payment
+        )} to the monthly payment. Those figures vary widely by location, so treat them as an illustration, not a quote.</p>
+<h2>What this does not include</h2>
+<p>Mortgage insurance, if the deposit is small, is a further monthly cost. Maintenance and repairs are not in the payment at all. The <a href="/mortgage-payment">mortgage calculator</a> takes price, rate, term, tax and insurance and shows the full monthly figure, and the <a href="/amortization-schedule">amortization schedule calculator</a> shows how the balance falls each year.</p>`,
+        faqs: [
+          {
+            q: 'How much deposit do I need for a $250,000 house?',
+            a: 'That depends on the lender and the scheme. The deposit reduces the loan directly: 20% down means borrowing $200,000, and every $10,000 of deposit lowers the monthly payment by about $63 at 6.5% over 30 years.',
+          },
+          {
+            q: 'Does the payment change over the term?',
+            a: 'On a fixed-rate loan, principal and interest stay the same for the whole term. Tax and insurance can change each year as assessments and premiums move, so the total payment can rise even on a fixed mortgage.',
+          },
+          {
+            q: 'Is a 30-year loan always the affordable choice?',
+            a: `It has the lowest payment, and the highest total interest: ${m(
+              thirty.totalInterest
+            )} against ${m(fifteen.totalInterest)} over fifteen years on this loan.`,
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: '15-year-vs-30-year-mortgage',
+    parent: 'mortgage-payment',
+    title: '15-Year vs 30-Year Mortgage: The Real Cost',
+    description:
+      'The payment difference and the interest difference between a 15-year and a 30-year mortgage on $250,000 at 6.5%, and the break-even thinking.',
+    h1: 'Is a 15-year mortgage worth it over a 30-year?',
+    build() {
+      const amount = 250000;
+      const thirty = mortgagePayment({ principal: amount, annualRate: 6.5, years: 30 });
+      const fifteen = mortgagePayment({ principal: amount, annualRate: 6.5, years: 15 });
+      const monthlyGap = fifteen.payment - thirty.payment;
+      return {
+        lede: `On $250,000 at 6.5%, the 15-year payment is ${m(fifteen.payment)} against ${m(
+          thirty.payment
+        )}, a difference of ${m(monthlyGap)} a month. In exchange it saves ${m(
+          thirty.totalInterest - fifteen.totalInterest
+        )} of interest over the life of the loan.`,
+        html: `<p>The 15-year loan wins on interest by a wide margin, because the balance is cleared in half the time and each payment carries far more principal. The 30-year loan wins on flexibility, because the payment is smaller and the money not spent on the mortgage can go somewhere else.</p>
+${table(
+          '$250,000 at 6.5%, side by side',
+          ['', '15 years', '30 years'],
+          [
+            ['Monthly payment', m(fifteen.payment), m(thirty.payment)],
+            ['Total interest', m(fifteen.totalInterest), m(thirty.totalInterest)],
+            ['Total paid', m(fifteen.totalPaid), m(thirty.totalPaid)],
+            ['Balance after 15 years', '$0.00', m(thirty.monthly ? thirty.monthly[179].balance : 0)],
+          ]
+        )}
+<h2>The comparison that actually decides it</h2>
+<p>Take the 30-year loan and pay the difference of ${m(
+          monthlyGap
+        )} extra each month. That is the same cash outflow as the 15-year loan, and it clears the 30-year mortgage early with most of the interest saved, while leaving you free to stop the extra payments in a bad month. The <a href="/early-loan-payoff">early payoff calculator</a> shows the months and interest that saves.</p>
+<p>If the extra money would instead be invested, the comparison becomes the mortgage rate against the expected return. At 6.5%, the mortgage is a guaranteed 6.5% saving, which is a high bar for an investment to beat after tax.</p>
+<p>The <a href="/mortgage-payment">mortgage calculator</a> runs both terms with your own numbers, including tax and insurance.</p>`,
+        faqs: [
+          {
+            q: 'Do 15-year mortgages get a lower rate?',
+            a: 'Often yes, because the lender is exposed for less time. That widens the interest gap in favour of the shorter term, so it is worth asking for both quotes.',
+          },
+          {
+            q: 'Is the 15-year payment risky?',
+            a: 'It is higher, so it leaves less room if income falls. That is the real argument for the 30-year loan: the smaller required payment is a form of insurance, and extra payments are voluntary.',
+          },
+          {
+            q: 'Can I switch from 30 years to 15 later?',
+            a: 'Yes, by refinancing, which brings its own costs, or by paying extra, which costs nothing. Paying extra achieves most of the saving without the paperwork.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'how-much-to-save-for-retirement-at-30',
+    parent: 'retirement-savings',
+    title: 'How Much to Save for Retirement at 30',
+    description:
+      'What saving $300, $500 and $800 a month from age 30 to 65 projects to at a 6% return, and how much of the final figure is growth rather than deposits.',
+    h1: 'How much should I save for retirement if I am 30?',
+    build() {
+      const at = (monthly) =>
+        retirementProjection({ currentAge: 30, retirementAge: 65, currentSavings: 0, monthlyContribution: monthly, annualReturn: 6 });
+      const rows = [300, 500, 800].map((monthly) => {
+        const out = at(monthly);
+        return [m(monthly), m(out.contributions), m(out.growth), m(out.projected)];
+      });
+      const five = at(500);
+      return {
+        lede: `Saving $500 a month from 30 to 65 at a 6% return projects to ${m(
+          five.projected
+        )} at 65. Of that, ${m(five.contributions)} is money you paid in and ${m(
+          five.growth
+        )} is growth.`,
+        html: `<p>Starting at 30 gives 35 years of compounding, which is the whole reason the growth figure is larger than the deposits. The monthly amount matters, but the number of years matters more: the last decade does more work than the first.</p>
+${table(
+          'Projected balance at 65 from age 30 at a 6% return',
+          ['Monthly saving', 'Total paid in', 'Growth', 'Projected at 65'],
+          rows
+        )}
+<h2>Why the return assumption dominates</h2>
+<p>At 6% the projection above holds. At 4% the same $500 a month projects to ${m(
+          retirementProjection({ currentAge: 30, retirementAge: 65, currentSavings: 0, monthlyContribution: 500, annualReturn: 4 }).projected
+        )}, and at 8% to ${m(
+          retirementProjection({ currentAge: 30, retirementAge: 65, currentSavings: 0, monthlyContribution: 500, annualReturn: 8 }).projected
+        )}. A projection is a straight line through a bumpy reality, so treat the range as the answer and the single figure as an illustration.</p>
+<h2>What the projection leaves out</h2>
+<p>Inflation, fees, tax and any change in contributions. A fund charging 1% a year instead of 0.2% takes a visible bite out of a 35-year projection. And the balance at 65 is not the goal on its own: what matters is the income it can support, which depends on how long the money has to last.</p>
+<p>The <a href="/retirement-savings">retirement calculator</a> takes your age, current savings, monthly contribution and expected return, and the <a href="/compound-interest">compound interest calculator</a> shows the same arithmetic without the retirement framing.</p>`,
+        faqs: [
+          {
+            q: 'Should I save more or start earlier?',
+            a: 'Earlier is worth more per pound, because every contribution has longer to grow. Starting five years later at 30 means the same monthly amount has five fewer years, and the projected figure falls accordingly.',
+          },
+          {
+            q: 'Is 6% a realistic return?',
+            a: 'It is a common planning assumption for a mixed portfolio after fees, not a promise. Real returns vary by decade, and the sequence of returns near retirement matters as much as the average.',
+          },
+          {
+            q: 'Does the projection include an employer contribution?',
+            a: 'No. Add any employer match to the monthly figure before projecting, because a match is an immediate return on your own contribution.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'what-return-to-assume-for-retirement',
+    parent: 'retirement-savings',
+    title: 'What Return Should I Assume for Retirement?',
+    description:
+      'How the return you assume changes a retirement projection, what 4%, 6% and 8% produce on $500 a month, and why the range matters more than the number.',
+    h1: 'What return should I assume for retirement?',
+    build() {
+      const at = (rate) =>
+        retirementProjection({ currentAge: 35, retirementAge: 65, currentSavings: 20000, monthlyContribution: 500, annualReturn: rate });
+      const rows = [4, 6, 8].map((rate) => {
+        const out = at(rate);
+        return [`${pct(rate, 0)}`, m(out.projected), m(out.growth)];
+      });
+      return {
+        lede: `Assume a return you would still be comfortable with if it came in lower. On $20,000 already saved plus $500 a month for 30 years, 4% projects to ${m(
+          at(4).projected
+        )}, 6% to ${m(at(6).projected)} and 8% to ${m(at(8).projected)}.`,
+        html: `<p>Nobody knows the future return of a portfolio, so the useful question is not which single number is right but how much the plan depends on it. The spread above is ${m(
+          at(8).projected - at(4).projected
+        )} from the same contributions, which is why a plan built on the top of the range is fragile.</p>
+${table(
+          'The same contributions at three assumed returns',
+          ['Assumed return', 'Projected at 65', 'Of which growth'],
+          rows
+        )}
+<h2>How to pick a number</h2>
+<p>Start from what the money is invested in, not from what you hope for. Cash and short bonds have historically returned less than a share-heavy portfolio, and a share-heavy portfolio has had long stretches below its own average. A common approach is to plan on a figure below the long-run average for the mix you hold, then treat anything better as upside.</p>
+<p>Then subtract fees and add inflation deliberately. A 6% nominal return with 2% inflation is about 4% in real terms, and it is the real figure that decides what the balance buys.</p>
+<h2>What to do with the answer</h2>
+<p>Use the lower figure to set the contribution, and check the projection every few years against the actual balance. If the balance is behind the low case, raise the contribution rather than raising the assumed return.</p>
+<p>The <a href="/retirement-savings">retirement calculator</a> lets you move the return and see the effect immediately, and the <a href="/cagr">CAGR calculator</a> turns any start and end value into the annual rate it implies.</p>`,
+        faqs: [
+          {
+            q: 'Should I use a nominal or real return?',
+            a: 'Pick one and be consistent. A nominal return projects a future balance in future money; a real return projects today\'s purchasing power. Mixing the two makes the result meaningless.',
+          },
+          {
+            q: 'Do fees change the assumption?',
+            a: 'Yes, directly. A 1% annual fee on a 6% return leaves about 5%. Over 30 years that difference is a substantial share of the final balance.',
+          },
+          {
+            q: 'Is a higher assumed return ever right?',
+            a: 'Only if the portfolio genuinely carries more risk, and then the projection should also allow for a bad decade. A higher assumption does not create a higher return.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'what-is-a-good-roi',
+    parent: 'roi',
+    title: 'What Is a Good ROI? How to Judge a Return',
+    description:
+      'How to judge an ROI properly: annualised against total, before or after costs, compared with what alternative, with worked examples on the same investment.',
+    h1: 'What counts as a good return on investment?',
+    build() {
+      const short = roi({ cost: 10000, finalValue: 12000, years: 1 });
+      const long = roi({ cost: 10000, finalValue: 12000, years: 5 });
+      const loss = roi({ cost: 10000, finalValue: 9000, years: 3 });
+      return {
+        lede: `A 20% total return is excellent in one year and mediocre across five. The same $10,000 growing to $12,000 is ${pct(
+          short.totalReturn,
+          0
+        )} in a year, which annualises to ${pct(short.annualized, 2)} a year, but only ${pct(
+          long.annualized,
+          2
+        )} a year when it takes five.`,
+        html: `<p>A return on its own says very little. Three things make it comparable: the time it took, the costs it ignores, and what else the money could have done.</p>
+${table(
+          'The same $10,000, three outcomes',
+          ['Outcome', 'Total return', 'Annualised'],
+          [
+            ['$12,000 after 1 year', pct(short.totalReturn, 1), `${pct(short.annualized, 2)} a year`],
+            ['$12,000 after 5 years', pct(long.totalReturn, 1), `${pct(long.annualized, 2)} a year`],
+            ['$9,000 after 3 years', pct(loss.totalReturn, 1), `${pct(loss.annualized, 2)} a year`],
+          ]
+        )}
+<h2>Time is the first correction</h2>
+<p>Annualising turns any total return into a rate you can compare with anything else. It is also the only honest way to compare investments held for different lengths of time. A 50% total return over ten years is about 4.1% a year, which is a very different statement from 50%.</p>
+<h2>Costs and risk are the second and third</h2>
+<p>A return measured before fees, tax and dealing costs is not the return you keep. And a return achieved by taking a large risk is not the same as the same return with less risk: the number alone does not tell you which happened.</p>
+<p>So a good ROI is one that, after costs and over a comparable period, beats the realistic alternative for the same risk. That alternative might be a savings rate, a broad index fund, or simply repaying debt at a known rate.</p>
+<p>The <a href="/roi">ROI calculator</a> turns a cost and a final value into both the total and the annualised return, and the <a href="/cagr">CAGR calculator</a> does the same for a start and end value without a cost figure.</p>`,
+        faqs: [
+          {
+            q: 'What is a good annual return?',
+            a: 'It depends on the asset and the risk taken. The useful test is comparison: a return above the cost of the money used to fund it, and above the return of a comparable alternative over the same period.',
+          },
+          {
+            q: 'Does ROI include dividends?',
+            a: 'It includes whatever you count as the final value. Reinvested dividends raise the final value, so they belong in it. Ignoring them understates the return of an income-paying investment.',
+          },
+          {
+            q: 'Why is annualised ROI lower than total ROI?',
+            a: `Because it spreads the same gain over more years. ${pct(
+              long.totalReturn,
+              0
+            )} over five years is about ${pct(long.annualized, 1)} a year, not 20% a year.`,
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'how-long-to-double-your-money',
+    parent: 'cagr',
+    title: 'How Long to Double Your Money? Rule of 72',
+    description:
+      'How long money takes to double at 4%, 6%, 8% and 10% a year, the rule of 72 against the exact figure, and why the gap widens at high rates.',
+    h1: 'How long does it take to double your money?',
+    build() {
+      const rates = [4, 6, 8, 10];
+      const exact = (rate) => cagr({ startValue: 1000, endValue: 2000, years: 1 }).cagr && Math.log(2) / Math.log(1 + rate / 100);
+      const rows = rates.map((rate) => [
+        `${pct(rate, 0)}`,
+        `${(72 / rate).toFixed(1)} years`,
+        `${exact(rate).toFixed(1)} years`,
+        `${(exact(rate) - 72 / rate).toFixed(1)}`,
+      ]);
+      return {
+        lede: `At 6% a year money doubles in about ${exact(6).toFixed(
+          1
+        )} years, and the rule of 72 gets close with ${(72 / 6).toFixed(
+          1
+        )}. At 10% the exact answer is ${exact(10).toFixed(1)} years against the rule's ${(72 / 10).toFixed(1)}.`,
+        html: `<p>The doubling time comes from logarithms, not from a shortcut, but the shortcut is good enough for mental arithmetic: divide 72 by the annual percentage return. It is accurate to within a few months across the rates most people deal with.</p>
+${table(
+          'Doubling time at four annual returns',
+          ['Annual return', 'Rule of 72', 'Exact', 'Error (years)'],
+          rows
+        )}
+<h2>Why 72 and not 100</h2>
+<p>Doubling needs a growth factor of 2, and the time it takes is the logarithm of 2 divided by the logarithm of one plus the rate. At small rates that ratio is close to 72 divided by the rate in percent. At higher rates the approximation drifts, which is why the 10% row is further off than the 4% row.</p>
+<h2>What the number is good for</h2>
+<p>It turns a rate into a time, which is the comparison most people actually want: is a 4% savings rate worth locking money up for, against an 8% investment with more risk? Four percent doubles in ${exact(
+          4
+        ).toFixed(0)} years, eight percent in ${exact(8).toFixed(0)}. The higher return halves the wait, and that is before any risk is considered.</p>
+<p>Two cautions. The rule assumes the return compounds and is steady, which real investments are not. And it ignores inflation: at 3% inflation, money doubling in 24 years has not doubled in what it can buy. The <a href="/cagr">CAGR calculator</a> gives the exact annual rate from a start and end value, and the <a href="/compound-interest">compound interest calculator</a> projects a balance over any term.</p>`,
+        faqs: [
+          {
+            q: 'Is the rule of 72 exact?',
+            a: 'No, it is an approximation that gets less accurate as the rate rises. At 4% it is within a couple of months; at 10% it is out by about half a year.',
+          },
+          {
+            q: 'Does the rule work for inflation?',
+            a: 'Yes, in the same way: 72 divided by the inflation rate gives roughly the years for prices to double. That is the figure to compare a nominal return against.',
+          },
+          {
+            q: 'What about tripling?',
+            a: 'The same idea with a different constant: about 114 divided by the rate in percent gives the years to triple, which is why tripling takes roughly half as long again as doubling.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'cagr-vs-average-return',
+    parent: 'cagr',
+    title: 'CAGR vs Average Return: Why They Differ',
+    description:
+      'Why the compound annual growth rate differs from the average of yearly returns, with a worked example where the average says 5% and the real outcome is lower.',
+    h1: 'Why is CAGR different from the average return?',
+    build() {
+      const series = [20, -10, 10, 20, -20];
+      const average = series.reduce((sum, value) => sum + value, 0) / series.length;
+      let value = 100;
+      for (const change of series) value *= 1 + change / 100;
+      const cagrPct = (Math.pow(value / 100, 1 / series.length) - 1) * 100;
+      return {
+        lede: `The average of five yearly returns of 20%, -10%, 10%, 20% and -20% is ${pct(
+          average,
+          0
+        )}. $100 actually grows to ${m(value)} over those five years, which is ${pct(
+          cagrPct,
+          2
+        )} a year. The average overstates what happened.`,
+        html: `<p>Averaging yearly returns treats a fall and a rise as symmetric. They are not, because a percentage fall is measured on a smaller balance than the percentage rise that follows it. Lose 50% and you need 100% to get back to where you started.</p>
+${table(
+          'The same five years, two ways of summarising them',
+          ['Measure', 'Value'],
+          [
+            ['Arithmetic average of the yearly returns', pct(average, 2)],
+            ['Final value of $100', m(value)],
+            ['Compound annual growth rate', `${pct(cagrPct, 2)} a year`],
+          ]
+        )}
+<h2>Which one to use</h2>
+<p>CAGR, whenever the question is what the money actually did. It is the single rate that turns the starting value into the ending value over the period, so it can be checked by compounding it forward. The arithmetic average is useful for describing a single year's typical move, not for describing a multi-year outcome.</p>
+<h2>Why the gap is larger with more volatility</h2>
+<p>The gap between the two grows with the size of the swings. A steady 5% a year and an average of 5% with large swings produce very different balances, and the swinging one always ends lower for the same arithmetic average. That is the cost of volatility, and it is the reason two funds with the same average return can have different outcomes.</p>
+<p>The <a href="/cagr">CAGR calculator</a> turns any start and end value into the annual rate, and the <a href="/roi">ROI calculator</a> adds the cost basis to the same idea.</p>`,
+        faqs: [
+          {
+            q: 'Is CAGR the same as the internal rate of return?',
+            a: 'No. CAGR assumes a single start and end value with nothing added or removed in between. The internal rate of return handles deposits and withdrawals along the way.',
+          },
+          {
+            q: 'Does a negative year make CAGR negative?',
+            a: 'Only if the ending value is below the starting value. A single bad year inside a longer period can still leave a positive CAGR, which is exactly the difference from an average of the yearly figures.',
+          },
+          {
+            q: 'Should I quote average or CAGR to compare funds?',
+            a: 'CAGR, over the same period. Fund marketing may quote whichever number looks better, so check the period and the measure before comparing.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'extra-100-a-month-on-a-mortgage',
+    parent: 'early-loan-payoff',
+    title: 'What $100 Extra a Month Saves on a Mortgage',
+    description:
+      'What paying $100 extra each month saves on a $250,000 mortgage at 6.5% over 30 years: months off the term and interest avoided, worked exactly.',
+    h1: 'What does $100 extra a month save on a mortgage?',
+    build() {
+      const out = earlyPayoff({ principal: 250000, annualRate: 6.5, years: 30, extraMonthly: 100 });
+      return {
+        lede: `On a $250,000 mortgage at 6.5% over 30 years, an extra $100 a month clears the loan ${n(
+          out.monthsSaved
+        )} months early and saves ${m(out.interestSaved)} in interest.`,
+        html: `<p>The extra $100 goes straight to principal, so it removes interest from every month that follows. On a long mortgage the effect compounds: the balance falls faster, the interest charged each month falls with it, and more of the required payment goes to principal as well.</p>
+${table(
+          'The same mortgage with and without the extra $100',
+          ['', 'Required payment', 'With $100 extra'],
+          [
+            ['Monthly payment', m(out.basePayment), m(out.paymentWithExtra)],
+            ['Months to clear', n(out.baseMonths), n(out.monthsWithExtra)],
+            ['Total interest', m(out.baseInterest), m(out.interestWithExtra)],
+            ['Total paid', m(out.baseTotalPaid), m(out.totalPaidWithExtra)],
+          ]
+        )}
+<p>The saving is ${m(
+          out.interestSaved
+        )} for ${m(out.paymentWithExtra - out.basePayment)} more a month, and the term shortens by ${n(
+          out.monthsSaved
+        )} months. Put another way, the extra payments total ${m(
+          (out.paymentWithExtra - out.basePayment) * out.monthsWithExtra
+        )} and avoid ${m(out.interestSaved)} of interest.</p>
+<h2>Why starting early matters</h2>
+<p>An extra payment in year one removes interest from every remaining month; the same payment in year 25 removes interest from a handful. The saving above assumes the extra starts with the first payment. Starting later gives a smaller result for the same monthly amount.</p>
+<p>Two things to check before doing it: that the lender allows overpayments without a charge, and that the extra is applied to principal rather than to next month's payment. The <a href="/early-loan-payoff">early payoff calculator</a> runs any extra amount against your own loan, and the <a href="/amortization-schedule">amortization schedule calculator</a> shows the balance year by year.</p>`,
+        faqs: [
+          {
+            q: 'Is it better to overpay the mortgage or save?',
+            a: `Overpaying at 6.5% is a guaranteed saving at that rate, which is a high bar for savings to beat after tax. Access matters too: money paid into the mortgage is not easily available again.`,
+          },
+          {
+            q: 'Does the extra payment shorten the term automatically?',
+            a: 'Usually, if it is applied to principal. Some lenders reduce the payment instead, which leaves the term unchanged. Ask which one happens.',
+          },
+          {
+            q: 'What if I can only pay extra some months?',
+            a: 'That still helps, and it captures most of the saving, because each overpayment removes interest from the months that follow it. A regular amount just makes the result predictable.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'biweekly-payments-what-they-save',
+    parent: 'early-loan-payoff',
+    title: 'What Biweekly Payments Save on a Mortgage',
+    description:
+      'Why biweekly mortgage payments save money, how the saving compares with one extra monthly payment a year, and the exact figures on $250,000 at 6.5%.',
+    h1: 'What do biweekly mortgage payments save?',
+    build() {
+      const base = earlyPayoff({ principal: 250000, annualRate: 6.5, years: 30, extraMonthly: 0 });
+      const extraMonthly = base.basePayment / 12;
+      const out = earlyPayoff({ principal: 250000, annualRate: 6.5, years: 30, extraMonthly });
+      return {
+        lede: `Biweekly payments save money for one reason: 26 half payments a year equal 13 full payments, so you make one extra monthly payment annually. On $250,000 at 6.5% that clears the loan ${n(
+          out.monthsSaved
+        )} months early and saves ${m(out.interestSaved)}.`,
+        html: `<p>Paying half the monthly amount every two weeks is arithmetically the same as paying the monthly amount and adding one twelfth of it each month. That is why the saving can be reproduced without changing your payment schedule at all.</p>
+${table(
+          'The same mortgage, three ways of paying',
+          ['Method', 'Months to clear', 'Total interest'],
+          [
+            ['Monthly, as scheduled', n(base.baseMonths), m(base.baseInterest)],
+            [`Monthly plus ${m(extraMonthly)}`, n(out.monthsWithExtra), m(out.interestWithExtra)],
+          ]
+        )}
+<h2>What to watch for</h2>
+<p>Some lenders charge a fee to set up a biweekly plan, and a third party may charge to run it. The same result is available for free by adding one twelfth of the payment to each monthly payment, or by making one extra payment a year. Paying a fee for the schedule is paying for arithmetic you can do yourself.</p>
+<p>The other caution is timing. Some biweekly services hold the first half payment until the second arrives, which can cost more in interest than the plan saves if the holding period is long.</p>
+<p>The <a href="/early-loan-payoff">early payoff calculator</a> takes any extra monthly amount and shows the months saved, so the biweekly effect can be reproduced exactly, and the <a href="/mortgage-payment">mortgage calculator</a> gives the base payment to work from.</p>`,
+        faqs: [
+          {
+            q: 'Is biweekly better than one extra payment a year?',
+            a: 'They are close to identical. Both add roughly one payment a year, and the difference comes down to exactly when each payment lands.',
+          },
+          {
+            q: 'Do biweekly payments affect the interest rate?',
+            a: 'No. The rate is unchanged; the saving comes entirely from paying the balance down sooner.',
+          },
+          {
+            q: 'Can I do this on any mortgage?',
+            a: 'Paying extra is usually allowed on a fixed-rate mortgage, but check the terms for an early repayment charge. A plan run by a third party is a separate service with its own fee.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'how-to-work-out-vat',
+    parent: 'sales-tax-vat',
+    title: 'How to Work Out VAT: Add and Remove',
+    description:
+      'How to add VAT to a net price and how to take VAT out of a gross price, with worked examples at 20% and 5% and the divide-by-six shortcut checked.',
+    h1: 'How do you work out VAT?',
+    build() {
+      const net = 250;
+      const twenty = salesTax({ amount: net, ratePercent: 20, mode: 'add' });
+      const five = salesTax({ amount: net, ratePercent: 5, mode: 'add' });
+      const gross = 240;
+      const back = salesTax({ amount: gross, ratePercent: 20, mode: 'extract' });
+      return {
+        lede: `To add VAT, multiply the net price by the rate and add it: ${m(net)} at 20% becomes ${m(
+          twenty.gross
+        )}, with ${m(twenty.tax)} of VAT. To remove VAT from a gross price of ${m(
+          gross
+        )}, divide by 1.2 to get ${m(back.net)} of net and ${m(back.tax)} of VAT.`,
+        html: `<p>VAT is charged on the net price and shown inside the gross price. Which direction you need depends on whether you are pricing something to sell or reading a receipt.</p>
+${table(
+          'Adding VAT to a net price of $250',
+          ['Rate', 'VAT', 'Gross price'],
+          [
+            ['20%', m(twenty.tax), m(twenty.gross)],
+            ['5%', m(five.tax), m(five.gross)],
+          ]
+        )}
+<h2>Removing VAT from a gross price</h2>
+<p>The mistake is to take 20% off the gross figure. The 20% was charged on the net figure, so the reverse is division: gross divided by 1.2. On ${m(
+          gross
+        )} that gives ${m(back.net)} net and ${m(back.tax)} of VAT. Taking 20% of ${m(
+          gross
+        )} would give ${m(gross * 0.2)}, which is ${m(gross * 0.2 - back.tax)} too much.</p>
+<h2>The divide-by-six shortcut</h2>
+<p>At 20%, dividing the gross by six gives the VAT: ${m(gross)} divided by six is ${m(
+          gross / 6
+        )} against the exact ${m(back.tax)}. It is a good check and a poor receipt. The shortcut only works at 20%; at 5% the equivalent is dividing by 21.</p>
+<p>The <a href="/sales-tax-vat">sales tax and VAT calculator</a> has both directions built in, and the <a href="/discount-calculator">discount calculator</a> handles the reduction that usually happens before VAT is added.</p>`,
+        faqs: [
+          {
+            q: 'Is VAT charged on the discounted price?',
+            a: 'Yes. The discount reduces the net price, and VAT is calculated on what the customer actually pays.',
+          },
+          {
+            q: 'Why do some receipts show VAT and others not?',
+            a: 'Rules differ by country and by the size of the business. In many places a VAT invoice is required above a threshold, and a small retailer may show only the gross price.',
+          },
+          {
+            q: 'Does a business keep the VAT it collects?',
+            a: 'No. It collects VAT on sales and reclaims VAT on purchases, then pays the difference. The tax is borne by the final consumer, not the business.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'how-often-does-interest-compound',
+    parent: 'compound-interest',
+    title: 'How Often Does Interest Compound? Frequency',
+    description:
+      'What monthly, quarterly and annual compounding do to the same $10,000 at 5%, the exact difference in the balance, and why the gap is smaller than expected.',
+    h1: 'How much difference does compounding frequency make?',
+    build() {
+      const amount = 10000;
+      const rate = 5;
+      const years = 10;
+      const at = (periods) =>
+        compoundInterest({ initial: amount, monthlyContribution: 0, annualRate: rate, years, periodsPerYear: periods });
+      const rows = [
+        ['Annually', at(1)],
+        ['Quarterly', at(4)],
+        ['Monthly', at(12)],
+        ['Daily', at(365)],
+      ].map(([label, out]) => [label, m(out.futureValue), m(out.interest)]);
+      return {
+        lede: `More frequent compounding helps, but less than most people expect. On $10,000 at 5% over ten years, annual compounding gives ${m(
+          at(1).futureValue
+        )} and daily compounding gives ${m(at(365).futureValue)}, a difference of ${m(
+          at(365).futureValue - at(1).futureValue
+        )}.`,
+        html: `<p>The quoted annual rate is not the amount you end up with, because interest that is added during the year starts earning as well. The more often it is added, the more of that effect you get, but each step adds less than the one before.</p>
+${table(
+          '$10,000 at 5% for ten years at four frequencies',
+          ['Compounding', 'Balance after ten years', 'Interest earned'],
+          rows
+        )}
+<h2>Why the gap shrinks</h2>
+<p>Going from annual to monthly compounding captures most of the available gain. Going from monthly to daily adds only a fraction more, because the extra periods are shorter and the rate applied to each is tiny. The limit, with continuous compounding, is only slightly above the daily figure.</p>
+<h2>The rate and the term matter far more</h2>
+<p>At 5% over ten years, the frequency is worth ${m(
+          at(365).futureValue - at(1).futureValue
+        )}. Raising the rate by one point, or adding five years, is worth many times that. If you are comparing accounts, compare the effective annual rate, which already includes the compounding, rather than the frequency.</p>
+<p>The <a href="/compound-interest">compound interest calculator</a> changes the frequency, the rate and the term, and the <a href="/cagr">CAGR calculator</a> turns a start and end value into the annual rate the result implies.</p>`,
+        faqs: [
+          {
+            q: 'Is daily compounding always better?',
+            a: `For a saver, slightly. The difference between monthly and daily on this balance is ${m(
+              at(365).futureValue - at(12).futureValue
+            )} over ten years, which is small against the effect of the rate itself.`,
+          },
+          {
+            q: 'What is the effective annual rate?',
+            a: 'The rate you actually earn over a year once the compounding is included. It is the only fair way to compare two accounts that compound differently.',
+          },
+          {
+            q: 'Does compounding work against me on a debt?',
+            a: 'Yes. A card that compounds monthly charges more than one that compounds annually at the same quoted rate, and an unpaid balance grows faster than the headline rate suggests.',
           },
         ],
       };
