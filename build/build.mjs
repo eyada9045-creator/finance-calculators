@@ -15,9 +15,14 @@ import { contentLanding } from './content-d.mjs';
 import { ABOUT, CONTACT, HOME, NOT_FOUND, PRIVACY, SITE, TERMS } from './site.mjs';
 import { ARTICLES, ARTICLES_BY_SLUG, articlesForCalculator, checkArticles, readingMinutes } from './articles.mjs';
 import { CARD_META } from './cards.mjs';
+import { QUESTIONS } from './questions.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const CONTENT = { ...contentLoans, ...contentInvesting, ...contentBorrowing, ...contentLanding };
+
+/* Question pages, built once: the renderer and the link blocks both read the
+   same computed figures. */
+const QUESTION_PAGES = QUESTIONS.map((question) => ({ ...question, ...question.build() }));
 
 const esc = (value) =>
   String(value)
@@ -424,6 +429,8 @@ ${content.alsoSee ? alsoSeeBlock(content.alsoSee) : ''}
 
 ${furtherReading(calcSlug)}
 
+${questionsBlock(slug)}
+
 ${disclaimer}`;
 
   const jsonld = ld([
@@ -458,6 +465,81 @@ ${disclaimer}`;
     path: `/${slug}.html`,
     body,
     active: 'calculators',
+    jsonld,
+  });
+}
+
+/* Links from a calculator down to the question pages that answer its own
+   follow-up questions. */
+function questionsBlock(slug) {
+  const items = QUESTION_PAGES.filter((question) => question.parent === slug);
+  if (items.length === 0) return '';
+  return `<section class="related" aria-labelledby="questions-heading">
+  <h2 id="questions-heading">Questions about this calculator</h2>
+  <ul>
+${items.map((question) => `    <li><a href="/${question.slug}.html">${esc(question.h1)}</a></li>`).join('\n')}
+  </ul>
+</section>`;
+}
+
+/* A question page: the direct answer in the first paragraph, the arithmetic
+   behind it, the follow-up questions, and a way back to the calculator. */
+function questionPage(question) {
+  const parent = CONTENT[question.parent];
+  const siblings = QUESTION_PAGES.filter(
+    (other) => other.parent === question.parent && other.slug !== question.slug
+  ).slice(0, 3);
+
+  const body = `<div class="page-head">
+    <p class="eyebrow">Question</p>
+    <h1>${esc(question.h1)}</h1>
+    <p class="lede">${question.lede}</p>
+  </div>
+
+  <article class="prose">
+${question.html}
+
+    <h2>Questions people ask</h2>
+${faqBlock(question.faqs)}
+
+    <section class="related" aria-labelledby="work-heading">
+      <h2 id="work-heading">Work it out with your own numbers</h2>
+      <ul>
+        <li><a href="/${question.parent}.html">${esc(parent.h1)}</a></li>
+${siblings.map((other) => `        <li><a href="/${other.slug}.html">${esc(other.h1)}</a></li>`).join('\n')}
+      </ul>
+    </section>
+  </article>
+
+${disclaimer}`;
+
+  const jsonld = ld([
+    webPageLd('WebPage', {
+      name: question.title,
+      description: question.description,
+      path: `/${question.slug}`,
+    }),
+    {
+      '@type': 'FAQPage',
+      mainEntity: question.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+    breadcrumbLd([
+      { name: 'Home', path: '/' },
+      { name: parent.h1, path: `/${question.parent}` },
+      { name: question.h1, path: `/${question.slug}` },
+    ]),
+  ]);
+
+  return layout({
+    title: question.title,
+    description: question.description,
+    path: `/${question.slug}.html`,
+    body,
+    active: 'questions',
     jsonld,
   });
 }
@@ -790,7 +872,14 @@ function articlesIndexPage() {
 
   <ul class="article-list">
 ${items}
-  </ul>`;
+  </ul>
+
+  <section class="related" aria-labelledby="questions-index-heading">
+    <h2 id="questions-index-heading">Questions people ask</h2>
+    <ul>
+${QUESTION_PAGES.map((question) => `      <li><a href="/${question.slug}.html">${esc(question.h1)}</a></li>`).join('\n')}
+    </ul>
+  </section>`;
 
   const jsonld = ld([
     webPageLd('CollectionPage', {
@@ -847,6 +936,7 @@ write('terms.html', staticPage(TERMS, '/terms.html', ''));
 write('404.html', notFoundPage());
 write('articles/index.html', articlesIndexPage());
 ARTICLES.forEach((article) => write(`articles/${article.slug}.html`, articlePage(article)));
+QUESTION_PAGES.forEach((question) => write(`${question.slug}.html`, questionPage(question)));
 
 const urls = [
   '/',
@@ -854,6 +944,7 @@ const urls = [
   ...LANDING.map((slug) => `/${slug}.html`),
   '/articles/',
   ...ARTICLES.map((article) => `/articles/${article.slug}.html`),
+  ...QUESTION_PAGES.map((question) => `/${question.slug}.html`),
   '/about.html',
   '/contact.html',
   '/privacy.html',

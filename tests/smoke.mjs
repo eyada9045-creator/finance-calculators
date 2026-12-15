@@ -3,6 +3,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { ARTICLES, wordCount } from '../build/articles.mjs';
+import { QUESTIONS } from '../build/questions.mjs';
 
 const root = resolve(new URL('..', import.meta.url).pathname);
 const failures = [];
@@ -173,6 +174,27 @@ for (const article of ARTICLES) {
 
 function visibleHas(html, word) {
   return stripTags(html).toLowerCase().includes(word);
+}
+
+// Question pages: present, and linked from the calculator they belong to and
+// from the guides index, so no question page is an orphan.
+for (const question of QUESTIONS) {
+  const file = `${question.slug}.html`;
+  ok(htmlFiles.includes(file), 'site', `missing question page ${file}`);
+  if (!htmlFiles.includes(file)) continue;
+  ok(text(`${question.parent}.html`).includes(`href="/${question.slug}"`), `${question.parent}.html`, `does not link to /${question.slug}`);
+  ok(text('articles/index.html').includes(`href="/${question.slug}"`), 'articles/index.html', `does not link to /${question.slug}`);
+  ok(text(file).includes(`href="/${question.parent}"`), file, 'does not link back to its calculator');
+}
+
+// IndexNow: the key file sits at the site root, holds the key, and is copied
+// into the deployable output.
+const indexNowKey = readdirSync(root).find((name) => /^[0-9a-f]{32}\.txt$/.test(name));
+ok(Boolean(indexNowKey), 'site', 'no IndexNow key file at the root');
+if (indexNowKey) {
+  ok(text(indexNowKey).trim() === indexNowKey.replace(/\.txt$/, ''), indexNowKey, 'key file does not contain the key');
+  ok(/\[0-9a-f\]\{32\}/.test(text('scripts/package.mjs')), 'scripts/package.mjs', 'key file is not copied into dist');
+  ok(existsSync(join(root, 'dist', indexNowKey)), 'dist', 'IndexNow key file missing from dist');
 }
 
 // sitemap.xml lists every page and nothing that does not exist.

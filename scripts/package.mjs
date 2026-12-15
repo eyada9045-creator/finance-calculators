@@ -12,7 +12,18 @@ mkdirSync(dist, { recursive: true });
 
 const rootFiles = readdirSync(root);
 const pages = rootFiles.filter((f) => f.endsWith('.html'));
-const extras = ['sitemap.xml', 'robots.txt', 'ads.txt', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png'];
+// The IndexNow key file has to be served from the site root, so it is copied
+// with the crawler files. It is the key itself, in plain text.
+const indexNowKey = readdirSync(root).find((name) => /^[0-9a-f]{32}\.txt$/.test(name));
+const extras = [
+  'sitemap.xml',
+  'robots.txt',
+  'ads.txt',
+  'favicon.ico',
+  'favicon.svg',
+  'apple-touch-icon.png',
+  ...(indexNowKey ? [indexNowKey] : []),
+];
 
 let copied = 0;
 for (const file of [...pages, ...extras]) {

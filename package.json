@@ -8,6 +8,7 @@
     "build": "node build/build.mjs && node scripts/package.mjs",
     "test": "node tests/run-tests.mjs && node tests/audit-math.mjs && node tests/smoke.mjs",
     "check": "node tests/run-tests.mjs && node tests/audit-math.mjs && node build/build.mjs && node scripts/package.mjs && node tests/smoke.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "deploy": "wrangler deploy",
     "preview": "wrangler versions upload",
     "deploy:check": "npm run check && wrangler deploy",

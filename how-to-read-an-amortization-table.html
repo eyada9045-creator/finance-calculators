@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRQT6H2NS0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HRQT6H2NS0');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7977763391059806" crossorigin="anonymous"></script>
+<title>How to Read an Amortization Table</title>
+<meta name="description" content="How to read an amortization table column by column, what the balance column tells you, and how to spot the year your balance starts falling faster.">
+<link rel="canonical" href="https://finlycalc.pages.dev/how-to-read-an-amortization-table">
+<meta name="google-site-verification" content="Ngt52U1uq7Ob7id_no13tJJAy6NHIY1na_IG79wvY_4">
+<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F0D" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Finance Calculators">
+<meta property="og:title" content="How to Read an Amortization Table">
+<meta property="og:description" content="How to read an amortization table column by column, what the balance column tells you, and how to spot the year your balance starts falling faster.">
+<meta property="og:url" content="https://finlycalc.pages.dev/how-to-read-an-amortization-table">
+<meta property="og:image" content="https://finlycalc.pages.dev/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+/* Runs before the stylesheet so the chosen theme is applied before first paint. */
+(function () {
+  var stored = null;
+  try { stored = localStorage.getItem('theme'); } catch (error) { stored = null; }
+  var system = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.dataset.theme = stored === 'dark' || stored === 'light' ? stored : system;
+})();
+</script>
+<link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="module" src="/assets/theme.js"></script>
+<script type="module" src="/assets/app.js"></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"How to Read an Amortization Table","description":"How to read an amortization table column by column, what the balance column tells you, and how to spot the year your balance starts falling faster.","url":"https://finlycalc.pages.dev/how-to-read-an-amortization-table","inLanguage":"en","isPartOf":{"@id":"https://finlycalc.pages.dev/#website"},"publisher":{"@id":"https://finlycalc.pages.dev/#organization"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the table include taxes and insurance?","acceptedAnswer":{"@type":"Answer","text":"No. It covers principal and interest only. Property tax, homeowners insurance and mortgage insurance are separate amounts collected with the payment, and they do not reduce the balance."}},{"@type":"Question","name":"Why do the yearly rows not match twelve monthly payments exactly?","acceptedAnswer":{"@type":"Answer","text":"They do, unless the loan starts or ends mid-year. The final year of a schedule often holds fewer than twelve payments, which is why its totals look smaller."}},{"@type":"Question","name":"Can I use the table to work out my payoff date?","acceptedAnswer":{"@type":"Answer","text":"Yes: the last row of the schedule is the last payment. If you pay extra, the date moves earlier, and the calculator rebuilds the table with the shorter term."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://finlycalc.pages.dev/"},{"@type":"ListItem","position":2,"name":"Amortization schedule calculator","item":"https://finlycalc.pages.dev/amortization-schedule"},{"@type":"ListItem","position":3,"name":"How do you read an amortization table?","item":"https://finlycalc.pages.dev/how-to-read-an-amortization-table"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Finance Calculators</a>
+    <nav class="site-nav" aria-label="Calculators by topic">
+      <a href="/mortgage-payment">Mortgage</a>
+      <a href="/loan-payment">Loans</a>
+      <a href="/savings-goal">Savings</a>
+      <a href="/retirement-savings">Retirement</a>
+      <a href="/sales-tax-vat">Tax</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+        <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z"/></svg>
+        <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>
+      </button>
+      <a class="nav-cta" href="/#all-calculators">All calculators</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+<div class="page-head">
+    <p class="eyebrow">Question</p>
+    <h1>How do you read an amortization table?</h1>
+    <p class="lede">Read an amortization table one row at a time: payment, interest, principal, balance. The balance column is the one that matters, because it is what you owe if you sell or refinance. On a $300,000 loan at 6% over 30 years, the balance after five years is $279,163.07.</p>
+  </div>
+
+  <article class="prose">
+<p>A table gives the same information as the schedule, grouped by year instead of by payment. The rows add up: the interest column for a year is the interest charged across those twelve payments, and the balance on the last row of the year is what you owe at that point.</p>
+<div class="table-scroll">
+  <table>
+    <caption>Yearly view of a $300,000 loan at 6% over 30 years</caption>
+    <thead><tr><th scope="col">Year</th><th scope="col">Paid</th><th scope="col">Interest</th><th scope="col">Principal</th><th scope="col">Balance</th></tr></thead>
+    <tbody><tr><td>1</td><td>$21,583.82</td><td>$17,899.78</td><td>$3,684.04</td><td>$296,315.96</td></tr><tr><td>5</td><td>$21,583.82</td><td>$16,903.29</td><td>$4,680.53</td><td>$279,163.07</td></tr><tr><td>15</td><td>$21,583.82</td><td>$13,068.08</td><td>$8,515.74</td><td>$213,146.53</td></tr><tr><td>30</td><td>$21,583.82</td><td>$685.41</td><td>$20,898.41</td><td>$0.00</td></tr></tbody>
+  </table>
+</div>
+<h2>Three things the table tells you</h2>
+<p><strong>What you would still owe.</strong> The balance column answers the question people ask when they sell a house or trade a car: after this many years, how much is left. On this loan, five years of payments of $1,798.65 leave $279,163.07 owing, which is why early sales rarely release much equity.</p>
+<p><strong>How much of the payment is doing work.</strong> In year one of this loan, $17,899.78 of the $21,583.82 paid goes to interest. By year fifteen the interest for the year is $13,068.08, so most of each payment now reduces the balance.</p>
+<p><strong>What an extra payment would do.</strong> An extra payment lands in the principal column, which lowers every balance below it and shortens the term. The <a href="/early-loan-payoff">early payoff calculator</a> works out how many months a fixed extra amount removes.</p>
+<h2>The columns that are easy to misread</h2>
+<p>The paid column is cumulative for the year, not a monthly figure. The interest column is what was charged, not what was avoided. And the balance is the position after the last payment of that year, not the average across it. The <a href="/amortization-schedule">amortization schedule calculator</a> prints both the yearly view and the month-by-month rows, so the two can be checked against each other.</p>
+
+    <h2>Questions people ask</h2>
+<div class="faq">
+  <details>
+    <summary>Does the table include taxes and insurance?</summary>
+    <p>No. It covers principal and interest only. Property tax, homeowners insurance and mortgage insurance are separate amounts collected with the payment, and they do not reduce the balance.</p>
+  </details>
+  <details>
+    <summary>Why do the yearly rows not match twelve monthly payments exactly?</summary>
+    <p>They do, unless the loan starts or ends mid-year. The final year of a schedule often holds fewer than twelve payments, which is why its totals look smaller.</p>
+  </details>
+  <details>
+    <summary>Can I use the table to work out my payoff date?</summary>
+    <p>Yes: the last row of the schedule is the last payment. If you pay extra, the date moves earlier, and the calculator rebuilds the table with the shorter term.</p>
+  </details>
+</div>
+
+    <section class="related" aria-labelledby="work-heading">
+      <h2 id="work-heading">Work it out with your own numbers</h2>
+      <ul>
+        <li><a href="/amortization-schedule">Amortization schedule calculator</a></li>
+        <li><a href="/what-is-an-amortization-schedule">What is an amortization schedule?</a></li>
+        <li><a href="/why-are-early-loan-payments-mostly-interest">Why are early loan payments mostly interest?</a></li>
+      </ul>
+    </section>
+  </article>
+
+<div class="disclaimer">
+  <p><strong>Estimates, not advice.</strong> Results on this page are estimates for planning and are not financial advice. They use the assumptions stated above and ignore anything not entered, including fees, taxes and changes in rates. Check anything that matters against your own agreement or statement.</p>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Finance Calculators. Estimates for planning, not financial advice.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/articles/">Guides</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
