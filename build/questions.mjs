@@ -12,6 +12,7 @@ import {
   compoundInterest,
   savingsGoal,
   mortgagePayment,
+  loanComparison,
   retirementProjection,
   roi,
   cagr,
@@ -1805,6 +1806,727 @@ ${table(
           {
             q: 'Does compounding work against me on a debt?',
             a: 'Yes. A card that compounds monthly charges more than one that compounds annually at the same quoted rate, and an unpaid balance grows faster than the headline rate suggests.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'mortgage-payment-on-a-300000-house',
+    parent: 'mortgage-payment',
+    title: 'Mortgage Payment on a $300,000 House',
+    description:
+      'Principal and interest on a $300,000 mortgage at 6%, 6.5% and 7% over 30 years, plus what a 15-year term and a 10% deposit do to the payment.',
+    h1: 'What is the mortgage payment on a $300,000 house?',
+    build() {
+      const amount = 300000;
+      const at = (rate, years) => mortgagePayment({ principal: amount, annualRate: rate, years });
+      const six = at(6.5, 30);
+      const tenPct = mortgagePayment({ principal: amount * 0.9, annualRate: 6.5, years: 30 });
+      return {
+        lede: `At 6.5% over 30 years, principal and interest on a $300,000 mortgage are ${m(
+          six.payment
+        )} a month. Over 15 years the payment rises to ${m(at(6.5, 15).payment)}. With a 10% deposit the loan is $270,000 and the payment falls to ${m(
+          tenPct.payment
+        )}.`,
+        html: `<p>The payment is driven by the amount borrowed, the rate and the term. On a loan this size, a half point on the rate is worth about ${m(
+          at(7, 30).payment - at(6.5, 30).payment
+        )} a month, which is ${m((at(7, 30).payment - at(6.5, 30).payment) * 360)} over the full term.</p>
+${table(
+          'Principal and interest on $300,000 at three rates, 30 years',
+          ['Rate', 'Monthly payment', 'Total interest', 'Total paid'],
+          [6, 6.5, 7].map((rate) => {
+            const out = at(rate, 30);
+            return [`${pct(rate, 2)}`, m(out.payment), m(out.totalInterest), m(out.totalPaid)];
+          })
+        )}
+<h2>Deposit and term</h2>
+<p>A 10% deposit lowers the loan to $270,000 and the payment to ${m(
+          tenPct.payment
+        )}, a reduction of ${m(six.payment - tenPct.payment)}. A 20% deposit lowers it further, to a $240,000 loan. Each step down in loan size cuts the interest in proportion, because interest is a percentage of the balance.</p>
+<p>Shortening to 15 years costs ${m(
+          at(6.5, 15).payment - six.payment
+        )} more a month and saves ${m(six.totalInterest - at(6.5, 15).totalInterest)} of interest.</p>
+<h2>Beyond principal and interest</h2>
+<p>Property tax and insurance are collected on top, and they scale with the value of the property rather than the loan. Maintenance is not in the payment at all. The <a href="/mortgage-payment">mortgage calculator</a> adds tax and insurance to the monthly figure, and the <a href="/amortization-schedule">amortization schedule calculator</a> shows the balance year by year.</p>`,
+        faqs: [
+          {
+            q: 'How much income do I need for a $300,000 mortgage?',
+            a: `Lenders usually cap total housing costs at a share of gross income, and a common guideline is about 30%. A payment of ${m(
+              six.payment
+            )} implies an income of roughly ${m(six.payment * 12 / 0.3)} a year before other debts are counted.`,
+          },
+          {
+            q: 'Does a bigger deposit lower the rate?',
+            a: 'It can, because the lender is less exposed if the property falls in value, and it may remove mortgage insurance. Ask for quotes at two deposit levels rather than assuming.',
+          },
+          {
+            q: 'What is the total cost of a $300,000 mortgage?',
+            a: `At 6.5% over 30 years you repay ${m(
+              six.totalPaid
+            )}, of which ${m(six.totalInterest)} is interest.`,
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'what-does-a-20-percent-down-payment-save',
+    parent: 'mortgage-payment',
+    title: 'What a 20% Down Payment Saves on a Mortgage',
+    description:
+      'What a 20% deposit saves against 5% and 10% on a $300,000 house: the monthly payment, the total interest, and what it does to mortgage insurance.',
+    h1: 'What does a 20% down payment save?',
+    build() {
+      const price = 300000;
+      const rate = 6.5;
+      const years = 30;
+      const at = (deposit) => mortgagePayment({ principal: price * (1 - deposit / 100), annualRate: rate, years });
+      const five = at(5);
+      const ten = at(10);
+      const twenty = at(20);
+      return {
+        lede: `On a $300,000 house at 6.5% over 30 years, a 20% deposit means borrowing $240,000 and paying ${m(
+          twenty.payment
+        )} a month. With 5% down the loan is $285,000 and the payment is ${m(
+          five.payment
+        )}. The deposit saves ${m(five.payment - twenty.payment)} a month and ${m(
+          five.totalInterest - twenty.totalInterest
+        )} of interest.`,
+        html: `<p>A deposit works in three ways at once. It lowers the amount borrowed, so the payment and the interest fall. It may lower the rate, because the lender has more room if the property falls in value. And at 20% it usually removes mortgage insurance, which is a separate monthly cost that buys you nothing but the loan.</p>
+${table(
+          'The same $300,000 house at three deposit levels, 6.5% over 30 years',
+          ['Deposit', 'Amount borrowed', 'Monthly payment', 'Total interest'],
+          [5, 10, 20].map((deposit) => {
+            const out = at(deposit);
+            return [`${pct(deposit, 0)}`, m(price * (1 - deposit / 100)), m(out.payment), m(out.totalInterest)];
+          })
+        )}
+<h2>The insurance threshold</h2>
+<p>In many markets mortgage insurance is required when the loan is above about 80% of the property value, which is where the 20% figure comes from. It is charged as a percentage of the loan each year and does not reduce the balance. Reaching 20% removes that cost as well as lowering the payment.</p>
+<h2>Where the deposit comes from matters</h2>
+<p>Money taken from an emergency fund to reach 20% can leave you worse off than paying mortgage insurance for a while, because the mortgage is secured against the house and the emergency fund is not secured against anything. The <a href="/mortgage-payment">mortgage calculator</a> takes any price, deposit, rate and term, and the <a href="/savings-goal">savings goal calculator</a> works out how long a deposit target takes to save.</p>`,
+        faqs: [
+          {
+            q: 'Is 20% always the best deposit?',
+            a: 'It is the level where mortgage insurance usually disappears, which makes it a meaningful threshold. Below that, a larger deposit still helps in proportion; above it, the benefit continues but more slowly.',
+          },
+          {
+            q: 'Does a 20% deposit remove mortgage insurance immediately?',
+            a: 'At purchase, yes, if the loan is at or below 80% of the value. If you reach 20% equity later through payments or appreciation, the removal depends on the lender and the rules where you are.',
+          },
+          {
+            q: 'How much deposit do I need to buy a $300,000 house?',
+            a: 'It depends on the lender and any scheme you qualify for. The deposit is simply the part of the price you do not borrow, so 10% is $30,000 and 20% is $60,000.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'refinancing-break-even-point',
+    parent: 'mortgage-payment',
+    title: 'Refinance Break-Even: When It Pays Off',
+    description:
+      'How to work out the break-even point on a refinance: the monthly saving against the closing costs, with a worked example on a $300,000 mortgage.',
+    h1: 'How long does a refinance take to pay for itself?',
+    build() {
+      const amount = 300000;
+      const years = 30;
+      const old = mortgagePayment({ principal: amount, annualRate: 7, years });
+      const fresh = mortgagePayment({ principal: amount, annualRate: 6, years });
+      const monthlySaving = old.payment - fresh.payment;
+      const costs = 4500;
+      const months = Math.ceil(costs / monthlySaving);
+      return {
+        lede: `Divide the closing costs by the monthly saving. Refinancing $300,000 from 7% to 6% saves ${m(
+          monthlySaving
+        )} a month, so ${m(costs)} of costs takes ${n(months)} months to recover, which is ${(months / 12).toFixed(
+          1
+        )} years.`,
+        html: `<p>The break-even point is the month when the money saved equals the money spent to arrange the new loan. Before that point the refinance has cost you money; after it, it has saved you money. If you expect to sell or move before the break-even month, the refinance loses.</p>
+${table(
+          'Refinancing $300,000 over 30 years',
+          ['', 'Current loan at 7%', 'New loan at 6%'],
+          [
+            ['Monthly payment', m(old.payment), m(fresh.payment)],
+            ['Total interest', m(old.totalInterest), m(fresh.totalInterest)],
+            ['Monthly saving', '', m(monthlySaving)],
+            ['Break-even on $4,500 of costs', '', `${n(months)} months`],
+          ]
+        )}
+<h2>What goes into the costs</h2>
+<p>Application and origination fees, valuation, legal work, and any title or registration charges. Some lenders offer a higher rate with no fees, which moves the break-even to month one but raises the cost over a long stay. Compare the two shapes: no-fee costs nothing to be wrong about, and a low rate wins if you stay past the break-even month.</p>
+<h2>The trap in a new 30-year term</h2>
+<p>Refinancing restarts the clock. A new 30-year loan on a balance you had been paying for eight years lowers the payment partly because it stretches the remaining term back out, which raises the total interest even at a lower rate. Compare the new total interest against what remains on the current loan, not against the original total.</p>
+<p>The <a href="/loan-comparison">loan comparison calculator</a> puts two offers side by side including their fees, and the <a href="/mortgage-payment">mortgage calculator</a> gives the payment for any rate and term.</p>`,
+        faqs: [
+          {
+            q: 'Should closing costs be paid upfront or added to the loan?',
+            a: 'Adding them raises the balance and the interest on it. Paying them upfront keeps the loan smaller but costs cash now. Either way, the break-even calculation uses the total cost.',
+          },
+          {
+            q: 'Does a refinance always lower the payment?',
+            a: 'Only if the new rate is lower, the term is longer, or both. A shorter term at a lower rate can raise the payment while cutting the total interest.',
+          },
+          {
+            q: 'What if I might move in two years?',
+            a: 'Then a break-even of three years means the refinance probably costs you money. A no-fee refinance at a slightly higher rate is the version that does not punish an early move.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'retiring-at-60-vs-65',
+    parent: 'retirement-savings',
+    title: 'Retiring at 60 vs 65: What It Costs',
+    description:
+      'The difference five more years of saving and five fewer years of drawing make on a retirement balance, worked on $300,000 saved plus $1,000 a month at 6%.',
+    h1: 'What does retiring at 60 instead of 65 cost?',
+    build() {
+      const atSixty = retirementProjection({ currentAge: 40, retirementAge: 60, currentSavings: 300000, monthlyContribution: 1000, annualReturn: 6 });
+      const atSixtyFive = retirementProjection({ currentAge: 40, retirementAge: 65, currentSavings: 300000, monthlyContribution: 1000, annualReturn: 6 });
+      const perYear = (balance, years) => balance / years;
+      return {
+        lede: `Five more years of saving and five fewer years of drawing is a double effect. On $300,000 saved plus $1,000 a month at 6%, retiring at 60 gives ${m(
+          atSixty.projected
+        )} and retiring at 65 gives ${m(atSixtyFive.projected)}, a difference of ${m(
+          atSixtyFive.projected - atSixty.projected
+        )}.`,
+        html: `<p>Retiring earlier means the balance has less time to grow and must last longer. Both effects point the same way, which is why five years changes the arithmetic so much.</p>
+${table(
+          'The same plan, two retirement ages',
+          ['', 'Retire at 60', 'Retire at 65'],
+          [
+            ['Years of saving from 40', '20', '25'],
+            ['Projected balance', m(atSixty.projected), m(atSixtyFive.projected)],
+            ['Balance divided over 25 years of retirement', m(perYear(atSixty.projected, 25)), ''],
+            ['Balance divided over 20 years of retirement', '', m(perYear(atSixtyFive.projected, 20))],
+          ]
+        )}
+<p>The last two rows are a crude comparison, not a plan: they ignore investment returns during retirement and inflation. They make the point that the balance and the number of years it must cover move in opposite directions.</p>
+<h2>What changes the answer</h2>
+<p>Three things: how much is saved in the extra five years, what return the balance earns, and what the money has to cover each year. A lower annual spending figure narrows the gap; a higher one widens it sharply, because every year of retirement is funded from the same balance.</p>
+<p>The <a href="/retirement-savings">retirement calculator</a> takes your own age, savings, contribution and return, and the <a href="/compound-interest">compound interest calculator</a> shows what a lump sum alone does over the same period without further contributions.</p>`,
+        faqs: [
+          {
+            q: 'Does retiring early always cost more?',
+            a: 'In balance terms, yes: less time to grow and more years to fund. Whether it is worth it is a different question, and one this arithmetic cannot answer.',
+          },
+          {
+            q: 'How much should I add to retire five years earlier?',
+            a: 'Enough to cover the missing growth and the extra years. Raising the monthly contribution is the usual lever, and the calculator shows how much each extra amount adds to the projected balance.',
+          },
+          {
+            q: 'Do I still need the same return after retiring?',
+            a: 'Usually a lower one, because the money is drawn down rather than grown. A cautious mix reduces the risk of a bad market early in retirement, which is the period that does the most damage.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'what-is-a-safe-withdrawal-rate',
+    parent: 'retirement-savings',
+    title: 'What Is a Safe Withdrawal Rate?',
+    description:
+      'What a withdrawal rate means, how 3%, 4% and 5% translate into income on a $500,000 balance, and why the rate is a planning assumption, not a guarantee.',
+    h1: 'What is a safe withdrawal rate in retirement?',
+    build() {
+      const balance = 500000;
+      const income = (rate) => (balance * rate) / 100;
+      return {
+        lede: `A withdrawal rate is the share of the starting balance you take out each year. On $500,000, 3% is ${m(
+          income(3)
+        )} a year, 4% is ${m(income(4))} and 5% is ${m(income(5))}. The lower the rate, the longer the money is likely to last.`,
+        html: `<p>The 4% figure is a well-known rule of thumb from historical research on US portfolios, not a law and not a promise. It describes a starting withdrawal that, in the past, usually survived a long retirement. What it does not do is tell you what will happen next, and it depends heavily on the mix of assets and on the sequence of returns.</p>
+${table(
+          'Annual income from a $500,000 balance at three withdrawal rates',
+          ['Withdrawal rate', 'Income in year one', 'Monthly equivalent'],
+          [3, 4, 5].map((rate) => [`${pct(rate, 0)}`, m(income(rate)), m(income(rate) / 12)])
+        )}
+<h2>Why the sequence matters</h2>
+<p>Two retirements with the same average return can end very differently if the bad years come first. Selling assets in a falling market locks in the loss and leaves less to recover. That is why many plans hold a cash buffer for the early years, and why the withdrawal rate is usually set below what the average return alone would allow.</p>
+<h2>How to use a rate</h2>
+<p>Work backwards: decide the annual income you need, divide it by the rate you are willing to rely on, and the result is the balance that supports it. At a 4% rate, ${m(
+          income(4)
+        )} a year needs ${m(income(4) / 0.04)}. At 3%, the same income needs ${m(income(4) / 0.03)}.</p>
+<p>The <a href="/retirement-savings">retirement calculator</a> projects a balance from contributions, and this page turns a balance into income. Neither can tell you what markets will do.</p>`,
+        faqs: [
+          {
+            q: 'Is 4% still safe?',
+            a: 'It is a historical guideline, not a guarantee. Longer retirements, lower expected returns and higher fees all argue for a lower rate or a flexible one that adjusts with the portfolio.',
+          },
+          {
+            q: 'Does the rate stay fixed?',
+            a: 'It does not have to. Taking a percentage of the current balance each year means the income moves with the portfolio, which cannot exhaust it but can fall a long way.',
+          },
+          {
+            q: 'Do taxes and fees come out of the withdrawal?',
+            a: 'Yes. The rate should be applied to the balance and the income figure should be what you actually get after tax and fees, so both need to be allowed for.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'how-much-do-loan-fees-cost',
+    parent: 'loan-comparison',
+    title: 'How Much Do Loan Fees Really Cost?',
+    description:
+      'What an origination fee adds to the cost of a loan, how a low rate with fees can lose to a higher rate without them, and the break-even calculation.',
+    h1: 'How much do loan fees add to the cost?',
+    build() {
+      const principal = 20000;
+      const withFee = loanComparison({
+        principal,
+        a: { annualRate: 6, years: 5, fees: 900 },
+        b: { annualRate: 7, years: 5, fees: 0 },
+      });
+      const noFee = loanComparison({
+        principal,
+        a: { annualRate: 6, years: 5, fees: 0 },
+        b: { annualRate: 7, years: 5, fees: 0 },
+      });
+      return {
+        lede: `A fee is part of the cost of borrowing, even though it is paid up front. On a $20,000 five-year loan, 6% with a $900 fee costs ${m(
+          withFee.a.totalCost
+        )} in total, against ${m(withFee.b.totalCost)} for 7% with no fee. The lower rate loses.`,
+        html: `<p>Fees change the comparison between two offers, because a rate applies to the balance for the whole term while a fee is taken once. Comparing rates alone hides that.</p>
+${table(
+          'Two $20,000 five-year loans, total cost',
+          ['Offer', 'Rate', 'Fee', 'Monthly payment', 'Total cost'],
+          [
+            ['Lower rate, with fee', '6.00%', m(900), m(withFee.a.monthlyPayment), m(withFee.a.totalCost)],
+            ['Higher rate, no fee', '7.00%', m(0), m(withFee.b.monthlyPayment), m(withFee.b.totalCost)],
+            ['Lower rate, no fee (for reference)', '6.00%', m(0), m(noFee.a.monthlyPayment), m(noFee.a.totalCost)],
+          ]
+        )}
+<p>The fee of ${m(900)} is worth about ${m(
+          withFee.a.totalInterest - withFee.b.totalInterest
+        )} of interest difference in the other direction, so the fee decides the comparison.</p>
+<h2>The break-even fee</h2>
+<p>The fee at which the two offers cost the same is the interest saved by taking the lower rate. Here that is ${m(
+          noFee.b.totalCost - noFee.a.totalCost
+        )}. A fee below that makes the lower rate worth taking; above it, the higher rate without fees wins.</p>
+<h2>What counts as a fee</h2>
+<p>Origination or arrangement fees, valuation, documentation, broker commission and any insurance sold with the loan. Some are deducted from the amount you receive, which means you borrow more than you get: a $20,000 loan with a $900 fee paid from the proceeds leaves $19,100 in hand while the interest runs on $20,000.</p>
+<p>The <a href="/loan-comparison">loan comparison calculator</a> puts two offers side by side with their fees, and the <a href="/loan-payment">loan payment calculator</a> shows the payment and interest for a single loan.</p>`,
+        faqs: [
+          {
+            q: 'Is the APR the same as the rate plus the fee?',
+            a: 'Roughly, but not exactly. The APR expresses the total cost as an annual rate, which is why comparing APRs is fairer than comparing headline rates. Two loans with the same rate and different fees have different APRs.',
+          },
+          {
+            q: 'Should I pay a fee to get a lower rate?',
+            a: `Only if the interest saved exceeds the fee. On this loan the interest difference between 6% and 7% is ${m(
+              noFee.b.totalCost - noFee.a.totalCost
+            )}, so a fee below that is worth paying.`,
+          },
+          {
+            q: 'Can fees be added to the loan instead?',
+            a: 'Often yes, which removes the upfront cash but raises the balance and the interest on it. The total cost ends up higher than paying the fee upfront.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'does-paying-extra-shorten-the-loan-term',
+    parent: 'early-loan-payoff',
+    title: 'Does Paying Extra Shorten the Loan Term?',
+    description:
+      'How an extra payment shortens a loan, why some lenders cut the payment instead of the term, and the months saved on a $20,000 five-year loan.',
+    h1: 'Does paying extra shorten the loan term?',
+    build() {
+      const out = earlyPayoff({ principal: 20000, annualRate: 7.5, years: 5, extraMonthly: 50 });
+      const double = earlyPayoff({ principal: 20000, annualRate: 7.5, years: 5, extraMonthly: 100 });
+      return {
+        lede: `It should, if the extra is applied to principal. On a $20,000 five-year loan at 7.5%, an extra $50 a month clears it ${n(
+          out.monthsSaved
+        )} months early and saves ${m(out.interestSaved)}. An extra $100 a month clears it ${n(
+          double.monthsSaved
+        )} months early and saves ${m(double.interestSaved)}.`,
+        html: `<p>An extra payment reduces the balance, which reduces the interest charged next month, which leaves more of the required payment to reduce the balance again. The loan therefore finishes sooner without any change to the rate or the contract.</p>
+${table(
+          'A $20,000 five-year loan at 7.5%, three ways of paying',
+          ['Extra each month', 'Months to clear', 'Interest paid', 'Interest saved'],
+          [
+            [m(0), n(out.baseMonths), m(out.baseInterest), m(0)],
+            [m(50), n(out.monthsWithExtra), m(out.interestWithExtra), m(out.interestSaved)],
+            [m(100), n(double.monthsWithExtra), m(double.interestWithExtra), m(double.interestSaved)],
+          ]
+        )}
+<h2>The catch to check</h2>
+<p>Some lenders reduce the monthly payment instead of the term when you overpay. The loan then costs the same as before and the overpayment buys you a smaller required payment, not an earlier finish. Ask the lender to apply overpayments to principal and keep the term unchanged.</p>
+<p>Also check for an early repayment charge, which is a fee for settling early and can exceed the interest saved on a short loan.</p>
+<p>The <a href="/early-loan-payoff">early payoff calculator</a> shows the months and interest saved for any extra amount, and the <a href="/amortization-schedule">amortization schedule calculator</a> shows the balance month by month so you can see the effect in the table.</p>`,
+        faqs: [
+          {
+            q: 'Is it better to overpay or to save the money?',
+            a: `Overpaying saves interest at the loan rate, which is a certain return. Saving earns the savings rate. If the loan rate is higher, overpaying wins on arithmetic; if the savings rate is higher, saving wins, though the loan rate is usually the higher of the two.`,
+          },
+          {
+            q: 'Can I overpay a fixed-rate loan?',
+            a: 'Usually, sometimes up to a limit each year without a charge. The limit and the charge are in the agreement.',
+          },
+          {
+            q: 'Does overpaying affect my credit score?',
+            a: 'Settling a loan early closes an account, which can have a small effect on how lenders see your history. It does not remove the record of the payments you made.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'what-is-compound-interest',
+    parent: 'compound-interest',
+    title: 'What Is Compound Interest? A Plain Explanation',
+    description:
+      'What compound interest is, how it differs from simple interest, and what $5,000 becomes at 6% over ten and twenty years with and without compounding.',
+    h1: 'What is compound interest?',
+    build() {
+      const amount = 5000;
+      const rate = 6;
+      const compound = (years) => compoundInterest({ initial: amount, monthlyContribution: 0, annualRate: rate, years, periodsPerYear: 12 });
+      const simple = (years) => simpleInterest({ principal: amount, annualRate: rate, years });
+      return {
+        lede: `Compound interest is interest that earns interest. On $5,000 at 6%, simple interest adds $300 a year forever. Compound interest adds $300 in year one and more each year after, because the interest joins the balance. After ten years the difference is ${m(
+          compound(10).futureValue - simple(10).total
+        )}.`,
+        html: `<p>The mechanism is a loop: interest is added to the balance, and the next period's interest is calculated on the larger balance. The loop is slow at first and fast later, which is why time matters more than almost anything else in the arithmetic.</p>
+${table(
+          '$5,000 at 6% a year, simple against monthly compounding',
+          ['Years', 'Simple interest total', 'Compound total', 'Difference'],
+          [5, 10, 20].map((years) => [
+            String(years),
+            m(simple(years).total),
+            m(compound(years).futureValue),
+            m(compound(years).futureValue - simple(years).total),
+          ])
+        )}
+<h2>The same loop on a debt</h2>
+<p>Compounding is not a saver's privilege. An unpaid credit card balance compounds monthly at the card rate, which is why a balance that is not paid off grows faster than the annual rate suggests. The mechanism is identical; only the direction is different.</p>
+<h2>What changes the result</h2>
+<p>Three things, in order of effect: the number of years, the rate, and the frequency of compounding. Doubling the years does far more than doubling the rate over a short period, because the growth is exponential rather than linear.</p>
+<p>The <a href="/compound-interest">compound interest calculator</a> takes a starting amount, a monthly contribution, a rate and a term, and the <a href="/simple-interest-calculator">simple interest calculator</a> shows the no-compounding version for comparison.</p>`,
+        faqs: [
+          {
+            q: 'What is the difference between compound and simple interest?',
+            a: 'Simple interest is charged on the original amount only, so it is the same every period. Compound interest is charged on the balance including interest already added, so it grows.',
+          },
+          {
+            q: 'Does compounding frequency matter much?',
+            a: 'Less than the rate or the term. Monthly compounding captures most of the effect; daily adds a small amount more.',
+          },
+          {
+            q: 'Is compound interest good or bad?',
+            a: 'It is neutral arithmetic. It works for you on savings and investments and against you on any balance you do not pay off.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'lump-sum-vs-monthly-contributions',
+    parent: 'compound-interest',
+    title: 'Lump Sum vs Monthly Contributions',
+    description:
+      'What $20,000 invested at once is worth against the same money paid in monthly over ten years at 6%, and why the timing of contributions matters.',
+    h1: 'Is a lump sum better than monthly contributions?',
+    build() {
+      const rate = 6;
+      const years = 10;
+      const lump = compoundInterest({ initial: 20000, monthlyContribution: 0, annualRate: rate, years, periodsPerYear: 12 });
+      const monthly = compoundInterest({ initial: 0, monthlyContribution: 20000 / (years * 12), annualRate: rate, years, periodsPerYear: 12 });
+      return {
+        lede: `Investing $20,000 at once at 6% gives ${m(
+          lump.futureValue
+        )} after ten years. Paying the same $20,000 in at ${m(
+          20000 / (years * 12)
+        )} a month gives ${m(monthly.futureValue)}. The difference, ${m(
+          lump.futureValue - monthly.futureValue
+        )}, is the interest the early money earned.`,
+        html: `<p>Money invested earlier has longer to grow, so a lump sum beats spreading the same total over time at a constant return. The gap above is what the first dollars earn while the later ones are still in a bank account.</p>
+${table(
+          '$20,000 at 6% over ten years, two ways of getting it in',
+          ['Method', 'Total invested', 'Value after ten years', 'Growth'],
+          [
+            ['Lump sum at the start', m(20000), m(lump.futureValue), m(lump.interest)],
+            ['Equal monthly amounts', m(20000), m(monthly.futureValue), m(monthly.interest)],
+          ]
+        )}
+<h2>Why people still contribute monthly</h2>
+<p>Most people do not have the lump sum to begin with, and regular contributions come from income. Contributing monthly also spreads the entry price, so a bad day to invest matters less. That is a risk argument, not a return argument: on average, investing sooner has paid more, at the cost of being exposed sooner.</p>
+<h2>If you do have a lump sum</h2>
+<p>The arithmetic favours investing it, but the practical question is whether you would stay invested through a fall. Money invested gradually and kept invested beats money invested at once and sold in a panic.</p>
+<p>The <a href="/compound-interest">compound interest calculator</a> handles both a starting amount and a monthly contribution, so the two can be compared with your own figures.</p>`,
+        faqs: [
+          {
+            q: 'Does the gap grow with a longer period?',
+            a: 'Yes. The earlier money earns for longer, so the difference between the two methods widens as the term extends.',
+          },
+          {
+            q: 'What if the market falls after a lump sum?',
+            a: 'The lump sum is exposed to the fall, which is the risk that spreading contributions reduces. Over long periods the arithmetic has favoured investing early, but the path is bumpier.',
+          },
+          {
+            q: 'Do contributions at the end of the month differ from the start?',
+            a: 'Slightly. A contribution made at the start of each month earns that month of interest; at the end it does not. Over ten years the difference is small but real.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'how-much-should-i-save-each-month',
+    parent: 'savings-goal',
+    title: 'How Much Should I Save Each Month?',
+    description:
+      'How to turn a savings target and a date into a monthly amount, with the figures for $5,000 in a year, $20,000 in three years and $50,000 in five.',
+    h1: 'How much should I save each month?',
+    build() {
+      const goal = (target, months, rate) =>
+        savingsGoal({ target, current: 0, annualRate: rate, monthlyContribution: 0, monthsGoal: months }).requiredMonthly;
+      const rows = [
+        ['$5,000 in 12 months', goal(5000, 12, 3)],
+        ['$20,000 in 36 months', goal(20000, 36, 3)],
+        ['$50,000 in 60 months', goal(50000, 60, 3)],
+      ];
+      return {
+        lede: `Divide the target by the number of months, then subtract what interest adds. For $5,000 in a year at 3% that is ${m(
+          rows[0][1]
+        )} a month; for $20,000 in three years, ${m(rows[1][1])}; for $50,000 in five years, ${m(rows[2][1])}.`,
+        html: `<p>The monthly amount is the target divided by the months, adjusted down a little because the balance earns interest as it builds. The shorter the deadline, the closer the answer is to plain division, because there is less time for interest to help.</p>
+${table(
+          'Monthly amount needed for three goals at a 3% return',
+          ['Goal', 'Monthly amount'],
+          rows.map(([label, value]) => [label, m(value)])
+        )}
+<h2>What to do with the answer</h2>
+<p>If the monthly figure is unaffordable, the levers are the deadline and the target, not the rate. Extending a goal by a year lowers the monthly amount far more than a higher rate does at these balances. The <a href="/savings-goal">savings goal calculator</a> lets you move each of those and see the effect.</p>
+<h2>Where the money should sit</h2>
+<p>For a goal a few years away, the priority is that the money is there on the date, which argues for a stable account rather than a volatile one. A 3% return that is certain is worth more than a 6% return that might be a loss in the year you need it.</p>
+<p>If you are also carrying card debt, the arithmetic changes: paying down a balance at a card rate saves more than any savings account pays, so the debt comes first.</p>`,
+        faqs: [
+          {
+            q: 'Should I save a fixed amount or a percentage of income?',
+            a: 'A fixed amount tied to a goal is easier to check against the deadline. A percentage of income scales automatically when pay changes, which suits long-term saving rather than a specific target.',
+          },
+          {
+            q: 'Does saving more often help?',
+            a: 'Slightly, because money in the account earlier earns a little more interest. The bigger effect is simply saving a larger amount.',
+          },
+          {
+            q: 'What if I miss a month?',
+            a: 'The deadline moves or the monthly amount rises to catch up. The calculator shows the new figure rather than leaving the gap to guesswork.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'how-much-is-30-percent-off',
+    parent: 'discount-calculator',
+    title: 'How Much Is 30 Percent Off?',
+    description:
+      'What 30% off leaves on $40, $90 and $150, how to do it in your head, and why 30% off then 10% off is not 40% off.',
+    h1: 'How much is 30 percent off?',
+    build() {
+      const rows = [40, 90, 150].map((price) => {
+        const out = discount({ price, discountPercent: 30 });
+        return [m(price), m(out.saved), m(out.finalPrice)];
+      });
+      const forty = discount({ price: 40, discountPercent: 30 });
+      const thenTen = discount({ price: forty.finalPrice, discountPercent: 10 });
+      return {
+        lede: `Thirty percent off means paying 70% of the price. On $40 you save ${m(
+          forty.saved
+        )} and pay ${m(forty.finalPrice)}. Multiply by 0.7 to get the price you pay, or by 0.3 to get the saving.`,
+        html: `<p>The arithmetic is one multiplication. Thirty percent of a price is the price times 0.3; the price you pay is the price times 0.7. Both give the same answer because the two percentages add to 100.</p>
+${table(
+          'Thirty percent off at three prices',
+          ['Original price', 'You save', 'You pay'],
+          rows
+        )}
+<h2>Doing it in your head</h2>
+<p>Ten percent is the decimal point moved one place, and 30% is that three times. On $90, 10% is $9, so 30% is $27, and the price is $63. On $150, 10% is $15, so 30% is $45, and the price is $105.</p>
+<h2>Stacked discounts</h2>
+<p>Thirty percent off and then another 10% off is not 40% off. The second discount applies to the reduced price: $40 becomes ${m(
+          forty.finalPrice
+        )}, then ${m(thenTen.finalPrice)}, which is ${pct(
+          ((40 - thenTen.finalPrice) / 40) * 100,
+          0
+        )} off in total rather than 40%. The order does not matter; the compounding does.</p>
+<p>The <a href="/discount-calculator">discount calculator</a> turns a price and a percentage into the saving and the final price, and the <a href="/sales-tax-vat">sales tax calculator</a> adds tax to whatever you end up paying.</p>`,
+        faqs: [
+          {
+            q: 'Is 30% off the same as a third off?',
+            a: 'Close but not identical. A third off is 33.3% off, which leaves slightly less to pay than 30% off.',
+          },
+          {
+            q: 'How do I work out the original price from a sale price?',
+            a: 'Divide the sale price by 0.7. A $63 sale price at 30% off came from $90.',
+          },
+          {
+            q: 'Does 30% off apply before tax?',
+            a: 'In most places the discount applies to the price first and tax is charged on the discounted amount, so the tax falls as well.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'how-much-interest-per-month-on-a-credit-card',
+    parent: 'credit-card-payoff',
+    title: 'How Much Credit Card Interest Per Month?',
+    description:
+      'How to turn a card APR into a monthly interest charge, what 24% costs on a $3,000 balance each month, and why the monthly figure falls as you pay.',
+    h1: 'How much interest does a credit card charge each month?',
+    build() {
+      const balance = 3000;
+      const apr = 24;
+      const monthlyRate = apr / 100 / 12;
+      const firstMonth = balance * monthlyRate;
+      return {
+        lede: `Divide the APR by 12. A 24% APR is about ${pct(
+          monthlyRate * 100,
+          2
+        )} a month, so a $3,000 balance is charged ${m(
+          firstMonth
+        )} of interest in the first month before any payment is made.`,
+        html: `<p>The monthly charge is the balance multiplied by the monthly rate. It is not the annual rate divided by twelve applied to the original balance forever: the balance changes, so the charge changes with it.</p>
+${table(
+          'Monthly interest on a $3,000 balance at a 24% APR as it falls',
+          ['Balance at the start of the month', 'Interest charged that month'],
+          [3000, 2000, 1000, 500].map((b) => [m(b), m(b * monthlyRate)])
+        )}
+<h2>What this means for a payment</h2>
+<p>Any payment below the monthly interest leaves the balance growing. At 24% on $3,000 the interest is ${m(
+          firstMonth
+        )}, so a $50 payment reduces the balance by only ${m(
+          50 - firstMonth
+        )}. A payment above the interest is what actually starts the debt falling.</p>
+<h2>Why the APR is not exactly 12 times the monthly rate</h2>
+<p>Because the monthly charge compounds. The annual rate that results from compounding a monthly rate is slightly higher than twelve times it, which is why the APR and the monthly rate are not a clean multiple. For planning, dividing by twelve is close enough; for a statement, the issuer's own figures are the ones that count.</p>
+<p>The <a href="/credit-card-payoff">credit card payoff calculator</a> takes a balance, an APR and a payment and shows the months to clear it and the interest paid.</p>`,
+        faqs: [
+          {
+            q: 'Is interest charged on new purchases immediately?',
+            a: 'Usually there is a grace period on purchases if the previous balance was paid in full. Cash advances and balance transfers typically start charging from the day they are made.',
+          },
+          {
+            q: 'Does the interest rate apply to the whole balance?',
+            a: 'Cards can carry different rates for purchases, transfers and cash advances, and a payment above the minimum usually goes to the highest rate first.',
+          },
+          {
+            q: 'How do I stop the interest?',
+            a: 'Pay the statement balance in full by the due date. Anything less leaves a balance that is charged from the transaction date in most cases.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'what-is-a-minimum-payment',
+    parent: 'credit-card-payoff',
+    title: 'What Is a Minimum Payment and What It Costs',
+    description:
+      'How card minimum payments are usually set, why paying only the minimum stretches a balance out for years, with the months and interest on $3,000 at 24%.',
+    h1: 'What is a minimum payment, and what does it cost?',
+    build() {
+      const balance = 3000;
+      const apr = 24;
+      const minimum = 2;
+      const minPayment = (balance * minimum) / 100 + (balance * apr) / 100 / 12;
+      const fixed = creditCardPayoff({ balance, apr, payment: Math.round(minPayment), higherPayment: 200 });
+      return {
+        lede: `A minimum payment is usually a small percentage of the balance plus that month's interest, so it falls as the balance falls. On $3,000 at 24%, a 2% minimum is about ${m(
+          minPayment
+        )} in the first month, and paying only that keeps the debt alive for years.`,
+        html: `<p>The minimum is designed to keep the account in good standing, not to clear the balance. Because it is a percentage of a shrinking balance, it approaches the monthly interest and the payoff date keeps moving away.</p>
+${table(
+          'A $3,000 balance at 24%: minimum-sized payments against a fixed $200',
+          ['Payment', 'Months to clear', 'Interest paid'],
+          [
+            [`About ${m(Math.round(minPayment))} (minimum)`, n(fixed.months), m(fixed.interest)],
+            ['$200 fixed', n(fixed.higherMonths), m(fixed.higherInterest)],
+          ]
+        )}
+<p>Keeping the payment fixed at $200 rather than letting it shrink with the balance saves ${m(
+          fixed.interest - fixed.higherInterest
+        )} of interest and ${n(fixed.months - fixed.higherMonths)} months.</p>
+<h2>What to do instead</h2>
+<p>Pick a fixed payment above the minimum and keep it there even as the minimum falls. That is the whole strategy: a payment that does not shrink. If the balance is large, a lower-rate consolidation can change the arithmetic more than any adjustment to the payment.</p>
+<p>The <a href="/credit-card-payoff">credit card payoff calculator</a> compares your current payment with a higher one, and the <a href="/loan-comparison">loan comparison calculator</a> compares a consolidation loan against a card rate including fees.</p>`,
+        faqs: [
+          {
+            q: 'Does paying the minimum hurt my credit score?',
+            a: 'Paying at least the minimum keeps the account current, which helps. A high balance relative to the limit still counts against you, so the score improves as the balance falls.',
+          },
+          {
+            q: 'Can the minimum payment rise?',
+            a: 'Yes. Issuers can change the percentage, and a missed payment can trigger a higher minimum or a penalty rate. The terms set out when and how.',
+          },
+          {
+            q: 'Is it better to pay one card off or spread the money?',
+            a: 'The highest rate first costs the least. Spreading payments evenly keeps every balance alive and every balance charging interest.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'how-much-is-sales-tax-on-500',
+    parent: 'sales-tax-vat',
+    title: 'How Much Is Sales Tax on $500?',
+    description:
+      'Sales tax on $500 at 5%, 7%, 8.25% and 10%, how to add it and how to take it back out of a total, with the exact figures for each rate.',
+    h1: 'How much is sales tax on $500?',
+    build() {
+      const amount = 500;
+      const rows = [5, 7, 8.25, 10].map((rate) => {
+        const out = salesTax({ amount, ratePercent: rate, mode: 'add' });
+        return [`${pct(rate, 2)}`, m(out.tax), m(out.gross)];
+      });
+      const eight = salesTax({ amount, ratePercent: 8.25, mode: 'add' });
+      const back = salesTax({ amount: eight.gross, ratePercent: 8.25, mode: 'extract' });
+      return {
+        lede: `Sales tax on $500 is five times the tax on $100, so it is the rate applied to 500: $25 at 5%, $35 at 7%, ${m(
+          eight.tax
+        )} at 8.25% and $50 at 10%.`,
+        html: `<p>Multiply the price by the rate and divide by 100. On $500 at 8.25% the tax is ${m(
+          eight.tax
+        )} and the total is ${m(eight.gross)}.</p>
+${table(
+          'Tax on $500 at four common rates',
+          ['Rate', 'Tax', 'Total'],
+          rows
+        )}
+<h2>Taking it back out</h2>
+<p>If you have a total of ${m(
+          eight.gross
+        )} that includes 8.25% tax, dividing by 1.0825 gives ${m(back.net)} before tax and ${m(
+          back.tax
+        )} of tax. Multiplying ${m(eight.gross)} by 8.25% instead would give ${m(
+          (eight.gross * 8.25) / 100
+        )}, which is too much, because the rate applies to the pre-tax amount.</p>
+<h2>Why the rate varies</h2>
+<p>Sales tax is usually a state rate plus local additions, and the combination differs by address. Some items are exempt and some are taxed at a different rate, so the figure that applies is the one on the receipt rather than a national average.</p>
+<p>The <a href="/sales-tax-vat">sales tax and VAT calculator</a> adds or extracts tax at any rate, and the <a href="/discount-calculator">discount calculator</a> handles a reduction before tax is applied.</p>`,
+        faqs: [
+          {
+            q: 'Is sales tax the same in every state?',
+            a: 'No. State rates differ, local rates are added on top, and the treatment of food, clothing and medicine varies. The rate that applies is the one at the point of sale.',
+          },
+          {
+            q: 'Do online purchases carry sales tax?',
+            a: 'In many places yes, and the seller collects it based on the delivery address. The rules depend on where the seller has a presence and on local law.',
+          },
+          {
+            q: 'Is VAT charged on top of sales tax?',
+            a: 'No. They are different systems used in different places. A country normally has one or the other, not both on the same sale.',
           },
         ],
       };
