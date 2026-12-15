@@ -239,5 +239,25 @@ for (const [label, fn] of edges) {
   }
 }
 
+/* Schedule integrity: the month-by-month rows must stop on the last scheduled
+   month, end at a zero balance, and carry no phantom zero-payment row. */
+const scheduleCases = [
+  ['car loan', { principal: 25000, annualRate: 7.5, years: 5 }],
+  ['mortgage', { principal: 200000, annualRate: 6.5, years: 30 }],
+  ['short loan', { principal: 12000, annualRate: 8, years: 4 }],
+  ['zero rate', { principal: 6000, annualRate: 0, years: 2 }],
+  ['random 1', { principal: pick(1000, 90000, 100), annualRate: pick(1, 25, 0.1), years: pick(1, 20) }],
+  ['random 2', { principal: pick(1000, 90000, 100), annualRate: pick(1, 25, 0.1), years: pick(1, 20) }],
+];
+for (const [label, input] of scheduleCases) {
+  const out = core.loanPayment(input);
+  const rows = out.monthly;
+  ok(rows.length === out.months, `${label}: ${rows.length} schedule rows for a ${out.months} month loan`);
+  ok(rows[rows.length - 1].balance === 0, `${label}: schedule ends with a balance of ${rows[rows.length - 1].balance}`);
+  ok(rows.every((row) => row.payment > 0), `${label}: schedule carries a zero-payment row`);
+  near(rows.reduce((sum, row) => sum + row.payment, 0), out.totalPaid, 0.01, `${label}: schedule payments vs total paid`);
+  near(rows[rows.length - 1].balance, 0, 1e-9, `${label}: final balance`);
+}
+
 console.log(`\n${checks} comparisons, ${failures} failures`);
 process.exit(failures ? 1 : 0);

@@ -54,6 +54,12 @@ export function amortize(principal, rate, payment, maxPeriods = 1200) {
     const principalPart = Math.min(available, balance);
     const amountPaid = principalPart + interest;
     balance = Math.max(0, balance - principalPart);
+    /* The payment is built to clear the loan on its last month, so anything
+       left over after that month is floating point noise, never money: it
+       shows up below a hundredth of a cent across thousands of random loans.
+       Snapping it to zero stops a phantom extra payment row appearing at the
+       end of a schedule that has already been paid off. */
+    if (balance < 1e-6) balance = 0;
     interestTotal += interest;
     paidTotal += amountPaid;
     rows.push({ month, interest, principal: principalPart, payment: amountPaid, balance });
