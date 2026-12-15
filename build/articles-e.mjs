@@ -75,10 +75,10 @@ export const articlesE = [
 
   {
     slug: 'biweekly-payments-what-they-save',
-    title: 'Biweekly Payments: What They Really Save',
+    title: 'Biweekly Mortgage Payments: How Much They Save',
     description:
       'Biweekly payments save interest and years on a mortgage, and the saving comes from one extra payment a year. The numbers, and the free way to get them.',
-    h1: 'Biweekly payments: what they really save',
+    h1: 'Biweekly mortgage payments: how much they save',
     standfirst:
       'The saving is real. It comes from the extra payment, not from the calendar, and that matters because the extra payment is free.',
     date: '2026-12-12',
@@ -147,10 +147,10 @@ export const articlesE = [
 
   {
     slug: 'one-percent-on-a-loan',
-    title: 'One Percent on a Loan: What the Rate Gap Costs',
+    title: '1% Difference in Interest Rate: What It Costs',
     description:
       'Half a point on a mortgage, a car loan and a credit card, priced in dollars. Why the same rate difference costs so much more on a large, long balance.',
-    h1: 'One percent on a loan: what the rate gap costs',
+    h1: 'A one percent difference in interest rate: what it costs',
     standfirst:
       'Half a point sounds like nothing until it is multiplied by a large balance and thirty years.',
     date: '2026-12-12',
@@ -219,10 +219,10 @@ export const articlesE = [
 
   {
     slug: 'savings-rate-versus-return',
-    title: 'Your Savings Rate Beats Your Return',
+    title: 'Savings Rate vs Rate of Return: Which Matters More?',
     description:
       'What happens to a retirement balance when you add fifty dollars a month compared with adding a full point of return, over thirty years and over forty.',
-    h1: 'Your savings rate beats your return',
+    h1: 'Savings rate versus rate of return: which matters more?',
     standfirst:
       'Two dials control a retirement balance. One is certain and the other is not, and the certain one usually moves the number more.',
     date: '2026-12-12',
@@ -291,10 +291,10 @@ export const articlesE = [
 
   {
     slug: 'compounding-frequency-explained',
-    title: 'What Compounding Frequency Actually Changes',
+    title: 'Compounding Frequency: Daily vs Monthly vs Annual',
     description:
       'Yearly, monthly and daily compounding on the same nominal rate, priced over ten years, plus what APR and APY really mean and which one to compare.',
-    h1: 'What compounding frequency actually changes',
+    h1: 'Compounding frequency: daily, monthly or annual',
     standfirst:
       'The difference between yearly and daily compounding on the same rate is real, and smaller than almost anyone expects.',
     date: '2026-12-12',
@@ -364,10 +364,10 @@ export const articlesE = [
 
   {
     slug: 'unit-price-and-discounts',
-    title: 'Unit Price: The Number That Beats a Discount',
+    title: 'Unit Price vs Discount: Which Saves You More?',
     description:
       'How to compare packs by price per gram or per litre, what a percentage on a label really means, and why 20% extra free is less than 20% off.',
-    h1: 'Unit price: the number that beats a discount',
+    h1: 'Unit price versus discount: which saves you more?',
     standfirst:
       'A percentage on the label says what the shop did. The price per gram says what you pay.',
     date: '2026-12-12',

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRQT6H2NS0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HRQT6H2NS0');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7977763391059806" crossorigin="anonymous"></script>
+<title>Car Loan Calculator: Monthly Payment and Total Interest</title>
+<meta name="description" content="Work out the monthly payment on a car loan, the total interest and the total cost, and see what a longer term adds to the bill.">
+<link rel="canonical" href="https://finlycalc.pages.dev/car-loan-calculator">
+<meta name="google-site-verification" content="Ngt52U1uq7Ob7id_no13tJJAy6NHIY1na_IG79wvY_4">
+<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F0D" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Finance Calculators">
+<meta property="og:title" content="Car Loan Calculator: Monthly Payment and Total Interest">
+<meta property="og:description" content="Work out the monthly payment on a car loan, the total interest and the total cost, and see what a longer term adds to the bill.">
+<meta property="og:url" content="https://finlycalc.pages.dev/car-loan-calculator">
+<meta property="og:image" content="https://finlycalc.pages.dev/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+/* Runs before the stylesheet so the chosen theme is applied before first paint. */
+(function () {
+  var stored = null;
+  try { stored = localStorage.getItem('theme'); } catch (error) { stored = null; }
+  var system = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.dataset.theme = stored === 'dark' || stored === 'light' ? stored : system;
+})();
+</script>
+<link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="module" src="/assets/theme.js"></script>
+<script type="module" src="/assets/app.js"></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Car loan calculator","url":"https://finlycalc.pages.dev/car-loan-calculator","description":"Work out the monthly payment on a car loan, the total interest and the total cost, and see what a longer term adds to the bill.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Works in any modern browser. Results update as you type.","isPartOf":{"@id":"https://finlycalc.pages.dev/#website"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I put money down on a car?","acceptedAnswer":{"@type":"Answer","text":"A down payment reduces the amount borrowed, so it reduces the payment and the interest with it. It also keeps the loan below the value of the car, which matters because a new car loses value fastest in its first two years. If the loan is larger than the car is worth, selling it does not clear the debt."}},{"@type":"Question","name":"Is a longer car loan cheaper?","acceptedAnswer":{"@type":"Answer","text":"Cheaper per month, more expensive overall. The payment falls because it is spread over more months, and the total interest rises because the balance stays outstanding longer. Compare the total paid line across two terms rather than the monthly figure."}},{"@type":"Question","name":"Does this include sales tax and dealer fees?","acceptedAnswer":{"@type":"Answer","text":"No. The calculator models principal and interest only. If tax and fees are financed, add them to the amount you enter; if you pay them up front, leave them out. Documentation fees, GAP insurance and extended warranties sit outside the model as well."}},{"@type":"Question","name":"What if I trade in my old car?","acceptedAnswer":{"@type":"Answer","text":"Treat the trade-in value like a down payment and subtract it from the price before you enter the loan amount. If the dealer also pays off a loan on the old car, only the equity counts: the trade-in value minus whatever is still owed on it."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://finlycalc.pages.dev/"},{"@type":"ListItem","position":2,"name":"Car loan calculator","item":"https://finlycalc.pages.dev/car-loan-calculator"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Finance Calculators</a>
+    <nav class="site-nav" aria-label="Calculators by topic">
+      <a href="/mortgage-payment">Mortgage</a>
+      <a href="/loan-payment">Loans</a>
+      <a href="/savings-goal">Savings</a>
+      <a href="/retirement-savings">Retirement</a>
+      <a href="/sales-tax-vat">Tax</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+        <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z"/></svg>
+        <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>
+      </button>
+      <a class="nav-cta" href="/#all-calculators">All calculators</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+<div class="page-head">
+    <h1>Car loan calculator</h1>
+    <p class="lede">Monthly payment, total interest and total cost on a fixed-rate car loan.</p>
+  </div>
+
+  <div class="calc-layout">
+    <section class="panel" aria-labelledby="inputs-heading">
+      <h2 class="panel-title" id="inputs-heading">Your numbers</h2>
+      <form data-calc="loan-payment" novalidate>
+  <div class="field" data-field="principal">
+    <label for="principal">Loan amount</label>
+    <div class="input-shell"><span class="affix" aria-hidden="true">$</span><input type="number" inputmode="decimal" id="principal" name="principal" value="25000" min="1" max="100000000" step="100" aria-describedby="principal-help principal-error"></div>
+    <p class="field-help" id="principal-help">The amount you borrow, before any interest.</p>
+    <p class="field-error" id="principal-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="annualRate">
+    <label for="annualRate">Annual interest rate</label>
+    <div class="input-shell"><input type="number" inputmode="decimal" id="annualRate" name="annualRate" value="7.5" min="0" max="100" step="0.01" aria-describedby="annualRate-help annualRate-error"><span class="affix" aria-hidden="true">%</span></div>
+    <p class="field-help" id="annualRate-help">The nominal annual rate your lender quotes.</p>
+    <p class="field-error" id="annualRate-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="years">
+    <label for="years">Loan term</label>
+    <div class="input-shell"><input type="number" inputmode="decimal" id="years" name="years" value="5" min="1" max="50" step="1" aria-describedby="years-help years-error"><span class="affix" aria-hidden="true">years</span></div>
+    <p class="field-help" id="years-help">Whole years. The calculator converts this to monthly payments.</p>
+    <p class="field-error" id="years-error" aria-live="polite"></p>
+  </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Calculate</button>
+          <button type="reset" class="btn btn-secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="results" id="result" aria-live="polite" aria-atomic="true" aria-label="Result">
+<div class="result-hero">
+  <p class="result-label">Monthly payment</p>
+  <p class="result-value" data-testid="primary-result">$500.95</p>
+  <p class="result-sub">60 equal monthly payments</p>
+</div><dl class="result-rows"><div class="result-row"><dt>Total interest</dt><dd>$5,056.92</dd></div><div class="result-row"><dt>Total paid</dt><dd>$30,056.92</dd></div><div class="result-row"><dt>Loan amount</dt><dd>$25,000.00</dd></div><div class="result-row"><dt>Interest as a share of the loan</dt><dd>20.2%</dd></div></dl><details class="schedule">
+  <summary>Year-by-year amortization</summary>
+  <div class="table-scroll">
+    <table>
+      <caption class="visually-hidden">Payment schedule by year</caption>
+      <thead><tr><th scope="col">Year</th><th scope="col">Paid</th><th scope="col">Interest</th><th scope="col">Principal</th><th scope="col">Balance</th></tr></thead>
+      <tbody><tr><td>1</td><td>$6,011.38</td><td>$1,729.81</td><td>$4,281.58</td><td>$20,718.42</td></tr><tr><td>2</td><td>$6,011.38</td><td>$1,397.42</td><td>$4,613.97</td><td>$16,104.46</td></tr><tr><td>3</td><td>$6,011.38</td><td>$1,039.22</td><td>$4,972.16</td><td>$11,132.29</td></tr><tr><td>4</td><td>$6,011.38</td><td>$653.22</td><td>$5,358.16</td><td>$5,774.13</td></tr><tr><td>5</td><td>$6,011.38</td><td>$237.25</td><td>$5,774.13</td><td>$0.00</td></tr><tr><td>6</td><td>$0.00</td><td>$0.00</td><td>$0.00</td><td>$0.00</td></tr></tbody>
+    </table>
+  </div>
+  <p class="table-note">Interest is charged on the balance at the start of each month. The final payment is adjusted so the balance reaches exactly zero.</p>
+</details>
+    </section>
+  </div>
+
+  <section class="prose" aria-labelledby="answers-heading">
+    <h2 id="answers-heading">What this calculator answers</h2>
+    <p>A car loan is a fixed-rate installment loan, so the payment comes from the same annuity formula a mortgage uses, spread over a much shorter term. What is different about a car is the amount you finance: the price, minus any down payment, minus the trade-in value, plus sales tax and dealer fees where those are financed rather than paid up front.</p>
+    <p>Enter the amount you actually borrow, not the sticker price. A $25,000 car with $3,000 down and a $4,000 trade-in is an $18,000 loan before tax and fees. Financing more than the car is worth is how people end up owing more than the vehicle is worth, and on a loan this short there is little time for the balance to catch up.</p>
+
+    <h2>The formula</h2>
+    <div class="formula"><code>M = P × r / (1 − (1 + r)^−n)<br>Total interest = (M × n) − P</code></div>
+    <ul>
+      <li><strong>M</strong>: the monthly payment</li>
+      <li><strong>P</strong>: the amount borrowed (the principal)</li>
+      <li><strong>r</strong>: the monthly interest rate: the annual rate divided by 12</li>
+      <li><strong>n</strong>: the number of payments: the term in years multiplied by 12</li>
+    </ul>
+    <p>The convention here: equal monthly payments at the end of each month, a nominal annual rate divided by 12, and nothing added to the loan.</p>
+    <p>Car loans are usually advertised with an APR rather than a nominal rate, and the APR folds fees into the rate. Entering an APR gives a payment slightly above the one the lender quotes, because the fees it includes are not part of the balance in this model.</p>
+
+<aside class="ad-slot" aria-label="Advertisement">
+  <span class="ad-slot-label">Advertisement</span>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+
+    <h2>Worked example</h2>
+    <div class="example">
+      <p>A $25,000 car loan at 7.5% over 5 years costs $500.95 a month. You repay $30,056.92 in total, of which $5,056.92 is interest, or 20.2% of the amount borrowed. Change the term to 7 years in the calculator and the payment falls while the total interest rises: that trade is the whole decision.</p>
+      <dl>
+      <dt>Loan amount</dt><dd>$25,000.00</dd>
+      <dt>Annual interest rate</dt><dd>7.50%</dd>
+      <dt>Loan term</dt><dd>5 years</dd>
+      </dl>
+    </div>
+
+    
+
+    <h2>Questions people ask</h2>
+<div class="faq">
+  <details>
+    <summary>Should I put money down on a car?</summary>
+    <p>A down payment reduces the amount borrowed, so it reduces the payment and the interest with it. It also keeps the loan below the value of the car, which matters because a new car loses value fastest in its first two years. If the loan is larger than the car is worth, selling it does not clear the debt.</p>
+  </details>
+  <details>
+    <summary>Is a longer car loan cheaper?</summary>
+    <p>Cheaper per month, more expensive overall. The payment falls because it is spread over more months, and the total interest rises because the balance stays outstanding longer. Compare the total paid line across two terms rather than the monthly figure.</p>
+  </details>
+  <details>
+    <summary>Does this include sales tax and dealer fees?</summary>
+    <p>No. The calculator models principal and interest only. If tax and fees are financed, add them to the amount you enter; if you pay them up front, leave them out. Documentation fees, GAP insurance and extended warranties sit outside the model as well.</p>
+  </details>
+  <details>
+    <summary>What if I trade in my old car?</summary>
+    <p>Treat the trade-in value like a down payment and subtract it from the price before you enter the loan amount. If the dealer also pays off a loan on the old car, only the equity counts: the trade-in value minus whatever is still owed on it.</p>
+  </details>
+</div>
+  </section>
+
+<section class="related" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related calculators</h2>
+  <ul>
+    <li><a href="/loan-payment">Loan payment calculator</a></li>
+    <li><a href="/loan-comparison">Loan comparison calculator</a></li>
+    <li><a href="/early-loan-payoff">Loan payoff calculator</a></li>
+  </ul>
+</section>
+
+
+
+<section class="related" aria-labelledby="reading-heading">
+  <h2 id="reading-heading">Guides that go further</h2>
+  <ul>
+    <li><a href="/articles/how-loan-amortization-works">How Loan Amortization Works, Month by Month</a></li>
+    <li><a href="/articles/fixed-and-variable-rates">Fixed vs Variable Interest Rates: What Changes</a></li>
+    <li><a href="/articles/how-to-compare-two-loan-offers">How to Compare Two Loan Offers Properly</a></li>
+    <li><a href="/articles/what-a-mortgage-payment-is-made-of">What a Mortgage Payment Is Made Of</a></li>
+    <li><a href="/articles/why-minimum-payments-keep-you-in-debt">Why Minimum Credit Card Payments Keep You in Debt</a></li>
+    <li><a href="/articles/apr-versus-interest-rate">APR vs Interest Rate: The Difference That Costs Money</a></li>
+    <li><a href="/articles/discounts-and-sales-tax">Discount Before or After Tax: What You Actually Pay</a></li>
+    <li><a href="/articles/what-a-longer-loan-term-costs">What a Longer Loan Term Really Costs</a></li>
+    <li><a href="/articles/biweekly-payments-what-they-save">Biweekly Mortgage Payments: How Much They Save</a></li>
+    <li><a href="/articles/one-percent-on-a-loan">1% Difference in Interest Rate: What It Costs</a></li>
+  </ul>
+</section>
+
+<div class="disclaimer">
+  <p><strong>Estimates, not advice.</strong> Results on this page are estimates for planning and are not financial advice. They use the assumptions stated above and ignore anything not entered, including fees, taxes and changes in rates. Check anything that matters against your own agreement or statement.</p>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Finance Calculators. Estimates for planning, not financial advice.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/articles/">Guides</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

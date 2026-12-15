@@ -11,12 +11,13 @@ import { fmtMoney, fmtNumber, fmtPct } from '../assets/format.js';
 import { contentLoans } from './content-a.mjs';
 import { contentInvesting } from './content-b.mjs';
 import { contentBorrowing } from './content-c.mjs';
+import { contentLanding } from './content-d.mjs';
 import { ABOUT, CONTACT, HOME, NOT_FOUND, PRIVACY, SITE, TERMS } from './site.mjs';
 import { ARTICLES, ARTICLES_BY_SLUG, articlesForCalculator, checkArticles, readingMinutes } from './articles.mjs';
 import { CARD_META } from './cards.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const CONTENT = { ...contentLoans, ...contentInvesting, ...contentBorrowing };
+const CONTENT = { ...contentLoans, ...contentInvesting, ...contentBorrowing, ...contentLanding };
 
 const esc = (value) =>
   String(value)
@@ -100,6 +101,17 @@ const ORDER = [
   'loan-comparison',
   'credit-card-payoff',
   'retirement-savings',
+];
+
+/* Loan calculators that reuse the loan payment maths under a query of their
+   own. They are real pages with their own copy, not a generated set: each one
+   answers a different question about a different kind of borrowing. */
+const LANDING = [
+  'amortization-schedule',
+  'car-loan-calculator',
+  'boat-loan-calculator',
+  'rv-loan-calculator',
+  'motorcycle-loan-calculator',
 ];
 
 const NAV_TOPICS = [
@@ -297,10 +309,55 @@ ${slugs
 </section>`;
 }
 
+/* The month-by-month table on the amortization page. Built from the same
+   compute call the calculator uses, so the rows cannot drift from the total. */
+function monthlyTable(calc, inputs) {
+  const data = calc.compute(inputs);
+  const rows = data.monthly || [];
+  if (rows.length === 0) return '';
+  const body = rows
+    .map(
+      (row) =>
+        `<tr><td>${row.month}</td><td>${fmtMoney(row.payment)}</td><td>${fmtMoney(
+          row.interest
+        )}</td><td>${fmtMoney(row.principal)}</td><td>${fmtMoney(row.balance)}</td></tr>`
+    )
+    .join('');
+  return `<h2>The schedule month by month</h2>
+    <div class="table-scroll">
+      <table>
+        <caption>The schedule for the worked example above, payment by payment</caption>
+        <thead><tr><th scope="col">Payment</th><th scope="col">Paid</th><th scope="col">Interest</th><th scope="col">Principal</th><th scope="col">Balance</th></tr></thead>
+        <tbody>${body}</tbody>
+      </table>
+    </div>
+    <p class="table-note">Interest is charged on the balance at the start of each month, and the final payment is adjusted so the balance reaches exactly zero. This table is the schedule for the worked example; the calculator above recomputes the payment and the totals for any numbers you enter.</p>`;
+}
+
+/* A second link list for pages that belong to a family: the loan page points
+   down at the calculators that borrow its maths. */
+function alsoSeeBlock(block) {
+  return `<section class="related" aria-labelledby="also-heading">
+  <h2 id="also-heading">${esc(block.title)}</h2>
+  <ul>
+${block.slugs
+  .map((slug) => `    <li><a href="/${slug}.html">${esc(CONTENT[slug].h1)}</a></li>`)
+  .join('\n')}
+  </ul>
+</section>`;
+}
+
 function calculatorPage(slug) {
-  const calc = CALCS[slug];
   const content = CONTENT[slug];
-  const initial = calc.render(defaultValues(calc.fields), calc.compute(defaultValues(calc.fields)));
+  const calcSlug = content.calc || slug;
+  const calc = CALCS[calcSlug];
+  // A page may borrow another calculator and change only its starting values.
+  const fields = content.defaults
+    ? calc.fields.map((field) =>
+        field.id in content.defaults ? { ...field, default: content.defaults[field.id] } : field
+      )
+    : calc.fields;
+  const initial = calc.render(defaultValues(fields), calc.compute(defaultValues(fields)));
   const exampleData = calc.compute(content.example.inputs);
   const exampleNarrative = content.example.text(content.example.inputs, exampleData);
 
@@ -319,8 +376,8 @@ function calculatorPage(slug) {
   <div class="calc-layout">
     <section class="panel" aria-labelledby="inputs-heading">
       <h2 class="panel-title" id="inputs-heading">Your numbers</h2>
-      <form data-calc="${slug}" novalidate>
-${calc.fields.map(renderField).join('\n')}
+      <form data-calc="${calcSlug}" novalidate>
+${fields.map(renderField).join('\n')}
         <div class="form-actions">
           <button type="submit" class="btn btn-primary">Calculate</button>
           <button type="reset" class="btn btn-secondary">Reset</button>
@@ -354,13 +411,17 @@ ${exampleInputs}
       </dl>
     </div>
 
+    ${content.monthly ? monthlyTable(calc, content.example.inputs) : ''}
+
     <h2>Questions people ask</h2>
 ${faqBlock(content.faq)}
   </section>
 
 ${relatedBlock(content.related)}
 
-${furtherReading(slug)}
+${content.alsoSee ? alsoSeeBlock(content.alsoSee) : ''}
+
+${furtherReading(calcSlug)}
 
 ${disclaimer}`;
 
@@ -420,6 +481,10 @@ function homePage() {
   ).join('\n');
 
   const allLinks = ORDER.map(
+    (slug) => `        <li><a href="/${slug}">${esc(CONTENT[slug].h1)}</a></li>`
+  ).join('\n');
+
+  const loanTypeLinks = LANDING.map(
     (slug) => `        <li><a href="/${slug}">${esc(CONTENT[slug].h1)}</a></li>`
   ).join('\n');
 
@@ -497,10 +562,19 @@ ${popular}
 
   <section class="all-calculators" id="all-calculators" aria-labelledby="all-heading">
     <div class="section-head">
-      <h2 id="all-heading">All twelve calculators</h2>
+      <h2 id="all-heading">All calculators</h2>
     </div>
     <ul class="all-list">
 ${allLinks}
+    </ul>
+  </section>
+
+  <section class="all-calculators" id="loans-by-type" aria-labelledby="by-type-heading">
+    <div class="section-head">
+      <h2 id="by-type-heading">Loans by type</h2>
+    </div>
+    <ul class="all-list">
+${loanTypeLinks}
     </ul>
   </section>
 
@@ -721,7 +795,7 @@ ${items}
     webPageLd('CollectionPage', {
       name: 'Guides: The Maths Behind the Calculators',
       description:
-        'Fourteen guides on interest, loans, mortgages, credit cards, savings and retirement. Each one links to the calculators it explains.',
+        'Twenty guides on interest, loans, mortgages, credit cards, savings and retirement. Each one links to the calculators it explains.',
       path: '/articles/',
     }),
     breadcrumbLd([
@@ -733,7 +807,7 @@ ${items}
   return layout({
     title: 'Guides: The Maths Behind the Calculators',
     description:
-      'Fourteen guides on interest, loans, mortgages, credit cards, savings and retirement. Each one links to the calculators it explains.',
+      'Twenty guides on interest, loans, mortgages, credit cards, savings and retirement. Each one links to the calculators it explains.',
     path: '/articles/',
     body,
     active: 'articles',
@@ -764,6 +838,7 @@ function write(name, contents) {
 
 write('index.html', homePage());
 ORDER.forEach((slug) => write(`${slug}.html`, calculatorPage(slug)));
+LANDING.forEach((slug) => write(`${slug}.html`, calculatorPage(slug)));
 write('about.html', staticPage(ABOUT, '/about.html', 'about'));
 write('contact.html', staticPage(CONTACT, '/contact.html', 'contact'));
 write('privacy.html', staticPage(PRIVACY, '/privacy.html', ''));
@@ -775,6 +850,7 @@ ARTICLES.forEach((article) => write(`articles/${article.slug}.html`, articlePage
 const urls = [
   '/',
   ...ORDER.map((slug) => `/${slug}.html`),
+  ...LANDING.map((slug) => `/${slug}.html`),
   '/articles/',
   ...ARTICLES.map((article) => `/articles/${article.slug}.html`),
   '/about.html',

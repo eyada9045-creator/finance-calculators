@@ -24,6 +24,14 @@ example, four FAQs, and links to related calculators)
 11. Credit card payoff: `/credit-card-payoff.html`
 12. Retirement projection: `/retirement-savings.html`
 
+**Loan calculators by type**: five more pages that reuse the loan payment maths
+under a query of their own, each with its own copy, defaults and worked example:
+amortization schedule (`/amortization-schedule.html`, with the full month-by-month
+table), car (`/car-loan-calculator.html`), boat (`/boat-loan-calculator.html`),
+RV (`/rv-loan-calculator.html`) and motorcycle (`/motorcycle-loan-calculator.html`).
+They are listed in `build/content-d.mjs` and borrow `loan-payment` through the
+`calc:` key, so no maths is duplicated.
+
 **Guides**: twenty articles of 800 to 1,200 words under `/articles/`, each linking to the
 calculators it explains, and each linked from them.
 
@@ -66,6 +74,7 @@ tests all use the same numbers:
 ```
 build/site.mjs        identity, home page, about, contact, privacy, terms
 build/content-a.mjs   calculators 1 to 4
+build/content-d.mjs   loan calculators by type (borrow loan-payment)
 build/content-b.mjs   calculators 5 to 8
 build/content-c.mjs   calculators 9 to 12
 build/articles-a.mjs  guides 1 to 4

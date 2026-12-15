@@ -3,10 +3,10 @@
 export const articlesD = [
   {
     slug: 'inflation-and-your-numbers',
-    title: 'Inflation: The Number Missing From Every Projection',
+    title: 'How Inflation Affects Your Savings and Retirement',
     description:
       'What 3% inflation does to a retirement balance, a savings target and a fixed mortgage payment over twenty and forty years, with the arithmetic.',
-    h1: 'Inflation: the number missing from every projection',
+    h1: 'How inflation affects your savings and retirement',
     standfirst:
       'Every calculator on this site produces a figure in future money. Inflation is the difference between that figure and what it will buy.',
     date: '2026-12-10',
@@ -69,10 +69,10 @@ export const articlesD = [
 
   {
     slug: 'discounts-and-sales-tax',
-    title: 'Discounts and Sales Tax: What You Actually Pay',
+    title: 'Discount Before or After Tax: What You Actually Pay',
     description:
       'How stacked discounts work, why 20% then 10% is not 30%, and how to extract sales tax or VAT from a total without overstating it.',
-    h1: 'Discounts and sales tax: what you actually pay',
+    h1: 'Discount before or after tax: what you actually pay',
     standfirst:
       'Two percentages that look simple cause most of the confusion in retail pricing. One stacks multiplicatively, the other applies to a price you cannot see.',
     date: '2026-12-10',
@@ -136,10 +136,10 @@ export const articlesD = [
 
   {
     slug: 'emergency-fund-basics',
-    title: 'An Emergency Fund: How Much, and Where to Keep It',
+    title: 'How Much Emergency Fund Do You Need?',
     description:
       'How to size an emergency fund, why it comes before investing or overpaying debt, and where to keep the money so it is available without losing value.',
-    h1: 'An emergency fund: how much, and where to keep it',
+    h1: 'How much emergency fund do you need?',
     standfirst:
       'The fund exists to stop a bad month turning into a bad year. Its size is a number you can calculate, and its location is a decision about access.',
     date: '2026-12-10',

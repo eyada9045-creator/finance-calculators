@@ -9,13 +9,13 @@ export const SITE = {
   name: 'Finance Calculators',
   url: DOMAIN,
   tagline:
-    'Twelve calculators for loans, savings, investing and everyday prices. Each page shows the formula, a worked example and a result that updates as you type.',
+    'Loan, mortgage, savings and investing calculators, each one showing its formula, a worked example and a result that updates as you type.',
   contactEmail: 'qr.generator.contact@gmail.com',
   authorName: 'Eyad',
   authorBio:
     'Builds and maintains this site: the calculators, the guides, and the tests that check every number against a second calculation.',
   year: 2026,
-  updated: '2026-12-12',
+  updated: '2026-12-15',
   // Search Console verification token. One place to change if it is ever reissued.
   verification: {
     google: 'Ngt52U1uq7Ob7id_no13tJJAy6NHIY1na_IG79wvY_4',
@@ -35,9 +35,9 @@ export const SITE = {
 export const HOME = {
   title: 'Free Finance Calculators: Loans, Savings, Investing',
   description:
-    'Twelve free finance calculators for loans, mortgages, savings, investing, sales tax and discounts. Each one prints the formula and works an example.',
-  h1: 'Know your numbers before you commit.',
-  lede: 'Twelve calculators for loans, mortgages, savings, investing and everyday prices. Every page shows the formula it uses, a worked example with real numbers, and answers to the questions people actually ask. No accounts, and nothing you type into a calculator leaves your browser.',
+    'Free finance calculators for loans, mortgages, savings, investing, sales tax and discounts. Each one prints the formula and works an example.',
+  h1: 'Free finance calculators that show the formula.',
+  lede: 'Loan, mortgage, savings and investing calculators for everyday decisions. Every page shows the formula it uses, a worked example with real numbers, and answers to the questions people actually ask. No accounts, and nothing you type into a calculator leaves your browser.',
   how: [
     'Each calculator runs in your browser and uses the standard formula for the job: the annuity formula for loan payments, the future value of an annuity for savings, the compound growth formula for returns. The formula is printed on the page, so you can check the arithmetic by hand rather than taking a number on trust.',
     'The worked example on each page is generated from the same code that runs the calculator, using the default inputs. Where a convention matters, such as whether the annual rate is divided by 12 or compounded, the page states which one it uses and why.',
@@ -58,7 +58,7 @@ export const ABOUT = {
     {
       h: 'What this is',
       p: [
-        'A set of twelve finance calculators covering borrowing, saving, investing and everyday prices. Each one does a single job, shows the formula it uses, and prints a worked example so the result can be checked rather than believed.',
+        'A set of finance calculators covering borrowing, saving, investing and everyday prices. Each one does a single job, shows the formula it uses, and prints a worked example so the result can be checked rather than believed.',
         'The site exists because most calculator pages hide their arithmetic behind a number and an advertisement. A formula on the page is the difference between a tool and a black box.',
       ],
     },

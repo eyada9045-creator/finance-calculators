@@ -3,10 +3,10 @@
 export const articlesC = [
   {
     slug: 'how-much-to-save-each-month',
-    title: 'How Much to Save Each Month to Hit a Target',
+    title: 'How Much Should I Save Each Month?',
     description:
       'Turn a savings goal into a monthly amount, see how interest shortens the timeline, and find out why the last stretch of a goal is the slowest.',
-    h1: 'How much to save each month to hit a target',
+    h1: 'How much should I save each month?',
     standfirst:
       'A goal has three variables: the amount, the deadline and the monthly contribution. Fix two and the third is arithmetic. Most people fix the wrong two.',
     date: '2026-12-10',
@@ -135,10 +135,10 @@ export const articlesC = [
 
   {
     slug: 'cagr-versus-average-return',
-    title: 'CAGR vs Average Return: Why the Average Lies',
+    title: 'CAGR vs Average Annual Return: Why the Average Lies',
     description:
       'Average annual return and compound annual growth rate are not the same number, and the gap is largest when returns are volatile. Here is the arithmetic.',
-    h1: 'CAGR and average return: why the average lies',
+    h1: 'CAGR and average annual return: why the average lies',
     standfirst:
       'A fund that falls 50% and then rises 50% has an average annual return of zero and a balance that is down 25%. Only one of those numbers describes your money.',
     date: '2026-12-10',

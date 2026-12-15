@@ -138,7 +138,7 @@ export const contentBorrowing = {
     h1: 'Credit card payoff calculator',
     title: 'Credit Card Payoff Calculator: Months and Interest',
     description:
-      'See how long a card balance takes to clear at a fixed monthly payment, the interest it costs, and what a higher payment saves.',
+      'See how long a card balance takes to clear at a fixed monthly payment, what the interest costs, and why the minimum keeps you in debt.',
     summary: 'Months to clear a card balance, the interest cost, and what paying more saves.',
     related: ['loan-payment', 'early-loan-payoff', 'savings-goal'],
     answers: [

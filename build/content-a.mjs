@@ -7,11 +7,21 @@ import { fmtMoney, fmtNumber, fmtPct, monthsText } from '../assets/format.js';
 export const contentLoans = {
   'loan-payment': {
     h1: 'Loan payment calculator',
-    title: 'Loan Calculator: Monthly Payment, Interest and Total Cost',
+    title: 'Loan Payment Calculator: Monthly Payment and Interest',
     description:
       'Work out the monthly payment on a fixed-rate loan, plus total interest and total repaid. Enter the amount, rate and term to see the full amortization.',
     summary: 'Monthly payment, total interest and total repaid on a fixed-rate loan.',
     related: ['mortgage-payment', 'early-loan-payoff', 'loan-comparison'],
+    alsoSee: {
+      title: 'Loans by type',
+      slugs: [
+        'amortization-schedule',
+        'car-loan-calculator',
+        'boat-loan-calculator',
+        'rv-loan-calculator',
+        'motorcycle-loan-calculator',
+      ],
+    },
     answers: [
       'This calculator answers one question in three parts: what you pay each month, what the loan costs in interest over its life, and what you hand over in total. Lenders advertise a rate, and a rate on its own says very little about cost. A five-year loan at 6.5% and a seven-year loan at 5.8% can look close on paper and differ by several hundred dollars in interest.',
       'It applies to any fixed-rate loan repaid in equal monthly installments: car loans, personal loans, student loans, a loan from a family member with a written rate. If you are buying a home and want property tax and insurance folded into the monthly figure, use the mortgage calculator instead.',
@@ -63,7 +73,7 @@ export const contentLoans = {
 
   'mortgage-payment': {
     h1: 'Mortgage payment calculator',
-    title: 'Mortgage Payment Calculator with Tax and Insurance',
+    title: 'Mortgage Payment Calculator: Principal, Interest, Tax',
     description:
       'Estimate a monthly mortgage payment with principal, interest, property tax and home insurance broken out. See total interest over the term.',
     summary: 'Principal and interest, plus property tax and insurance, broken out monthly.',
@@ -119,9 +129,9 @@ export const contentLoans = {
 
   'compound-interest': {
     h1: 'Compound interest calculator',
-    title: 'Compound Interest Calculator with Monthly Deposits',
+    title: 'Compound Interest Calculator: Daily or Monthly',
     description:
-      'See how a starting balance and monthly deposits grow with compound interest. Choose the compounding frequency and split contributions from interest.',
+      'See how a starting balance and monthly deposits grow with compound interest, from daily to annual compounding, and split contributions from interest.',
     summary: 'Growth of a lump sum plus monthly deposits, at any compounding frequency.',
     related: ['savings-goal', 'cagr', 'retirement-savings'],
     answers: [
@@ -180,7 +190,7 @@ export const contentLoans = {
 
   'savings-goal': {
     h1: 'Savings goal calculator',
-    title: 'Savings Goal Calculator: Time and Monthly Amount',
+    title: 'Savings Goal Calculator: How Much to Save Monthly',
     description:
       'Find out how long a savings goal takes at your current monthly deposit, and how much you need to save each month to hit a deadline.',
     summary: 'How long a target takes, and the monthly amount needed to hit a deadline.',

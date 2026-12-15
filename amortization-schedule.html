@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRQT6H2NS0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HRQT6H2NS0');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7977763391059806" crossorigin="anonymous"></script>
+<title>Amortization Schedule Calculator: Payment by Month</title>
+<meta name="description" content="See an amortization schedule month by month: interest, principal and the balance left, plus the payment and total interest for any loan.">
+<link rel="canonical" href="https://finlycalc.pages.dev/amortization-schedule">
+<meta name="google-site-verification" content="Ngt52U1uq7Ob7id_no13tJJAy6NHIY1na_IG79wvY_4">
+<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F0D" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Finance Calculators">
+<meta property="og:title" content="Amortization Schedule Calculator: Payment by Month">
+<meta property="og:description" content="See an amortization schedule month by month: interest, principal and the balance left, plus the payment and total interest for any loan.">
+<meta property="og:url" content="https://finlycalc.pages.dev/amortization-schedule">
+<meta property="og:image" content="https://finlycalc.pages.dev/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+/* Runs before the stylesheet so the chosen theme is applied before first paint. */
+(function () {
+  var stored = null;
+  try { stored = localStorage.getItem('theme'); } catch (error) { stored = null; }
+  var system = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.dataset.theme = stored === 'dark' || stored === 'light' ? stored : system;
+})();
+</script>
+<link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="module" src="/assets/theme.js"></script>
+<script type="module" src="/assets/app.js"></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Amortization schedule calculator","url":"https://finlycalc.pages.dev/amortization-schedule","description":"See an amortization schedule month by month: interest, principal and the balance left, plus the payment and total interest for any loan.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Works in any modern browser. Results update as you type.","isPartOf":{"@id":"https://finlycalc.pages.dev/#website"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is almost all of my early payment interest?","acceptedAnswer":{"@type":"Answer","text":"Because interest is charged on the balance, and the balance is at its highest in the first month. On $200,000 at 6.5% the first payment is $1,083.33 of interest and the rest is principal. Nothing is front-loaded as a fee: it is the arithmetic of charging interest on a balance that starts large and shrinks slowly."}},{"@type":"Question","name":"Does the schedule change if I pay extra?","acceptedAnswer":{"@type":"Answer","text":"Yes. This schedule assumes the fixed payment and nothing more. Extra money paid against the principal shortens the loan and cuts the interest, and the schedule is rebuilt over the shorter term. The early payoff calculator shows the months and interest saved by adding a fixed amount each month."}},{"@type":"Question","name":"Why does my lender schedule differ by a few cents?","acceptedAnswer":{"@type":"Answer","text":"Rounding. Lenders round the payment to the cent, and some round the monthly interest before subtracting it, so a schedule built from the unrounded payment drifts by cents across the term. A payment date that is not exactly one month after the last one moves the numbers slightly too."}},{"@type":"Question","name":"What is a fully amortizing loan?","acceptedAnswer":{"@type":"Answer","text":"A loan where the fixed payments clear the balance exactly by the last scheduled payment, with nothing left over as a balloon. Every loan this page models is fully amortizing. Interest-only loans and loans with a balloon payment are not, and their schedules look very different."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://finlycalc.pages.dev/"},{"@type":"ListItem","position":2,"name":"Amortization schedule calculator","item":"https://finlycalc.pages.dev/amortization-schedule"}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Finance Calculators</a>
+    <nav class="site-nav" aria-label="Calculators by topic">
+      <a href="/mortgage-payment">Mortgage</a>
+      <a href="/loan-payment">Loans</a>
+      <a href="/savings-goal">Savings</a>
+      <a href="/retirement-savings">Retirement</a>
+      <a href="/sales-tax-vat">Tax</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+        <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z"/></svg>
+        <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>
+      </button>
+      <a class="nav-cta" href="/#all-calculators">All calculators</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+<div class="page-head">
+    <h1>Amortization schedule calculator</h1>
+    <p class="lede">The full payment schedule month by month: interest, principal and the balance left after every payment.</p>
+  </div>
+
+  <div class="calc-layout">
+    <section class="panel" aria-labelledby="inputs-heading">
+      <h2 class="panel-title" id="inputs-heading">Your numbers</h2>
+      <form data-calc="loan-payment" novalidate>
+  <div class="field" data-field="principal">
+    <label for="principal">Loan amount</label>
+    <div class="input-shell"><span class="affix" aria-hidden="true">$</span><input type="number" inputmode="decimal" id="principal" name="principal" value="200000" min="1" max="100000000" step="100" aria-describedby="principal-help principal-error"></div>
+    <p class="field-help" id="principal-help">The amount you borrow, before any interest.</p>
+    <p class="field-error" id="principal-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="annualRate">
+    <label for="annualRate">Annual interest rate</label>
+    <div class="input-shell"><input type="number" inputmode="decimal" id="annualRate" name="annualRate" value="6.5" min="0" max="100" step="0.01" aria-describedby="annualRate-help annualRate-error"><span class="affix" aria-hidden="true">%</span></div>
+    <p class="field-help" id="annualRate-help">The nominal annual rate your lender quotes.</p>
+    <p class="field-error" id="annualRate-error" aria-live="polite"></p>
+  </div>
+  <div class="field" data-field="years">
+    <label for="years">Loan term</label>
+    <div class="input-shell"><input type="number" inputmode="decimal" id="years" name="years" value="15" min="1" max="50" step="1" aria-describedby="years-help years-error"><span class="affix" aria-hidden="true">years</span></div>
+    <p class="field-help" id="years-help">Whole years. The calculator converts this to monthly payments.</p>
+    <p class="field-error" id="years-error" aria-live="polite"></p>
+  </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Calculate</button>
+          <button type="reset" class="btn btn-secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="results" id="result" aria-live="polite" aria-atomic="true" aria-label="Result">
+<div class="result-hero">
+  <p class="result-label">Monthly payment</p>
+  <p class="result-value" data-testid="primary-result">$1,742.21</p>
+  <p class="result-sub">180 equal monthly payments</p>
+</div><dl class="result-rows"><div class="result-row"><dt>Total interest</dt><dd>$113,598.65</dd></div><div class="result-row"><dt>Total paid</dt><dd>$313,598.65</dd></div><div class="result-row"><dt>Loan amount</dt><dd>$200,000.00</dd></div><div class="result-row"><dt>Interest as a share of the loan</dt><dd>56.8%</dd></div></dl><details class="schedule">
+  <summary>Year-by-year amortization</summary>
+  <div class="table-scroll">
+    <table>
+      <caption class="visually-hidden">Payment schedule by year</caption>
+      <thead><tr><th scope="col">Year</th><th scope="col">Paid</th><th scope="col">Interest</th><th scope="col">Principal</th><th scope="col">Balance</th></tr></thead>
+      <tbody><tr><td>1</td><td>$20,906.58</td><td>$12,760.14</td><td>$8,146.43</td><td>$191,853.57</td></tr><tr><td>2</td><td>$20,906.58</td><td>$12,214.56</td><td>$8,692.01</td><td>$183,161.55</td></tr><tr><td>3</td><td>$20,906.58</td><td>$11,632.44</td><td>$9,274.13</td><td>$173,887.42</td></tr><tr><td>4</td><td>$20,906.58</td><td>$11,011.34</td><td>$9,895.24</td><td>$163,992.18</td></tr><tr><td>5</td><td>$20,906.58</td><td>$10,348.63</td><td>$10,557.94</td><td>$153,434.24</td></tr><tr><td>6</td><td>$20,906.58</td><td>$9,641.55</td><td>$11,265.03</td><td>$142,169.21</td></tr><tr><td>7</td><td>$20,906.58</td><td>$8,887.11</td><td>$12,019.47</td><td>$130,149.74</td></tr><tr><td>8</td><td>$20,906.58</td><td>$8,082.14</td><td>$12,824.43</td><td>$117,325.31</td></tr><tr><td>9</td><td>$20,906.58</td><td>$7,223.27</td><td>$13,683.31</td><td>$103,642.00</td></tr><tr><td>10</td><td>$20,906.58</td><td>$6,306.87</td><td>$14,599.71</td><td>$89,042.29</td></tr><tr><td>11</td><td>$20,906.58</td><td>$5,329.10</td><td>$15,577.48</td><td>$73,464.82</td></tr><tr><td>12</td><td>$20,906.58</td><td>$4,285.85</td><td>$16,620.73</td><td>$56,844.09</td></tr><tr><td>13</td><td>$20,906.58</td><td>$3,172.73</td><td>$17,733.85</td><td>$39,110.24</td></tr><tr><td>14</td><td>$20,906.58</td><td>$1,985.06</td><td>$18,921.52</td><td>$20,188.73</td></tr><tr><td>15</td><td>$20,906.58</td><td>$717.85</td><td>$20,188.73</td><td>$0.00</td></tr></tbody>
+    </table>
+  </div>
+  <p class="table-note">Interest is charged on the balance at the start of each month. The final payment is adjusted so the balance reaches exactly zero.</p>
+</details>
+    </section>
+  </div>
+
+  <section class="prose" aria-labelledby="answers-heading">
+    <h2 id="answers-heading">What this calculator answers</h2>
+    <p>An amortization schedule is the list of every payment on a fixed-rate loan, showing how much of each payment is interest, how much reduces the balance, and what is left to repay. Interest is charged on the balance at the start of each month, and the balance is at its largest at the start, so the first payments are almost all interest and the last ones are almost all principal.</p>
+    <p>The table on this page is the complete schedule for the worked example, printed month by month. The calculator above recomputes the payment, the total interest and the total repaid for any amount, rate and term, using the same formula the schedule is built from.</p>
+
+    <h2>The formula</h2>
+    <div class="formula"><code>M = P × r / (1 − (1 + r)^−n)<br>Balance after k payments = P × (1 + r)^k − M × ((1 + r)^k − 1) / r</code></div>
+    <ul>
+      <li><strong>M</strong>: the monthly payment</li>
+      <li><strong>P</strong>: the amount borrowed (the principal)</li>
+      <li><strong>r</strong>: the monthly interest rate: the annual rate divided by 12</li>
+      <li><strong>n</strong>: the number of payments: the term in years multiplied by 12</li>
+    </ul>
+    <p>Each row of the schedule is that balance formula evaluated once. Interest for the month is the balance at the start of it multiplied by r; whatever is left of the payment reduces the principal.</p>
+    <p>The convention here: payments at the end of each month, a nominal annual rate divided by 12, and nothing else added to the loan. The final payment is adjusted by a few cents so the balance lands exactly on zero.</p>
+
+<aside class="ad-slot" aria-label="Advertisement">
+  <span class="ad-slot-label">Advertisement</span>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+
+    <h2>Worked example</h2>
+    <div class="example">
+      <p>A $200,000 loan at 6.5% over 15 years costs $1,742.21 a month. Over 15 years you repay $313,598.65, of which $113,598.65 is interest. The first payment carries $1,083.33 of interest, which leaves $658.88 to reduce the balance. That is why the early rows of the schedule move the balance so slowly.</p>
+      <dl>
+      <dt>Loan amount</dt><dd>$200,000.00</dd>
+      <dt>Annual interest rate</dt><dd>6.50%</dd>
+      <dt>Loan term</dt><dd>15 years</dd>
+      </dl>
+    </div>
+
+    <h2>The schedule month by month</h2>
+    <div class="table-scroll">
+      <table>
+        <caption>The schedule for the worked example above, payment by payment</caption>
+        <thead><tr><th scope="col">Payment</th><th scope="col">Paid</th><th scope="col">Interest</th><th scope="col">Principal</th><th scope="col">Balance</th></tr></thead>
+        <tbody><tr><td>1</td><td>$1,742.21</td><td>$1,083.33</td><td>$658.88</td><td>$199,341.12</td></tr><tr><td>2</td><td>$1,742.21</td><td>$1,079.76</td><td>$662.45</td><td>$198,678.67</td></tr><tr><td>3</td><td>$1,742.21</td><td>$1,076.18</td><td>$666.04</td><td>$198,012.63</td></tr><tr><td>4</td><td>$1,742.21</td><td>$1,072.57</td><td>$669.65</td><td>$197,342.98</td></tr><tr><td>5</td><td>$1,742.21</td><td>$1,068.94</td><td>$673.27</td><td>$196,669.71</td></tr><tr><td>6</td><td>$1,742.21</td><td>$1,065.29</td><td>$676.92</td><td>$195,992.79</td></tr><tr><td>7</td><td>$1,742.21</td><td>$1,061.63</td><td>$680.59</td><td>$195,312.20</td></tr><tr><td>8</td><td>$1,742.21</td><td>$1,057.94</td><td>$684.27</td><td>$194,627.93</td></tr><tr><td>9</td><td>$1,742.21</td><td>$1,054.23</td><td>$687.98</td><td>$193,939.95</td></tr><tr><td>10</td><td>$1,742.21</td><td>$1,050.51</td><td>$691.71</td><td>$193,248.24</td></tr><tr><td>11</td><td>$1,742.21</td><td>$1,046.76</td><td>$695.45</td><td>$192,552.79</td></tr><tr><td>12</td><td>$1,742.21</td><td>$1,042.99</td><td>$699.22</td><td>$191,853.57</td></tr><tr><td>13</td><td>$1,742.21</td><td>$1,039.21</td><td>$703.01</td><td>$191,150.56</td></tr><tr><td>14</td><td>$1,742.21</td><td>$1,035.40</td><td>$706.82</td><td>$190,443.74</td></tr><tr><td>15</td><td>$1,742.21</td><td>$1,031.57</td><td>$710.64</td><td>$189,733.10</td></tr><tr><td>16</td><td>$1,742.21</td><td>$1,027.72</td><td>$714.49</td><td>$189,018.61</td></tr><tr><td>17</td><td>$1,742.21</td><td>$1,023.85</td><td>$718.36</td><td>$188,300.24</td></tr><tr><td>18</td><td>$1,742.21</td><td>$1,019.96</td><td>$722.26</td><td>$187,577.99</td></tr><tr><td>19</td><td>$1,742.21</td><td>$1,016.05</td><td>$726.17</td><td>$186,851.82</td></tr><tr><td>20</td><td>$1,742.21</td><td>$1,012.11</td><td>$730.10</td><td>$186,121.72</td></tr><tr><td>21</td><td>$1,742.21</td><td>$1,008.16</td><td>$734.06</td><td>$185,387.66</td></tr><tr><td>22</td><td>$1,742.21</td><td>$1,004.18</td><td>$738.03</td><td>$184,649.63</td></tr><tr><td>23</td><td>$1,742.21</td><td>$1,000.19</td><td>$742.03</td><td>$183,907.60</td></tr><tr><td>24</td><td>$1,742.21</td><td>$996.17</td><td>$746.05</td><td>$183,161.55</td></tr><tr><td>25</td><td>$1,742.21</td><td>$992.13</td><td>$750.09</td><td>$182,411.46</td></tr><tr><td>26</td><td>$1,742.21</td><td>$988.06</td><td>$754.15</td><td>$181,657.31</td></tr><tr><td>27</td><td>$1,742.21</td><td>$983.98</td><td>$758.24</td><td>$180,899.07</td></tr><tr><td>28</td><td>$1,742.21</td><td>$979.87</td><td>$762.34</td><td>$180,136.73</td></tr><tr><td>29</td><td>$1,742.21</td><td>$975.74</td><td>$766.47</td><td>$179,370.26</td></tr><tr><td>30</td><td>$1,742.21</td><td>$971.59</td><td>$770.63</td><td>$178,599.63</td></tr><tr><td>31</td><td>$1,742.21</td><td>$967.41</td><td>$774.80</td><td>$177,824.83</td></tr><tr><td>32</td><td>$1,742.21</td><td>$963.22</td><td>$779.00</td><td>$177,045.83</td></tr><tr><td>33</td><td>$1,742.21</td><td>$959.00</td><td>$783.22</td><td>$176,262.62</td></tr><tr><td>34</td><td>$1,742.21</td><td>$954.76</td><td>$787.46</td><td>$175,475.16</td></tr><tr><td>35</td><td>$1,742.21</td><td>$950.49</td><td>$791.72</td><td>$174,683.43</td></tr><tr><td>36</td><td>$1,742.21</td><td>$946.20</td><td>$796.01</td><td>$173,887.42</td></tr><tr><td>37</td><td>$1,742.21</td><td>$941.89</td><td>$800.32</td><td>$173,087.10</td></tr><tr><td>38</td><td>$1,742.21</td><td>$937.56</td><td>$804.66</td><td>$172,282.44</td></tr><tr><td>39</td><td>$1,742.21</td><td>$933.20</td><td>$809.02</td><td>$171,473.42</td></tr><tr><td>40</td><td>$1,742.21</td><td>$928.81</td><td>$813.40</td><td>$170,660.02</td></tr><tr><td>41</td><td>$1,742.21</td><td>$924.41</td><td>$817.81</td><td>$169,842.21</td></tr><tr><td>42</td><td>$1,742.21</td><td>$919.98</td><td>$822.24</td><td>$169,019.97</td></tr><tr><td>43</td><td>$1,742.21</td><td>$915.52</td><td>$826.69</td><td>$168,193.29</td></tr><tr><td>44</td><td>$1,742.21</td><td>$911.05</td><td>$831.17</td><td>$167,362.12</td></tr><tr><td>45</td><td>$1,742.21</td><td>$906.54</td><td>$835.67</td><td>$166,526.45</td></tr><tr><td>46</td><td>$1,742.21</td><td>$902.02</td><td>$840.20</td><td>$165,686.25</td></tr><tr><td>47</td><td>$1,742.21</td><td>$897.47</td><td>$844.75</td><td>$164,841.50</td></tr><tr><td>48</td><td>$1,742.21</td><td>$892.89</td><td>$849.32</td><td>$163,992.18</td></tr><tr><td>49</td><td>$1,742.21</td><td>$888.29</td><td>$853.92</td><td>$163,138.26</td></tr><tr><td>50</td><td>$1,742.21</td><td>$883.67</td><td>$858.55</td><td>$162,279.71</td></tr><tr><td>51</td><td>$1,742.21</td><td>$879.02</td><td>$863.20</td><td>$161,416.51</td></tr><tr><td>52</td><td>$1,742.21</td><td>$874.34</td><td>$867.88</td><td>$160,548.63</td></tr><tr><td>53</td><td>$1,742.21</td><td>$869.64</td><td>$872.58</td><td>$159,676.06</td></tr><tr><td>54</td><td>$1,742.21</td><td>$864.91</td><td>$877.30</td><td>$158,798.75</td></tr><tr><td>55</td><td>$1,742.21</td><td>$860.16</td><td>$882.05</td><td>$157,916.70</td></tr><tr><td>56</td><td>$1,742.21</td><td>$855.38</td><td>$886.83</td><td>$157,029.87</td></tr><tr><td>57</td><td>$1,742.21</td><td>$850.58</td><td>$891.64</td><td>$156,138.23</td></tr><tr><td>58</td><td>$1,742.21</td><td>$845.75</td><td>$896.47</td><td>$155,241.76</td></tr><tr><td>59</td><td>$1,742.21</td><td>$840.89</td><td>$901.32</td><td>$154,340.44</td></tr><tr><td>60</td><td>$1,742.21</td><td>$836.01</td><td>$906.20</td><td>$153,434.24</td></tr><tr><td>61</td><td>$1,742.21</td><td>$831.10</td><td>$911.11</td><td>$152,523.12</td></tr><tr><td>62</td><td>$1,742.21</td><td>$826.17</td><td>$916.05</td><td>$151,607.08</td></tr><tr><td>63</td><td>$1,742.21</td><td>$821.21</td><td>$921.01</td><td>$150,686.07</td></tr><tr><td>64</td><td>$1,742.21</td><td>$816.22</td><td>$926.00</td><td>$149,760.07</td></tr><tr><td>65</td><td>$1,742.21</td><td>$811.20</td><td>$931.01</td><td>$148,829.05</td></tr><tr><td>66</td><td>$1,742.21</td><td>$806.16</td><td>$936.06</td><td>$147,893.00</td></tr><tr><td>67</td><td>$1,742.21</td><td>$801.09</td><td>$941.13</td><td>$146,951.87</td></tr><tr><td>68</td><td>$1,742.21</td><td>$795.99</td><td>$946.23</td><td>$146,005.64</td></tr><tr><td>69</td><td>$1,742.21</td><td>$790.86</td><td>$951.35</td><td>$145,054.29</td></tr><tr><td>70</td><td>$1,742.21</td><td>$785.71</td><td>$956.50</td><td>$144,097.79</td></tr><tr><td>71</td><td>$1,742.21</td><td>$780.53</td><td>$961.69</td><td>$143,136.10</td></tr><tr><td>72</td><td>$1,742.21</td><td>$775.32</td><td>$966.89</td><td>$142,169.21</td></tr><tr><td>73</td><td>$1,742.21</td><td>$770.08</td><td>$972.13</td><td>$141,197.08</td></tr><tr><td>74</td><td>$1,742.21</td><td>$764.82</td><td>$977.40</td><td>$140,219.68</td></tr><tr><td>75</td><td>$1,742.21</td><td>$759.52</td><td>$982.69</td><td>$139,236.99</td></tr><tr><td>76</td><td>$1,742.21</td><td>$754.20</td><td>$988.01</td><td>$138,248.98</td></tr><tr><td>77</td><td>$1,742.21</td><td>$748.85</td><td>$993.37</td><td>$137,255.61</td></tr><tr><td>78</td><td>$1,742.21</td><td>$743.47</td><td>$998.75</td><td>$136,256.86</td></tr><tr><td>79</td><td>$1,742.21</td><td>$738.06</td><td>$1,004.16</td><td>$135,252.71</td></tr><tr><td>80</td><td>$1,742.21</td><td>$732.62</td><td>$1,009.60</td><td>$134,243.11</td></tr><tr><td>81</td><td>$1,742.21</td><td>$727.15</td><td>$1,015.06</td><td>$133,228.05</td></tr><tr><td>82</td><td>$1,742.21</td><td>$721.65</td><td>$1,020.56</td><td>$132,207.48</td></tr><tr><td>83</td><td>$1,742.21</td><td>$716.12</td><td>$1,026.09</td><td>$131,181.39</td></tr><tr><td>84</td><td>$1,742.21</td><td>$710.57</td><td>$1,031.65</td><td>$130,149.74</td></tr><tr><td>85</td><td>$1,742.21</td><td>$704.98</td><td>$1,037.24</td><td>$129,112.51</td></tr><tr><td>86</td><td>$1,742.21</td><td>$699.36</td><td>$1,042.86</td><td>$128,069.65</td></tr><tr><td>87</td><td>$1,742.21</td><td>$693.71</td><td>$1,048.50</td><td>$127,021.15</td></tr><tr><td>88</td><td>$1,742.21</td><td>$688.03</td><td>$1,054.18</td><td>$125,966.96</td></tr><tr><td>89</td><td>$1,742.21</td><td>$682.32</td><td>$1,059.89</td><td>$124,907.07</td></tr><tr><td>90</td><td>$1,742.21</td><td>$676.58</td><td>$1,065.63</td><td>$123,841.43</td></tr><tr><td>91</td><td>$1,742.21</td><td>$670.81</td><td>$1,071.41</td><td>$122,770.03</td></tr><tr><td>92</td><td>$1,742.21</td><td>$665.00</td><td>$1,077.21</td><td>$121,692.82</td></tr><tr><td>93</td><td>$1,742.21</td><td>$659.17</td><td>$1,083.05</td><td>$120,609.77</td></tr><tr><td>94</td><td>$1,742.21</td><td>$653.30</td><td>$1,088.91</td><td>$119,520.86</td></tr><tr><td>95</td><td>$1,742.21</td><td>$647.40</td><td>$1,094.81</td><td>$118,426.05</td></tr><tr><td>96</td><td>$1,742.21</td><td>$641.47</td><td>$1,100.74</td><td>$117,325.31</td></tr><tr><td>97</td><td>$1,742.21</td><td>$635.51</td><td>$1,106.70</td><td>$116,218.61</td></tr><tr><td>98</td><td>$1,742.21</td><td>$629.52</td><td>$1,112.70</td><td>$115,105.91</td></tr><tr><td>99</td><td>$1,742.21</td><td>$623.49</td><td>$1,118.72</td><td>$113,987.19</td></tr><tr><td>100</td><td>$1,742.21</td><td>$617.43</td><td>$1,124.78</td><td>$112,862.40</td></tr><tr><td>101</td><td>$1,742.21</td><td>$611.34</td><td>$1,130.88</td><td>$111,731.52</td></tr><tr><td>102</td><td>$1,742.21</td><td>$605.21</td><td>$1,137.00</td><td>$110,594.52</td></tr><tr><td>103</td><td>$1,742.21</td><td>$599.05</td><td>$1,143.16</td><td>$109,451.36</td></tr><tr><td>104</td><td>$1,742.21</td><td>$592.86</td><td>$1,149.35</td><td>$108,302.01</td></tr><tr><td>105</td><td>$1,742.21</td><td>$586.64</td><td>$1,155.58</td><td>$107,146.43</td></tr><tr><td>106</td><td>$1,742.21</td><td>$580.38</td><td>$1,161.84</td><td>$105,984.59</td></tr><tr><td>107</td><td>$1,742.21</td><td>$574.08</td><td>$1,168.13</td><td>$104,816.46</td></tr><tr><td>108</td><td>$1,742.21</td><td>$567.76</td><td>$1,174.46</td><td>$103,642.00</td></tr><tr><td>109</td><td>$1,742.21</td><td>$561.39</td><td>$1,180.82</td><td>$102,461.18</td></tr><tr><td>110</td><td>$1,742.21</td><td>$555.00</td><td>$1,187.22</td><td>$101,273.96</td></tr><tr><td>111</td><td>$1,742.21</td><td>$548.57</td><td>$1,193.65</td><td>$100,080.32</td></tr><tr><td>112</td><td>$1,742.21</td><td>$542.10</td><td>$1,200.11</td><td>$98,880.20</td></tr><tr><td>113</td><td>$1,742.21</td><td>$535.60</td><td>$1,206.61</td><td>$97,673.59</td></tr><tr><td>114</td><td>$1,742.21</td><td>$529.07</td><td>$1,213.15</td><td>$96,460.44</td></tr><tr><td>115</td><td>$1,742.21</td><td>$522.49</td><td>$1,219.72</td><td>$95,240.72</td></tr><tr><td>116</td><td>$1,742.21</td><td>$515.89</td><td>$1,226.33</td><td>$94,014.39</td></tr><tr><td>117</td><td>$1,742.21</td><td>$509.24</td><td>$1,232.97</td><td>$92,781.42</td></tr><tr><td>118</td><td>$1,742.21</td><td>$502.57</td><td>$1,239.65</td><td>$91,541.77</td></tr><tr><td>119</td><td>$1,742.21</td><td>$495.85</td><td>$1,246.36</td><td>$90,295.41</td></tr><tr><td>120</td><td>$1,742.21</td><td>$489.10</td><td>$1,253.11</td><td>$89,042.29</td></tr><tr><td>121</td><td>$1,742.21</td><td>$482.31</td><td>$1,259.90</td><td>$87,782.39</td></tr><tr><td>122</td><td>$1,742.21</td><td>$475.49</td><td>$1,266.73</td><td>$86,515.67</td></tr><tr><td>123</td><td>$1,742.21</td><td>$468.63</td><td>$1,273.59</td><td>$85,242.08</td></tr><tr><td>124</td><td>$1,742.21</td><td>$461.73</td><td>$1,280.49</td><td>$83,961.59</td></tr><tr><td>125</td><td>$1,742.21</td><td>$454.79</td><td>$1,287.42</td><td>$82,674.17</td></tr><tr><td>126</td><td>$1,742.21</td><td>$447.82</td><td>$1,294.40</td><td>$81,379.77</td></tr><tr><td>127</td><td>$1,742.21</td><td>$440.81</td><td>$1,301.41</td><td>$80,078.36</td></tr><tr><td>128</td><td>$1,742.21</td><td>$433.76</td><td>$1,308.46</td><td>$78,769.91</td></tr><tr><td>129</td><td>$1,742.21</td><td>$426.67</td><td>$1,315.54</td><td>$77,454.36</td></tr><tr><td>130</td><td>$1,742.21</td><td>$419.54</td><td>$1,322.67</td><td>$76,131.69</td></tr><tr><td>131</td><td>$1,742.21</td><td>$412.38</td><td>$1,329.83</td><td>$74,801.86</td></tr><tr><td>132</td><td>$1,742.21</td><td>$405.18</td><td>$1,337.04</td><td>$73,464.82</td></tr><tr><td>133</td><td>$1,742.21</td><td>$397.93</td><td>$1,344.28</td><td>$72,120.54</td></tr><tr><td>134</td><td>$1,742.21</td><td>$390.65</td><td>$1,351.56</td><td>$70,768.98</td></tr><tr><td>135</td><td>$1,742.21</td><td>$383.33</td><td>$1,358.88</td><td>$69,410.09</td></tr><tr><td>136</td><td>$1,742.21</td><td>$375.97</td><td>$1,366.24</td><td>$68,043.85</td></tr><tr><td>137</td><td>$1,742.21</td><td>$368.57</td><td>$1,373.64</td><td>$66,670.21</td></tr><tr><td>138</td><td>$1,742.21</td><td>$361.13</td><td>$1,381.08</td><td>$65,289.12</td></tr><tr><td>139</td><td>$1,742.21</td><td>$353.65</td><td>$1,388.57</td><td>$63,900.56</td></tr><tr><td>140</td><td>$1,742.21</td><td>$346.13</td><td>$1,396.09</td><td>$62,504.47</td></tr><tr><td>141</td><td>$1,742.21</td><td>$338.57</td><td>$1,403.65</td><td>$61,100.82</td></tr><tr><td>142</td><td>$1,742.21</td><td>$330.96</td><td>$1,411.25</td><td>$59,689.57</td></tr><tr><td>143</td><td>$1,742.21</td><td>$323.32</td><td>$1,418.90</td><td>$58,270.67</td></tr><tr><td>144</td><td>$1,742.21</td><td>$315.63</td><td>$1,426.58</td><td>$56,844.09</td></tr><tr><td>145</td><td>$1,742.21</td><td>$307.91</td><td>$1,434.31</td><td>$55,409.78</td></tr><tr><td>146</td><td>$1,742.21</td><td>$300.14</td><td>$1,442.08</td><td>$53,967.70</td></tr><tr><td>147</td><td>$1,742.21</td><td>$292.33</td><td>$1,449.89</td><td>$52,517.81</td></tr><tr><td>148</td><td>$1,742.21</td><td>$284.47</td><td>$1,457.74</td><td>$51,060.07</td></tr><tr><td>149</td><td>$1,742.21</td><td>$276.58</td><td>$1,465.64</td><td>$49,594.43</td></tr><tr><td>150</td><td>$1,742.21</td><td>$268.64</td><td>$1,473.58</td><td>$48,120.85</td></tr><tr><td>151</td><td>$1,742.21</td><td>$260.65</td><td>$1,481.56</td><td>$46,639.29</td></tr><tr><td>152</td><td>$1,742.21</td><td>$252.63</td><td>$1,489.59</td><td>$45,149.71</td></tr><tr><td>153</td><td>$1,742.21</td><td>$244.56</td><td>$1,497.65</td><td>$43,652.05</td></tr><tr><td>154</td><td>$1,742.21</td><td>$236.45</td><td>$1,505.77</td><td>$42,146.29</td></tr><tr><td>155</td><td>$1,742.21</td><td>$228.29</td><td>$1,513.92</td><td>$40,632.37</td></tr><tr><td>156</td><td>$1,742.21</td><td>$220.09</td><td>$1,522.12</td><td>$39,110.24</td></tr><tr><td>157</td><td>$1,742.21</td><td>$211.85</td><td>$1,530.37</td><td>$37,579.88</td></tr><tr><td>158</td><td>$1,742.21</td><td>$203.56</td><td>$1,538.66</td><td>$36,041.22</td></tr><tr><td>159</td><td>$1,742.21</td><td>$195.22</td><td>$1,546.99</td><td>$34,494.23</td></tr><tr><td>160</td><td>$1,742.21</td><td>$186.84</td><td>$1,555.37</td><td>$32,938.86</td></tr><tr><td>161</td><td>$1,742.21</td><td>$178.42</td><td>$1,563.80</td><td>$31,375.06</td></tr><tr><td>162</td><td>$1,742.21</td><td>$169.95</td><td>$1,572.27</td><td>$29,802.79</td></tr><tr><td>163</td><td>$1,742.21</td><td>$161.43</td><td>$1,580.78</td><td>$28,222.01</td></tr><tr><td>164</td><td>$1,742.21</td><td>$152.87</td><td>$1,589.35</td><td>$26,632.67</td></tr><tr><td>165</td><td>$1,742.21</td><td>$144.26</td><td>$1,597.95</td><td>$25,034.71</td></tr><tr><td>166</td><td>$1,742.21</td><td>$135.60</td><td>$1,606.61</td><td>$23,428.10</td></tr><tr><td>167</td><td>$1,742.21</td><td>$126.90</td><td>$1,615.31</td><td>$21,812.79</td></tr><tr><td>168</td><td>$1,742.21</td><td>$118.15</td><td>$1,624.06</td><td>$20,188.73</td></tr><tr><td>169</td><td>$1,742.21</td><td>$109.36</td><td>$1,632.86</td><td>$18,555.87</td></tr><tr><td>170</td><td>$1,742.21</td><td>$100.51</td><td>$1,641.70</td><td>$16,914.16</td></tr><tr><td>171</td><td>$1,742.21</td><td>$91.62</td><td>$1,650.60</td><td>$15,263.57</td></tr><tr><td>172</td><td>$1,742.21</td><td>$82.68</td><td>$1,659.54</td><td>$13,604.03</td></tr><tr><td>173</td><td>$1,742.21</td><td>$73.69</td><td>$1,668.53</td><td>$11,935.50</td></tr><tr><td>174</td><td>$1,742.21</td><td>$64.65</td><td>$1,677.56</td><td>$10,257.94</td></tr><tr><td>175</td><td>$1,742.21</td><td>$55.56</td><td>$1,686.65</td><td>$8,571.29</td></tr><tr><td>176</td><td>$1,742.21</td><td>$46.43</td><td>$1,695.79</td><td>$6,875.50</td></tr><tr><td>177</td><td>$1,742.21</td><td>$37.24</td><td>$1,704.97</td><td>$5,170.53</td></tr><tr><td>178</td><td>$1,742.21</td><td>$28.01</td><td>$1,714.21</td><td>$3,456.32</td></tr><tr><td>179</td><td>$1,742.21</td><td>$18.72</td><td>$1,723.49</td><td>$1,732.83</td></tr><tr><td>180</td><td>$1,742.21</td><td>$9.39</td><td>$1,732.83</td><td>$0.00</td></tr></tbody>
+      </table>
+    </div>
+    <p class="table-note">Interest is charged on the balance at the start of each month, and the final payment is adjusted so the balance reaches exactly zero. This table is the schedule for the worked example; the calculator above recomputes the payment and the totals for any numbers you enter.</p>
+
+    <h2>Questions people ask</h2>
+<div class="faq">
+  <details>
+    <summary>Why is almost all of my early payment interest?</summary>
+    <p>Because interest is charged on the balance, and the balance is at its highest in the first month. On $200,000 at 6.5% the first payment is $1,083.33 of interest and the rest is principal. Nothing is front-loaded as a fee: it is the arithmetic of charging interest on a balance that starts large and shrinks slowly.</p>
+  </details>
+  <details>
+    <summary>Does the schedule change if I pay extra?</summary>
+    <p>Yes. This schedule assumes the fixed payment and nothing more. Extra money paid against the principal shortens the loan and cuts the interest, and the schedule is rebuilt over the shorter term. The early payoff calculator shows the months and interest saved by adding a fixed amount each month.</p>
+  </details>
+  <details>
+    <summary>Why does my lender schedule differ by a few cents?</summary>
+    <p>Rounding. Lenders round the payment to the cent, and some round the monthly interest before subtracting it, so a schedule built from the unrounded payment drifts by cents across the term. A payment date that is not exactly one month after the last one moves the numbers slightly too.</p>
+  </details>
+  <details>
+    <summary>What is a fully amortizing loan?</summary>
+    <p>A loan where the fixed payments clear the balance exactly by the last scheduled payment, with nothing left over as a balloon. Every loan this page models is fully amortizing. Interest-only loans and loans with a balloon payment are not, and their schedules look very different.</p>
+  </details>
+</div>
+  </section>
+
+<section class="related" aria-labelledby="related-heading">
+  <h2 id="related-heading">Related calculators</h2>
+  <ul>
+    <li><a href="/loan-payment">Loan payment calculator</a></li>
+    <li><a href="/mortgage-payment">Mortgage payment calculator</a></li>
+    <li><a href="/early-loan-payoff">Loan payoff calculator</a></li>
+  </ul>
+</section>
+
+
+
+<section class="related" aria-labelledby="reading-heading">
+  <h2 id="reading-heading">Guides that go further</h2>
+  <ul>
+    <li><a href="/articles/how-loan-amortization-works">How Loan Amortization Works, Month by Month</a></li>
+    <li><a href="/articles/fixed-and-variable-rates">Fixed vs Variable Interest Rates: What Changes</a></li>
+    <li><a href="/articles/how-to-compare-two-loan-offers">How to Compare Two Loan Offers Properly</a></li>
+    <li><a href="/articles/what-a-mortgage-payment-is-made-of">What a Mortgage Payment Is Made Of</a></li>
+    <li><a href="/articles/why-minimum-payments-keep-you-in-debt">Why Minimum Credit Card Payments Keep You in Debt</a></li>
+    <li><a href="/articles/apr-versus-interest-rate">APR vs Interest Rate: The Difference That Costs Money</a></li>
+    <li><a href="/articles/discounts-and-sales-tax">Discount Before or After Tax: What You Actually Pay</a></li>
+    <li><a href="/articles/what-a-longer-loan-term-costs">What a Longer Loan Term Really Costs</a></li>
+    <li><a href="/articles/biweekly-payments-what-they-save">Biweekly Mortgage Payments: How Much They Save</a></li>
+    <li><a href="/articles/one-percent-on-a-loan">1% Difference in Interest Rate: What It Costs</a></li>
+  </ul>
+</section>
+
+<div class="disclaimer">
+  <p><strong>Estimates, not advice.</strong> Results on this page are estimates for planning and are not financial advice. They use the assumptions stated above and ignore anything not entered, including fees, taxes and changes in rates. Check anything that matters against your own agreement or statement.</p>
+</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 Finance Calculators. Estimates for planning, not financial advice.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/articles/">Guides</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

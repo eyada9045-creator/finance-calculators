@@ -94,6 +94,15 @@ export function loanPayment({ principal, annualRate, years }) {
     totalPaid: run.paidTotal,
     totalInterest: run.interestTotal,
     schedule: yearlySummary(run.rows),
+    // The month-by-month rows, used by the amortization page. Same run as the
+    // yearly summary, so the two can never disagree.
+    monthly: run.rows.map(({ month, payment, interest, principal, balance }) => ({
+      month,
+      payment,
+      interest,
+      principal,
+      balance,
+    })),
   };
 }
 

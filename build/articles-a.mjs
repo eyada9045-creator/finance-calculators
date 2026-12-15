@@ -133,10 +133,10 @@ export const articlesA = [
 
   {
     slug: 'fixed-and-variable-rates',
-    title: 'Fixed and Variable Rates: What Changes, and When',
+    title: 'Fixed vs Variable Interest Rates: What Changes',
     description:
       'What a fixed rate protects you from, what a variable rate exposes you to, and how much a rate change actually moves a monthly payment.',
-    h1: 'Fixed and variable rates: what changes, and when',
+    h1: 'Fixed and variable interest rates: what changes',
     standfirst:
       'A fixed rate is a price for certainty. A variable rate is a discount in exchange for carrying the risk yourself. The size of that risk is easy to measure and rarely measured.',
     date: '2026-12-10',
