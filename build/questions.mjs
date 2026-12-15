@@ -72,7 +72,7 @@ export const QUESTIONS = [
         html: `<p>The interest depends on three things: how much you borrow, the rate, and how long you take. On a $20,000 loan at 7.5% over five years you repay ${m(
           five.totalPaid
         )} in total, of which ${m(five.totalInterest)} is interest. That is ${pct(
-          five.totalInterest / amount,
+          (five.totalInterest / amount) * 100,
           1
         )} of the amount borrowed, paid on top of the car.</p>
 <p>Shortening the term is the fastest way to cut the interest, because every month you hold the balance you pay interest on it. Three years instead of five at the same rate saves ${m(
@@ -338,7 +338,7 @@ ${table(
 <p>The practical consequence is that extra money paid early is worth far more than the same money paid late. A payment made in year two removes interest from every month that follows it. The <a href="/early-loan-payoff">early payoff calculator</a> shows the months and interest saved by adding a fixed amount each month, and on a loan this size the saving is largest when the extra payments start early.</p>
 <p>A second consequence: a long term keeps the balance high for years, so more of each payment is interest for longer. On this loan the total interest is ${m(
           loan.totalInterest
-        )}, which is ${pct(loan.totalInterest / 200000, 0)} of the amount borrowed.</p>`,
+        )}, which is ${pct((loan.totalInterest / 200000) * 100, 0)} of the amount borrowed.</p>`,
         faqs: [
           {
             q: 'Does a shorter term change the first payment?',
@@ -484,7 +484,7 @@ ${grid(amount, [6, 8.5, 11], [5, 7, 10, 15])}
         )} and the payment rises to ${m(ten.payment)}.`,
         html: `<p>An RV loan behaves like a mortgage in miniature: a large balance over a long term, so the interest adds up to a substantial fraction of the purchase price. On $90,000 at 8.5% over fifteen years the interest is ${m(
           base.totalInterest
-        )}, which is ${pct(base.totalInterest / amount, 0)} of the amount borrowed.</p>
+        )}, which is ${pct((base.totalInterest / amount) * 100, 0)} of the amount borrowed.</p>
 <h2>The same $90,000 at different rates and terms</h2>
 ${grid(amount, [6.5, 8.5, 10.5], [10, 15, 20])}
 <p>A twenty-year term at 8.5% costs ${m(
@@ -649,7 +649,7 @@ ${table(
         )}
 <p>Interest falls from ${m(base.interest)} to ${m(
           base.higherInterest
-        )}, which is ${pct(base.interestSaved / base.interest, 0)} less interest for the same debt. The total paid falls from ${m(
+        )}, which is ${pct((base.interestSaved / base.interest) * 100, 0)} less interest for the same debt. The total paid falls from ${m(
           base.totalPaid
         )} to ${m(base.higherInterest + balance)}.</p>
 <h2>Why the saving is so large</h2>
@@ -1192,7 +1192,7 @@ ${table(
         html: `<p>An unsecured loan is priced on the risk of lending without collateral, so the rate is usually higher than a car loan or a mortgage. On $15,000 at 9% over three years you repay ${m(
           base.totalPaid
         )}, of which ${m(base.totalInterest)} is interest: ${pct(
-          base.totalInterest / amount,
+          (base.totalInterest / amount) * 100,
           0
         )} of the amount borrowed.</p>
 <h2>The same $15,000 at different rates and terms</h2>
