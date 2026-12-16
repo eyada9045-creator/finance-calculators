@@ -199,7 +199,7 @@ ${NAV_TOPICS.map((topic) => `      <a href="${topic.href}"${active === topic.slu
         <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z"/></svg>
         <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>
       </button>
-      <a class="nav-cta" href="/#all-calculators">All calculators</a>
+      <a class="nav-cta" href="/calculators">All calculators</a>
     </div>
   </div>
 </header>
@@ -555,6 +555,113 @@ ${disclaimer}`;
   });
 }
 
+/* --------------------------------------------------------- calculators index */
+
+/* Grouped by what someone is trying to do, not by the order they were built.
+   Every calculator on the site appears here exactly once, and each one carries
+   its own question pages underneath it, so nothing is more than two clicks
+   from this page. */
+const CALCULATOR_GROUPS = [
+  {
+    h: 'Loans and mortgages',
+    slugs: [
+      'mortgage-payment',
+      'loan-payment',
+      'amortization-schedule',
+      'car-loan-calculator',
+      'boat-loan-calculator',
+      'rv-loan-calculator',
+      'motorcycle-loan-calculator',
+      'early-loan-payoff',
+      'loan-comparison',
+      'credit-card-payoff',
+    ],
+  },
+  {
+    h: 'Savings and investing',
+    slugs: ['compound-interest', 'simple-interest-calculator', 'savings-goal', 'roi', 'cagr', 'retirement-savings'],
+  },
+  {
+    h: 'Everyday money',
+    slugs: ['discount-calculator', 'sales-tax-vat'],
+  },
+];
+
+function calculatorsIndexPage() {
+  const sections = CALCULATOR_GROUPS.map((group) => {
+    const items = group.slugs
+      .map((slug) => {
+        const questions = QUESTION_PAGES.filter((question) => question.parent === slug);
+        const questionList = questions.length
+          ? `\n        <ul class="inline-links">${questions
+              .map((question) => `<li><a href="/${question.slug}">${esc(question.h1)}</a></li>`)
+              .join('')}</ul>`
+          : '';
+        return `      <li class="calc-entry">
+        <h3><a href="/${slug}">${esc(CONTENT[slug].h1)}</a></h3>
+        <p>${esc(CONTENT[slug].summary)}</p>${questionList}
+      </li>`;
+      })
+      .join('\n');
+    return `  <section aria-labelledby="${group.h.toLowerCase().replace(/[^a-z]+/g, '-')}">
+    <h2 id="${group.h.toLowerCase().replace(/[^a-z]+/g, '-')}">${esc(group.h)}</h2>
+    <ul class="calc-index">
+${items}
+    </ul>
+  </section>`;
+  }).join('\n\n');
+
+  const body = `<div class="page-head">
+    <h1>Every calculator on the site</h1>
+    <p class="lede">All ${ORDER.length + LANDING.length} calculators, grouped by what you are trying to work out. Each one runs in your browser, prints the formula it uses and works an example with real numbers.</p>
+  </div>
+
+${sections}
+
+  <section class="related" aria-labelledby="guides-heading">
+    <h2 id="guides-heading">Guides that explain the maths</h2>
+    <p>${ARTICLES.length} guides cover the arithmetic behind these tools, from how an amortization schedule works to why a longer loan costs more than it looks.</p>
+    <ul>
+      <li><a href="/articles/">All ${ARTICLES.length} guides</a></li>
+    </ul>
+  </section>
+
+${disclaimer}`;
+
+  const allSlugs = CALCULATOR_GROUPS.flatMap((group) => group.slugs);
+  const jsonld = ld([
+    webPageLd('CollectionPage', {
+      name: 'All Finance Calculators',
+      description:
+        'Every calculator on the site in one place, grouped by what you are working out, with the questions each one answers.',
+      path: '/calculators',
+    }),
+    {
+      '@type': 'ItemList',
+      itemListElement: allSlugs.map((slug, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: CONTENT[slug].h1,
+        url: absolute(`/${slug}`),
+      })),
+    },
+    breadcrumbLd([
+      { name: 'Home', path: '/' },
+      { name: 'All calculators', path: '/calculators' },
+    ]),
+  ]);
+
+  return layout({
+    title: 'All 18 Finance Calculators in One Place',
+    description:
+      'Every calculator on the site, grouped by what you are working out: loans, mortgages, savings, investing, tax and discounts, with the questions each one answers.',
+    path: '/calculators',
+    body,
+    active: 'calculators',
+    jsonld,
+  });
+}
+
 /* -------------------------------------------------------------------- home */
 
 const POPULAR = [
@@ -657,6 +764,7 @@ ${popular}
   <section class="all-calculators" id="all-calculators" aria-labelledby="all-heading">
     <div class="section-head">
       <h2 id="all-heading">All calculators</h2>
+      <a class="button-secondary" href="/calculators">All ${ORDER.length + LANDING.length} calculators</a>
     </div>
     <ul class="all-list">
 ${allLinks}
@@ -940,6 +1048,7 @@ function write(name, contents) {
 write('index.html', homePage());
 ORDER.forEach((slug) => write(`${slug}.html`, calculatorPage(slug)));
 LANDING.forEach((slug) => write(`${slug}.html`, calculatorPage(slug)));
+write('calculators.html', calculatorsIndexPage());
 write('about.html', staticPage(ABOUT, '/about.html', 'about'));
 write('contact.html', staticPage(CONTACT, '/contact.html', 'contact'));
 write('privacy.html', staticPage(PRIVACY, '/privacy.html', ''));
@@ -953,6 +1062,7 @@ const urls = [
   '/',
   ...ORDER.map((slug) => `/${slug}.html`),
   ...LANDING.map((slug) => `/${slug}.html`),
+  '/calculators.html',
   '/articles/',
   ...ARTICLES.map((article) => `/articles/${article.slug}.html`),
   ...QUESTION_PAGES.map((question) => `/${question.slug}.html`),

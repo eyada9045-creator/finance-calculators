@@ -983,6 +983,31 @@ tbody th {
   height: 44px;
 }
 
+/* Calculators index: entries in a grid, each with its own question links. */
+.calc-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-5) var(--space-6);
+  margin: 0 0 var(--space-7);
+  padding: 0;
+  list-style: none;
+}
+
+.calc-entry h3 {
+  margin: 0 0 var(--space-1);
+  font-size: 1.05rem;
+}
+
+.calc-entry p {
+  margin: 0 0 var(--space-2);
+  color: var(--muted);
+}
+
+.calc-entry .inline-links {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
 /* Not found ------------------------------------------------------------- */
 .not-found {
   padding: var(--space-8) 0;
