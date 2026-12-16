@@ -4,7 +4,7 @@ A static site with twelve finance calculators and twenty guides. No framework, n
 needed to deploy, no server, no database, no accounts. Every calculation runs in
 the browser.
 
-Live address: https://finlycalc.pages.dev
+Live address: https://finlycalc.us.ci
 
 ## What is here
 

@@ -3,4 +3,4 @@ Allow: /
 Disallow: /build/
 Disallow: /tests/
 
-Sitemap: https://finlycalc.pages.dev/sitemap.xml
+Sitemap: https://finlycalc.us.ci/sitemap.xml
