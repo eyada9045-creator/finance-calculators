@@ -968,6 +968,21 @@ tbody th {
   color: var(--text);
 }
 
+/* Directory badge: small, sits with the footer links, and never widens the
+   footer on a narrow screen. The image is external, so it carries no styling
+   of its own beyond its size. */
+.footer-badge {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.footer-badge img {
+  display: block;
+  width: auto;
+  height: 44px;
+}
+
 /* Not found ------------------------------------------------------------- */
 .not-found {
   padding: var(--space-8) 0;

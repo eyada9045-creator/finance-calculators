@@ -217,6 +217,7 @@ ${body}
       <a href="/privacy.html">Privacy</a>
       <a href="/terms.html">Terms</a>
     </nav>
+    <a class="footer-badge" href="https://www.foliostuff.com/directory/finance-calculators" target="_blank" rel="noopener"><img src="https://www.foliostuff.com/badge.svg" alt="Listed on FolioStuff" width="128" height="44" style="border:0" loading="lazy" onerror="this.parentElement.style.display='none'"></a>
   </div>
 </footer>
 </body>
