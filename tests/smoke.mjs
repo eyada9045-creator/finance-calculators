@@ -176,6 +176,45 @@ function visibleHas(html, word) {
   return stripTags(html).toLowerCase().includes(word);
 }
 
+// Search hygiene: one title and one description per page, and no two pages
+// chasing the same query. Images carry alt text, headings do not skip levels.
+const titleSeen = new Map();
+const descSeen = new Map();
+for (const file of htmlFiles) {
+  const html = text(file);
+  const title = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '';
+  const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
+  if (title) {
+    ok(!titleSeen.has(title), file, `duplicate title with ${titleSeen.get(title)}: "${title}"`);
+    titleSeen.set(title, file);
+  }
+  if (desc) {
+    ok(!descSeen.has(desc), file, `duplicate meta description with ${descSeen.get(desc)}`);
+    descSeen.set(desc, file);
+  }
+  for (const tag of html.match(/<img\b[^>]*>/g) || []) {
+    ok(/\balt="/.test(tag), file, 'image without alt text');
+  }
+  const levels = [...html.slice(html.indexOf('<body')).matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
+  let previous = 0;
+  let skipped = false;
+  for (const level of levels) {
+    if (previous && level > previous + 1) skipped = true;
+    previous = level;
+  }
+  ok(!skipped, file, 'heading levels skip a step');
+}
+
+// The calculators index: one page that lists every tool.
+ok(htmlFiles.includes('calculators.html'), 'site', 'no calculators index page');
+if (htmlFiles.includes('calculators.html')) {
+  const index = text('calculators.html');
+  for (const slug of CALCULATOR_PAGES) {
+    ok(index.includes(`href="/${slug}"`), 'calculators.html', `does not link to /${slug}`);
+  }
+  ok(/aria-labelledby/.test(index), 'calculators.html', 'index sections are not labelled');
+}
+
 // Question pages: present, and linked from the calculator they belong to and
 // from the guides index, so no question page is an orphan.
 for (const question of QUESTIONS) {

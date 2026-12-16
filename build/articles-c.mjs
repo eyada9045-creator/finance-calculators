@@ -3,10 +3,10 @@
 export const articlesC = [
   {
     slug: 'how-much-to-save-each-month',
-    title: 'How Much Should I Save Each Month?',
+    title: 'Plan a Savings Goal Month by Month',
     description:
-      'Turn a savings goal into a monthly amount, see how interest shortens the timeline, and find out why the last stretch of a goal is the slowest.',
-    h1: 'How much should I save each month?',
+      'How to turn a deadline into a monthly amount, what interest really does for a short goal, and why the last stretch of a goal feels slow.',
+    h1: 'How to plan a savings goal month by month',
     standfirst:
       'A goal has three variables: the amount, the deadline and the monthly contribution. Fix two and the third is arithmetic. Most people fix the wrong two.',
     date: '2026-12-10',

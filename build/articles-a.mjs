@@ -5,7 +5,7 @@ export const articlesA = [
     slug: 'simple-vs-compound-interest',
     title: 'Simple vs Compound Interest, in Real Numbers',
     description:
-      'The difference between simple and compound interest, shown with a $10,000 balance, three compounding frequencies, and a credit card that compounds against you.',
+      'Simple against compound interest on a $10,000 balance, at three compounding frequencies, plus a card balance that compounds against you.',
     h1: 'Simple and compound interest, in real numbers',
     standfirst:
       'One of them charges interest on the amount you borrowed. The other charges interest on the interest. Over ten years, on the same rate, the gap is thousands of dollars.',

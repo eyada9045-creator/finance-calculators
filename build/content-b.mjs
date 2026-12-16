@@ -113,7 +113,7 @@ export const contentInvesting = {
     h1: 'ROI calculator',
     title: 'ROI Calculator: Total and Annualized Return',
     description:
-      'Calculate return on investment from cost, final value and holding period, with both total return and annualized return so different investments compare fairly.',
+      'Return on investment from cost, final value and holding period, showing the total return and the annualized rate so investments compare fairly.',
     summary: 'Total return and annualized return from cost, final value and time held.',
     related: ['cagr', 'compound-interest', 'discount-calculator'],
     answers: [

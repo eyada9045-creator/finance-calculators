@@ -1556,7 +1556,7 @@ ${table(
     parent: 'cagr',
     title: 'CAGR vs Average Return: Why They Differ',
     description:
-      'Why the compound annual growth rate differs from the average of yearly returns, with a worked example where the average says 5% and the real outcome is lower.',
+      'Why CAGR differs from the average of yearly returns, with a worked example where the average says 5% and the money actually did worse.',
     h1: 'Why is CAGR different from the average return?',
     build() {
       const series = [20, -10, 10, 20, -20];
