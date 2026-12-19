@@ -15,7 +15,7 @@ export const SITE = {
   authorBio:
     'Builds and maintains this site: the calculators, the guides, and the tests that check every number against a second calculation.',
   year: 2026,
-  updated: '2026-12-15',
+  updated: '2026-12-19',
   // Search Console verification token. One place to change if it is ever reissued.
   verification: {
     google: 'Ngt52U1uq7Ob7id_no13tJJAy6NHIY1na_IG79wvY_4',
@@ -142,7 +142,7 @@ export const PRIVACY = {
   description:
     'What this site collects: your calculations stay in your browser, Google Analytics counts page views, and Google AdSense serves the ads you see.',
   h1: 'Privacy policy',
-  updated: '10 December 2026',
+  updated: '19 December 2026',
   sections: [
     {
       h: 'The short version',
@@ -168,7 +168,7 @@ export const PRIVACY = {
     {
       h: 'Cookies and local storage',
       p: [
-        'The site itself sets no cookies and writes nothing to local storage or session storage. It does not remember your inputs between visits. The only first-party cookies come from Google Analytics, described above.',
+        'The site itself sets no cookies. It writes one thing to your browser local storage: the light or dark theme you pick with the toggle in the header, stored under the key theme, so the next page you open stays in the same theme. Nothing you type into a calculator is stored, sent or remembered between visits, and clearing site data in your browser removes the theme choice. The only first-party cookies come from Google Analytics, described above.',
         'Google AdSense sets cookies on your device to serve and measure ads. Those cookies are controlled by Google, not by this site, and you can manage them through the links in the advertising section.',
       ],
     },
@@ -178,13 +178,13 @@ export const PRIVACY = {
         'This site shows advertising served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites.',
         'Google’s use of advertising cookies enables it and its partners to serve ads based on your visits to this site and other sites on the internet. You can opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads" rel="nofollow noopener">Google Ads Settings</a>, and you can opt out of some third-party vendors’ use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow noopener">aboutads.info</a>.',
         'You can read how Google uses information from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener">policies.google.com/technologies/partner-sites</a>.',
-        'If you are in a region that requires consent for advertising cookies, a consent prompt will appear before any such cookie is set, and declining it will not affect the calculators, which do not depend on advertising at all.',
+        'The site itself does not display a consent banner. Advertising cookies are set by Google, not by this site, and you can refuse or clear them in your browser settings or through the links above. Every calculator works with advertising blocked, because the arithmetic runs locally and depends on nothing external.',
       ],
     },
     {
       h: 'Third parties',
       p: [
-        'The site loads two third-party scripts: Google Analytics from googletagmanager.com and Google AdSense from pagead2.googlesyndication.com. Everything else, including the typeface, is served from this domain.',
+        'The site loads two third-party scripts: Google Analytics from googletagmanager.com and Google AdSense from pagead2.googlesyndication.com. Everything else, including the typeface, is served from this domain. The site is hosted on Cloudflare Pages, which processes standard request data such as your IP address and browser user agent to deliver pages and to defend against abuse; that data is handled under Cloudflare\'s own privacy terms and is not available to this site as a record of who you are.',
       ],
     },
     {
