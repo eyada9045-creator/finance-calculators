@@ -205,6 +205,15 @@ for (const file of htmlFiles) {
   ok(!skipped, file, 'heading levels skip a step');
 }
 
+// No personal name anywhere on the site: not in text, meta tags, structured
+// data or the footer. The site speaks as the site.
+for (const file of htmlFiles) {
+  const html = text(file);
+  for (const name of ['Eyad', 'Abdallah']) {
+    ok(!html.includes(name), file, `carries a personal name (${name})`);
+  }
+}
+
 // The calculators index: one page that lists every tool.
 ok(htmlFiles.includes('calculators.html'), 'site', 'no calculators index page');
 if (htmlFiles.includes('calculators.html')) {

@@ -11,9 +11,9 @@ export const SITE = {
   tagline:
     'Loan, mortgage, savings and investing calculators, each one showing its formula, a worked example and a result that updates as you type.',
   contactEmail: 'qr.generator.contact@gmail.com',
-  authorName: 'Eyad',
+  authorName: 'Finance Calculators',
   authorBio:
-    'Builds and maintains this site: the calculators, the guides, and the tests that check every number against a second calculation.',
+    'A small site built and maintained by the people who write its calculators, its guides and the tests that check every number against a second calculation.',
   year: 2026,
   updated: '2026-12-19',
   // Search Console verification token. One place to change if it is ever reissued.
@@ -65,8 +65,8 @@ export const ABOUT = {
     {
       h: 'Who runs this site',
       p: [
-        'My name is Eyad. I build and maintain this site: the calculators, the guides, and the tests that check every number against a second calculation. The email on the contact page reaches me directly.',
-        'I am not a licensed financial adviser and I sell no financial products. The site exists to make the arithmetic visible, which is why every page prints its formula and works an example with real numbers instead of asking you to trust a result.',
+        'This site is built and maintained by a small team that also writes the calculators, the guides, and the tests that check every number against a second calculation. The email on the contact page reaches them directly.',
+        'This is not a licensed financial adviser and it sells no financial products. The site exists to make the arithmetic visible, which is why every page prints its formula and works an example with real numbers instead of asking you to trust a result.',
       ],
     },
     {
@@ -109,7 +109,7 @@ export const CONTACT = {
     {
       h: 'Email',
       p: [
-        'Write to <a href="mailto:qr.generator.contact@gmail.com">qr.generator.contact@gmail.com</a>. Every message is read by Eyad, who builds and maintains the site, usually within a few days.',
+        'Write to <a href="mailto:qr.generator.contact@gmail.com">qr.generator.contact@gmail.com</a>. Every message is read by the people who build and maintain the site, usually within a few days.',
         'The address is also the one to use for questions about how a calculator works, corrections to a guide, and permission requests for reusing content.',
       ],
     },

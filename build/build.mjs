@@ -37,16 +37,6 @@ const absolute = (path) => `${SITE.url}${path}`;
    each other by @id instead of repeating the publisher on every page. */
 const ORG_ID = `${SITE.url}/#organization`;
 const SITE_ID = `${SITE.url}/#website`;
-const AUTHOR_ID = `${SITE.url}/#author`;
-
-const authorLd = {
-  '@type': 'Person',
-  '@id': AUTHOR_ID,
-  name: SITE.authorName,
-  url: absolute('/about'),
-  description: SITE.authorBio,
-  worksFor: { '@id': ORG_ID },
-};
 
 const ld = (graph) => JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/<\//g, '<\\/');
 
@@ -828,7 +818,7 @@ ${sections}
 
   const jsonld = ld([
     webPageLd(page.ldType || 'WebPage', { name: page.title, description: page.description, path }),
-    ...(page.ldType === 'AboutPage' ? [authorLd] : []),
+    ...(page.ldType === 'AboutPage' ? [organizationLd] : []),
     breadcrumbLd([
       { name: 'Home', path: '/' },
       { name: page.h1, path },
