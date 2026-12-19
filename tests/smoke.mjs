@@ -469,6 +469,24 @@ for (const file of htmlFiles) {
   }
 }
 
+// Guides carry their provenance: an author, a published and updated date, a
+// review line, and at least one external source for the claims that are not
+// arithmetic.
+for (const article of ARTICLES) {
+  const html = text(`articles/${article.slug}.html`);
+  ok(html.includes('By Eyad'), `articles/${article.slug}.html`, 'no author byline');
+  ok(/Published .* &middot; Updated /.test(html), `articles/${article.slug}.html`, 'no published and updated dates');
+  ok(/class="article-review"/.test(html), `articles/${article.slug}.html`, 'no review line');
+  const sources = html.match(/aria-labelledby="sources-heading"[\s\S]*?<\/section>/);
+  ok(Boolean(sources), `articles/${article.slug}.html`, 'no sources section');
+  if (sources) {
+    const links = [...sources[0].matchAll(/href="(https:\/\/[^"]+)"/g)].map((m) => m[1]);
+    ok(links.length >= 1, `articles/${article.slug}.html`, 'sources section has no link');
+    ok(links.every((url) => /^https:\/\//.test(url)), `articles/${article.slug}.html`, 'a source link is not https');
+  }
+  ok(/dateModified/.test(html), `articles/${article.slug}.html`, 'no dateModified in structured data');
+}
+
 // Every guide links to its calculators inside the body, not only in the header panel.
 for (const article of ARTICLES) {
   const html = text(`articles/${article.slug}.html`);

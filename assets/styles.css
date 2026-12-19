@@ -1008,6 +1008,13 @@ tbody th {
   font-size: 0.94rem;
 }
 
+/* The review line under a guide's byline: quiet, but present. */
+.article-review {
+  margin: 0 0 var(--space-5);
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
 /* Not found ------------------------------------------------------------- */
 .not-found {
   padding: var(--space-8) 0;

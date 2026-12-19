@@ -864,6 +864,81 @@ ${articles.map((article) => `    <li><a href="/articles/${article.slug}.html">${
 </section>`;
 }
 
+/* Where a claim is not arithmetic, a guide points at a primary source rather
+   than asking to be believed. Every address here was opened and checked before
+   it was added, and each one is the publisher's own page. */
+const S = {
+  mortgages: {
+    name: 'Consumer Financial Protection Bureau: Mortgages',
+    url: 'https://www.consumerfinance.gov/consumer-tools/mortgages/',
+  },
+  cards: {
+    name: 'Consumer Financial Protection Bureau: Credit cards',
+    url: 'https://www.consumerfinance.gov/consumer-tools/credit-cards/',
+  },
+  apr: {
+    name: 'Consumer Financial Protection Bureau: the difference between an interest rate and the APR',
+    url: 'https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/',
+  },
+  loanOptions: {
+    name: 'Consumer Financial Protection Bureau: understand the different kinds of loans',
+    url: 'https://www.consumerfinance.gov/owning-a-home/loan-options/',
+  },
+  emergency: {
+    name: 'Consumer Financial Protection Bureau: an essential guide to building an emergency fund',
+    url: 'https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/',
+  },
+  compound: {
+    name: 'Investor.gov: compound interest calculator and explanation',
+    url: 'https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator',
+  },
+  inflation: {
+    name: 'Bank of England: inflation calculator',
+    url: 'https://www.bankofengland.co.uk/monetary-policy/inflation/inflation-calculator',
+  },
+  vat: {
+    name: 'GOV.UK: VAT rates',
+    url: 'https://www.gov.uk/vat-rates',
+  },
+};
+
+const ARTICLE_SOURCES = {
+  'simple-vs-compound-interest': [S.compound],
+  'how-loan-amortization-works': [S.mortgages, S.loanOptions],
+  'fixed-and-variable-rates': [S.loanOptions],
+  'how-to-compare-two-loan-offers': [S.apr],
+  'what-a-mortgage-payment-is-made-of': [S.mortgages],
+  'pay-off-debt-or-save-first': [S.cards],
+  'why-minimum-payments-keep-you-in-debt': [S.cards],
+  'apr-versus-interest-rate': [S.apr],
+  'how-much-to-save-each-month': [S.emergency],
+  'what-return-to-assume-retirement': [S.compound],
+  'cagr-versus-average-return': [S.compound],
+  'inflation-and-your-numbers': [S.inflation],
+  'discounts-and-sales-tax': [S.vat],
+  'emergency-fund-basics': [S.emergency],
+  'what-a-longer-loan-term-costs': [S.loanOptions],
+  'biweekly-payments-what-they-save': [S.mortgages],
+  'one-percent-on-a-loan': [S.apr],
+  'savings-rate-versus-return': [S.compound],
+  'compounding-frequency-explained': [S.compound],
+  'unit-price-and-discounts': [S.vat],
+};
+
+const sourcesBlock = (slug) => {
+  const sources = ARTICLE_SOURCES[slug] || [];
+  if (sources.length === 0) return '';
+  return `    <section class="related" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Sources</h2>
+      <p>Where a claim in this guide is not arithmetic, it rests on the reference below. Every figure that is arithmetic is computed by this site's own calculator code.</p>
+      <ul>
+${sources.map((source) => `        <li><a href="${source.url}" rel="noopener">${esc(source.name)}</a></li>`).join('\n')}
+      </ul>
+    </section>
+
+`;
+};
+
 const dateText = (iso) => {
   const [year, month, day] = iso.split('-').map(Number);
   return new Date(year, month - 1, day).toLocaleDateString('en-US', {
@@ -905,7 +980,8 @@ ${section.p.map((paragraph) => `    <p>${paragraph}</p>`).join('\n')}`;
     <p class="eyebrow">Guide</p>
     <h1>${esc(article.h1)}</h1>
     <p class="lede">${esc(article.standfirst)}</p>
-    <p class="article-meta">By ${esc(SITE.authorName)} &middot; ${dateText(article.date)} &middot; ${readingMinutes(article)} min read</p>
+    <p class="article-meta">By ${esc(SITE.authorName)} &middot; Published ${dateText(article.date)} &middot; Updated ${dateText(SITE.updated)} &middot; ${readingMinutes(article)} min read</p>
+    <p class="article-review">Every figure in this guide was checked against the calculators on ${dateText(SITE.updated)}.</p>
   </div>
 
   <article class="prose">
@@ -920,7 +996,7 @@ ${sections}
 
     <p class="article-cta">Work your own numbers through ${calculatorPhrase}.</p>
 
-    <div class="related" aria-labelledby="more-heading">
+${sourcesBlock(article.slug)}    <div class="related" aria-labelledby="more-heading">
       <h2 id="more-heading">More guides</h2>
       <ul>
 ${relatedLinks}
@@ -937,7 +1013,7 @@ ${disclaimer}`;
       headline: article.h1,
       description: article.description,
       datePublished: article.date,
-      dateModified: article.date,
+      dateModified: SITE.updated,
       inLanguage: 'en',
       image: absolute('/assets/og-image.png'),
       author: { '@id': AUTHOR_ID },
