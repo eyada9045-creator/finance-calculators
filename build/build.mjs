@@ -980,7 +980,7 @@ ${section.p.map((paragraph) => `    <p>${paragraph}</p>`).join('\n')}`;
     <p class="eyebrow">Guide</p>
     <h1>${esc(article.h1)}</h1>
     <p class="lede">${esc(article.standfirst)}</p>
-    <p class="article-meta">By ${esc(SITE.authorName)} &middot; Published ${dateText(article.date)} &middot; Updated ${dateText(SITE.updated)} &middot; ${readingMinutes(article)} min read</p>
+    <p class="article-meta">Published ${dateText(article.date)} &middot; Updated ${dateText(SITE.updated)} &middot; ${readingMinutes(article)} min read</p>
     <p class="article-review">Every figure in this guide was checked against the calculators on ${dateText(SITE.updated)}.</p>
   </div>
 
@@ -1007,7 +1007,6 @@ ${relatedLinks}
 ${disclaimer}`;
 
   const jsonld = ld([
-    authorLd,
     {
       '@type': 'Article',
       headline: article.h1,
@@ -1016,7 +1015,7 @@ ${disclaimer}`;
       dateModified: SITE.updated,
       inLanguage: 'en',
       image: absolute('/assets/og-image.png'),
-      author: { '@id': AUTHOR_ID },
+      author: { '@id': ORG_ID },
       publisher: { '@id': ORG_ID },
       isPartOf: { '@id': SITE_ID },
       mainEntityOfPage: absolute(`/articles/${article.slug}`),

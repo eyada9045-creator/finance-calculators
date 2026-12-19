@@ -474,7 +474,8 @@ for (const file of htmlFiles) {
 // arithmetic.
 for (const article of ARTICLES) {
   const html = text(`articles/${article.slug}.html`);
-  ok(html.includes('By Eyad'), `articles/${article.slug}.html`, 'no author byline');
+  ok(!/\bBy Eyad\b/.test(html), `articles/${article.slug}.html`, 'still carries a personal byline');
+  ok(!/'"@type":"Person"'/.test(html.replace(/\s+/g, '')), `articles/${article.slug}.html`, 'structured data still names a person');
   ok(/Published .* &middot; Updated /.test(html), `articles/${article.slug}.html`, 'no published and updated dates');
   ok(/class="article-review"/.test(html), `articles/${article.slug}.html`, 'no review line');
   const sources = html.match(/aria-labelledby="sources-heading"[\s\S]*?<\/section>/);
