@@ -66,7 +66,7 @@ export const ABOUT = {
       h: 'Who runs this site',
       p: [
         'This site is built and maintained by a small team that also writes the calculators, the guides, and the tests that check every number against a second calculation. The email on the contact page reaches them directly.',
-        'This is not a licensed financial adviser and it sells no financial products. The site exists to make the arithmetic visible, which is why every page prints its formula and works an example with real numbers instead of asking you to trust a result.',
+        'This site is not a licensed financial adviser and sells no financial products. The site exists to make the arithmetic visible, which is why every page prints its formula and works an example with real numbers instead of asking you to trust a result.',
       ],
     },
     {
