@@ -131,7 +131,7 @@ const adSlot = () =>
 
 /* ------------------------------------------------------------------ layout */
 
-function layout({ title, description, path, body, active = '', jsonld = null, extraScript = '' }) {
+function layout({ title, description, path, body, active = '', jsonld = null, extraScript = '', ogType = 'website', articleMeta = '', noindex = false }) {
   const canonical = absolute(path);
   return `<!doctype html>
 <html lang="en">
@@ -145,9 +145,10 @@ ${SITE.adsense && SITE.adsense.client ? `<script async src="https://pagead2.goog
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
 ${SITE.verification && SITE.verification.google ? `<meta name="google-site-verification" content="${esc(SITE.verification.google)}">` : ''}
+${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">'}
 <meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E0F0D" media="(prefers-color-scheme: dark)">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${ogType}">${articleMeta}
 <meta property="og:site_name" content="${esc(SITE.name)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
@@ -840,6 +841,7 @@ function notFoundPage() {
     description: NOT_FOUND.description,
     path: '/404.html',
     body,
+    noindex: true,
   });
 }
 
@@ -1029,6 +1031,10 @@ ${disclaimer}`;
     body,
     active: 'articles',
     jsonld,
+    ogType: 'article',
+    articleMeta: `
+<meta property="article:published_time" content="${article.date}">
+<meta property="article:modified_time" content="${SITE.updated}">`,
   });
 }
 

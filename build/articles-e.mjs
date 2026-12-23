@@ -75,10 +75,10 @@ export const articlesE = [
 
   {
     slug: 'biweekly-payments-what-they-save',
-    title: 'Biweekly Mortgage Payments: How Much They Save',
+    title: 'Should You Switch to Biweekly Payments?',
     description:
-      'Biweekly payments save interest and years on a mortgage, and the saving comes from one extra payment a year. The numbers, and the free way to get them.',
-    h1: 'Biweekly mortgage payments: how much they save',
+      'Whether a biweekly mortgage plan is worth setting up: what the saving really comes from, what it costs to arrange, and the free way to get the same result.',
+    h1: 'Should you switch to biweekly mortgage payments?',
     standfirst:
       'The saving is real. It comes from the extra payment, not from the calendar, and that matters because the extra payment is free.',
     date: '2026-12-12',
