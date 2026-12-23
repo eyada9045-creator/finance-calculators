@@ -255,6 +255,25 @@ for (const [label, fn] of edges) {
   }
 }
 
+/* Percentages: each mode against the arithmetic done by hand. */
+near(core.percentage({ mode: 'of', a: 20, b: 50 }).result, 10, 1e-9, '20% of 50');
+near(core.percentage({ mode: 'of', a: 7.5, b: 200 }).result, 15, 1e-9, '7.5% of 200');
+near(core.percentage({ mode: 'of', a: 0, b: 999 }).result, 0, 1e-9, '0% of a number');
+near(core.percentage({ mode: 'share', a: 50, b: 200 }).result, 25, 1e-9, '50 as a share of 200');
+near(core.percentage({ mode: 'share', a: 3, b: 3 }).result, 100, 1e-9, 'a number as a share of itself');
+near(core.percentage({ mode: 'change', a: 50, b: 65 }).result, 30, 1e-9, 'change from 50 to 65');
+near(core.percentage({ mode: 'change', a: 65, b: 50 }).result, -23.076923, 1e-5, 'change from 65 to 50');
+near(core.percentage({ mode: 'change', a: 120, b: 120 }).result, 0, 1e-9, 'no change');
+ok(Number.isNaN(core.percentage({ mode: 'share', a: 5, b: 0 }).result), 'a share of zero is not a number');
+ok(Number.isNaN(core.percentage({ mode: 'change', a: 0, b: 5 }).result), 'a change from zero is not a number');
+for (let i = 0; i < 200; i += 1) {
+  const a = pick(0, 100000, 0.01);
+  const b = pick(1, 100000, 0.01);
+  near(core.percentage({ mode: 'of', a, b }).result, (a * b) / 100, 1e-6, `random ${a}% of ${b}`);
+  near(core.percentage({ mode: 'share', a, b }).result, (a / b) * 100, 1e-6, `random share ${a}/${b}`);
+  near(core.percentage({ mode: 'change', a, b }).result, ((b - a) / a) * 100, 1e-6, `random change ${a}->${b}`);
+}
+
 /* Schedule integrity: the month-by-month rows must stop on the last scheduled
    month, end at a zero balance, and carry no phantom zero-payment row. */
 const scheduleCases = [

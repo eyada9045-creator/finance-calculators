@@ -17,6 +17,7 @@ import {
   roi,
   cagr,
   earlyPayoff,
+  percentage,
 } from '../assets/core.js';
 import { fmtMoney, fmtNumber, fmtPct } from '../assets/format.js';
 
@@ -2529,6 +2530,49 @@ ${table(
           {
             q: 'Is VAT charged on top of sales tax?',
             a: 'No. They are different systems used in different places. A country normally has one or the other, not both on the same sale.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'what-is-20-percent-of-50',
+    parent: 'percentage-calculator',
+    title: 'What Is 20 Percent of 50? The Answer',
+    description:
+      'Twenty percent of 50 is 10. How the sum works, the same rate on other amounts, and the difference between a percentage of a number and a percentage change.',
+    h1: 'What is 20 percent of 50?',
+    build() {
+      const of = (percent, base) => percentage({ mode: 'of', a: percent, b: base }).result;
+      return {
+        lede: `Twenty percent of 50 is ${of(20, 50)}. Multiply 50 by 20 and divide by 100, or take 10% of 50, which is 5, and double it.`,
+        html: `<p>The arithmetic is one multiplication. Twenty percent means twenty hundredths, so 20% of 50 is 50 × 0.2 = ${of(
+          20,
+          50
+        )}. What is left after taking that away is ${50 - of(20, 50)}, which is 80% of 50.</p>
+<h2>The same rate on other amounts</h2>
+${table(
+          'Twenty percent of common amounts',
+          ['Amount', '20% of it', 'Left after taking 20% away'],
+          [25, 50, 80, 150, 400].map((base) => [m(base), m(of(20, base)), m(base - of(20, base))])
+        )}
+<h2>Working it out without a calculator</h2>
+<p>Ten percent is the decimal point moved one place: 10% of 50 is 5. Twenty percent is twice that, so 10. Five percent is half of the ten percent figure, and one percent is a tenth of it. Nearly every common rate can be built from those three steps.</p>
+<h2>Where the same sum goes wrong</h2>
+<p>A percentage of a number is not the same as a percentage change. Twenty percent of 50 is 10, but a 20% increase on 50 is 60, because the increase is added rather than taken. And a 20% rise followed by a 20% fall does not return to 50: the rise gives 60, and 20% of 60 is 12, so the fall lands on 48.</p>
+<p>The <a href="/percentage-calculator">percentage calculator</a> answers all three questions from the same two boxes, and the <a href="/discount-calculator">discount calculator</a> applies a percentage to a price and shows what is left.</p>`,
+        faqs: [
+          {
+            q: 'What is 20 percent of 50 as a fraction?',
+            a: 'One fifth. Twenty percent is 20/100, which reduces to 1/5, and a fifth of 50 is 10.',
+          },
+          {
+            q: 'What is 20% off 50?',
+            a: 'The price falls to 40. The discount is 10, and 50 minus 10 is 40, which is 80% of the original.',
+          },
+          {
+            q: 'Is 20% of 50 the same as 50% of 20?',
+            a: 'Yes. Multiplication does not care about the order, so both are 10. The trick works for any pair: a% of b always equals b% of a.',
           },
         ],
       };

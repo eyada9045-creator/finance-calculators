@@ -93,6 +93,7 @@ const ORDER = [
   'roi',
   'cagr',
   'discount-calculator',
+  'percentage-calculator',
   'sales-tax-vat',
   'loan-comparison',
   'credit-card-payoff',
@@ -574,7 +575,7 @@ const CALCULATOR_GROUPS = [
   },
   {
     h: 'Everyday money',
-    slugs: ['discount-calculator', 'sales-tax-vat'],
+    slugs: ['discount-calculator', 'percentage-calculator', 'sales-tax-vat'],
   },
 ];
 

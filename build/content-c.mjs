@@ -4,6 +4,66 @@
 import { fmtMoney, fmtNumber, fmtPct, monthsText } from '../assets/format.js';
 
 export const contentBorrowing = {
+  'percentage-calculator': {
+    h1: 'Percentage calculator',
+    title: 'Percentage Calculator: Percent Of and Percent Change',
+    description:
+      'Work out a percentage of a number, one number as a percentage of another, or the percentage change between two values, with the arithmetic shown.',
+    summary: 'Percent of a number, one number as a share of another, and percentage change.',
+    related: ['discount-calculator', 'sales-tax-vat', 'roi'],
+    answers: [
+      'Three questions get called the same thing. What is 20% of 50 has one answer. 50 is what percent of 200 has another. And what is the percentage change from 50 to 65 is a third. This calculator answers all three from the same two boxes, and the mode you pick decides which sum runs.',
+      'The first mode is the one people need most often: a percentage of an amount. It is the sum behind a discount, a tax rate, a tip and a deposit, which is why the same arithmetic turns up in four different places on this site.',
+      'The second mode compares a part to a whole. It answers questions like what share of a budget a category takes, or what percentage of a target has been saved. The part is divided by the whole, and the result is multiplied by 100.',
+      'The third mode measures change between two values, and it is where most mistakes happen. The change is always divided by the starting value, so a rise from 50 to 65 is 30% and a fall from 65 back to 50 is 23.1%. Same numbers, different base, different answer.',
+    ],
+    formula: {
+      block: [
+        'Percent of a number: value = number × percent ÷ 100',
+        'Part as a share: share = part ÷ whole × 100',
+        'Percentage change: change = (end − start) ÷ start × 100',
+      ],
+      variables: [
+        ['percent', 'the rate, written with a % sign'],
+        ['number', 'the amount the rate is taken from'],
+        ['start', 'the value before the change'],
+        ['end', 'the value after it'],
+      ],
+      explain: [
+        'A percentage is a fraction with 100 underneath. Twenty percent means twenty hundredths, so a percentage of a number is that number multiplied by the rate and divided by 100.',
+        'The base decides the answer. In the change formula the base is the starting value, which is why an increase and the decrease that undoes it are never the same percentage: the return journey is measured against a larger number.',
+        'A percentage of a number and a percentage change are different sums that look alike. A 20% rise followed by a 20% fall does not return to where it started, because the fall is measured on the raised value.',
+      ],
+    },
+    example: {
+      inputs: { mode: 'of', a: 20, b: 50 },
+      text: (v, d) =>
+        `Twenty percent of fifty is <strong>${fmtNumber(d.result, 2)}</strong>, because 50 × 20 ÷ 100 is 10. The same two numbers in the share mode give 40%, since 20 is 40% of 50.`,
+    },
+    faq: [
+      {
+        q: 'What is 20% of 50?',
+        a: 'Ten. Multiply 50 by 20 and divide by 100. The remainder after taking 20% away is 40, which is 80% of 50.',
+      },
+      {
+        q: 'Why is a 20% rise then a 20% fall not back to the start?',
+        a: 'Because the two percentages are measured against different numbers. A 20% rise on 100 gives 120, and 20% of 120 is 24, so the fall leaves 96. The return to 100 needs a rise of 4.17%.',
+      },
+      {
+        q: 'How do I work out a percentage in my head?',
+        a: 'Ten percent is the decimal point moved one place. Twenty percent is that doubled, five percent is that halved, and one percent is that divided by ten. Most common rates are built from those three.',
+      },
+      {
+        q: 'Is percentage change the same as percentage difference?',
+        a: 'No. Percentage change compares an old value to a new one and divides by the old. Percentage difference compares two values with no direction and divides by their average, which gives a different number for the same pair.',
+      },
+      {
+        q: 'What does a percentage of a percentage mean?',
+        a: 'A percentage taken from a result that is already a percentage. Twenty percent off a price that is already reduced by 30% is 20% of the reduced price, not 20% of the original, which is why successive discounts do not add.',
+      },
+    ],
+  },
+
   'sales-tax-vat': {
     h1: 'Sales tax and VAT calculator',
     title: 'Sales Tax Calculator: Add or Remove Tax From a Price',

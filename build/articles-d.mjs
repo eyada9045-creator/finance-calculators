@@ -130,7 +130,7 @@ export const articlesD = [
         ],
       },
     ],
-    calculators: ['discount-calculator', 'sales-tax-vat', 'loan-payment'],
+    calculators: ['discount-calculator', 'percentage-calculator', 'sales-tax-vat'],
     related: ['inflation-and-your-numbers', 'how-to-compare-two-loan-offers'],
   },
 

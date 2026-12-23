@@ -242,6 +242,28 @@ export function discount({ price, discountPercent }) {
   return { saved, finalPrice: price - saved };
 }
 
+/* 8b. Percentage --------------------------------------------------------- */
+/**
+ * The three percentage questions people actually ask, behind one tool.
+ * of:     a per cent of b
+ * share:  a as a percentage of b
+ * change: the percentage change from a to b
+ * A zero base is reported as NaN rather than Infinity, and the page blocks the
+ * input instead of printing it.
+ */
+export function percentage({ a, b, mode }) {
+  if (mode === 'share') {
+    const share = b === 0 ? NaN : (a / b) * 100;
+    return { mode, result: share, part: a, whole: b };
+  }
+  if (mode === 'change') {
+    const change = a === 0 ? NaN : ((b - a) / a) * 100;
+    return { mode, result: change, from: a, to: b, difference: b - a };
+  }
+  const value = (b * a) / 100;
+  return { mode: 'of', result: value, percent: a, base: b };
+}
+
 /* 9. Sales tax / VAT ---------------------------------------------------- */
 export function salesTax({ amount, ratePercent, mode }) {
   const rate = ratePercent / 100;

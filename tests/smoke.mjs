@@ -37,7 +37,7 @@ const DOMAIN = readFileSync(join(root, 'build/domain.txt'), 'utf8').trim();
 const CALCULATOR_PAGES = [
   'loan-payment', 'mortgage-payment', 'compound-interest', 'simple-interest-calculator', 'savings-goal',
   'early-loan-payoff', 'roi',
-  'cagr', 'discount-calculator', 'sales-tax-vat', 'loan-comparison', 'credit-card-payoff', 'retirement-savings',
+  'cagr', 'discount-calculator', 'percentage-calculator', 'sales-tax-vat', 'loan-comparison', 'credit-card-payoff', 'retirement-savings',
   'amortization-schedule', 'car-loan-calculator', 'boat-loan-calculator', 'rv-loan-calculator',
   'motorcycle-loan-calculator',
 ];
