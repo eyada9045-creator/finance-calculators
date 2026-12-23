@@ -644,7 +644,7 @@ ${disclaimer}`;
   ]);
 
   return layout({
-    title: 'All 18 Finance Calculators in One Place',
+    title: `All ${ORDER.length + LANDING.length} Finance Calculators in One Place`,
     description:
       'Every calculator on the site, grouped by what you are working out: loans, mortgages, savings, investing, tax and discounts, with the questions each answers.',
     path: '/calculators',

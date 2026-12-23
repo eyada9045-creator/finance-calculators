@@ -222,6 +222,9 @@ if (htmlFiles.includes('calculators.html')) {
     ok(index.includes(`href="/${slug}"`), 'calculators.html', `does not link to /${slug}`);
   }
   ok(/aria-labelledby/.test(index), 'calculators.html', 'index sections are not labelled');
+  const listed = CALCULATOR_PAGES.filter((slug) => index.includes(`href="/${slug}"`)).length;
+  ok(index.includes(`All ${CALCULATOR_PAGES.length} Finance Calculators`), 'calculators.html', `title does not state ${CALCULATOR_PAGES.length} calculators`);
+  ok(listed === CALCULATOR_PAGES.length, 'calculators.html', `lists ${listed} of ${CALCULATOR_PAGES.length} calculators`);
 }
 
 // Question pages: present, and linked from the calculator they belong to and
