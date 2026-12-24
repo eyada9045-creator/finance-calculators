@@ -38,6 +38,17 @@ const absolute = (path) => `${SITE.url}${path}`;
 const ORG_ID = `${SITE.url}/#organization`;
 const SITE_ID = `${SITE.url}/#website`;
 
+/* Consent Mode v2 defaults, scoped to the regions whose law requires consent
+   before storage: the EEA, the UK and Switzerland. Everywhere else no consent
+   state is set, so analytics and ad personalisation work as they always have.
+   wait_for_update gives a consent banner half a second to answer before the
+   defaults are used. */
+const CONSENT_REGIONS = JSON.stringify([
+  'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE',
+  'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+  'IS', 'LI', 'NO', 'GB', 'CH',
+]);
+
 const ld = (graph) => JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/<\//g, '<\\/');
 
 const organizationLd = {
@@ -140,7 +151,7 @@ function layout({ title, description, path, body, active = '', jsonld = null, ex
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${SITE.analytics && SITE.analytics.ga4 ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.analytics.ga4}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${SITE.analytics.ga4}');</script>` : ''}
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','region':${CONSENT_REGIONS},'wait_for_update':500});gtag('config','${SITE.analytics.ga4}');</script>` : ''}
 ${SITE.adsense && SITE.adsense.client ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsense.client}" crossorigin="anonymous"></script>` : ''}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
