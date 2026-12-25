@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
 import { CALCS } from '../assets/calculators.js';
-import { fmtMoney, fmtNumber, fmtPct } from '../assets/format.js';
+import { fmtMoney, fmtMoneyWhole, fmtNumber, fmtPct, monthsText } from '../assets/format.js';
 import { contentLoans } from './content-a.mjs';
 import { contentInvesting } from './content-b.mjs';
 import { contentBorrowing } from './content-c.mjs';
@@ -16,9 +16,21 @@ import { ABOUT, CONTACT, EDITORIAL, HOME, NOT_FOUND, PRIVACY, SITE, TERMS } from
 import { ARTICLES, ARTICLES_BY_SLUG, articlesForCalculator, checkArticles, readingMinutes } from './articles.mjs';
 import { CARD_META } from './cards.mjs';
 import { QUESTIONS } from './questions.mjs';
+import { DEPTH } from './depth.mjs';
+import { ARTICLE_TABLES } from './article-tables.mjs';
+import { CASE_STUDIES, CASE_STUDY_INTRO } from './case-studies.mjs';
+import { REFERENCE_PAGES } from './reference.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const CONTENT = { ...contentLoans, ...contentInvesting, ...contentBorrowing, ...contentLanding };
+const BASE = { ...contentLoans, ...contentInvesting, ...contentBorrowing, ...contentLanding };
+// The depth layer adds the sections that make a calculator page a worked
+// reference rather than a form: how to read the result, a table of the same
+// sum across the input people actually vary, more worked examples and the
+// situations the tool is used in. Kept in its own file so the page copy and the
+// deeper material can be reviewed separately.
+const CONTENT = Object.fromEntries(
+  Object.entries(BASE).map(([slug, page]) => [slug, { ...page, ...(DEPTH[slug] || {}) }])
+);
 
 /* Question pages, built once: the renderer and the link blocks both read the
    same computed figures. */
@@ -217,6 +229,7 @@ ${body}
     <p>&copy; ${SITE.year} ${esc(SITE.name)}. Estimates for planning, not financial advice.</p>
     <nav class="footer-links" aria-label="Footer">
       <a href="/articles/">Guides</a>
+      <a href="/case-studies/">Case studies</a>
       <a href="/about.html">About</a>
       <a href="/editorial-policy.html">Editorial policy</a>
       <a href="/contact.html">Contact</a>
@@ -386,6 +399,117 @@ function rateSensitivity(slug, calc, baseInputs) {
     <p class="table-note">Every figure here is computed by this site's own calculator code when the page is built, using the loan amount and term shown above and only the rate changed. It is the table to read before fixing a rate: half a point is worth the figure in the last column every month for the whole term.</p>`;
 }
 
+/* How to read the result: the paragraph that turns a number into a decision.
+   Page-specific, because the way a payment is misread is not the way a CAGR is. */
+function readingBlock(reading, calc, inputs) {
+  if (!reading || reading.length === 0) return '';
+  const data = calc.compute(inputs);
+  return `<h2>How to read the result</h2>
+${reading
+    .map((paragraph) => `    <p>${typeof paragraph === 'function' ? paragraph(inputs, data) : paragraph}</p>`)
+    .join('\n')}`;
+}
+
+/* The same calculation across the input people actually vary, computed here by
+   the calculator's own code. Every figure in the table is live at build time. */
+const CELL = {
+  money: (value) => fmtMoney(value),
+  moneyWhole: (value) => fmtMoneyWhole(value),
+  number: (value) => fmtNumber(value),
+  pct: (value) => fmtPct(value, 2),
+  decimal: (value) => fmtNumber(value, 2),
+  months: (value) => monthsText(value),
+};
+
+function ladderTable(calc, spec) {
+  if (!spec) return '';
+  const read = (data, key) => key.split('.').reduce((value, part) => (value == null ? value : value[part]), data);
+  const rows = spec.values
+    .map((value) => {
+      const data = calc.compute({ ...spec.base, [spec.param]: value });
+      const cells = spec.columns
+        .map((column) => `<td>${CELL[column.fmt || 'money'](read(data, column.key))}</td>`)
+        .join('');
+      return `<tr><th scope="row">${esc(spec.label(value))}</th>${cells}</tr>`;
+    })
+    .join('');
+  return `<h2>${esc(spec.h)}</h2>
+    <div class="table-scroll">
+      <table>
+        <caption>${esc(spec.caption)}</caption>
+        <thead><tr><th scope="col">${esc(spec.axis)}</th>${spec.columns
+    .map((column) => `<th scope="col">${esc(column.label)}</th>`)
+    .join('')}</tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <p class="table-note">${spec.note}</p>`;
+}
+
+/* Further worked examples: the same tool on a different set of numbers, with the
+   inputs printed beside the answer so the example can be checked by hand. */
+function examplesBlock(calc, examples) {
+  if (!examples || examples.length === 0) return '';
+  const blocks = examples
+    .map((example) => {
+      const data = calc.compute(example.inputs);
+      const inputs = calc.fields
+        .filter((field) => field.id in example.inputs)
+        .map((field) => `        <dt>${esc(field.label)}</dt><dd>${formatValue(field, example.inputs[field.id])}</dd>`)
+        .join('\n');
+      return `    <div class="example">
+      <h3>${esc(example.label)}</h3>
+      <p>${example.text(example.inputs, data)}</p>
+      <dl>
+${inputs}
+      </dl>
+    </div>`;
+    })
+    .join('\n');
+  return `<h2>More worked examples</h2>
+${blocks}`;
+}
+
+/* The situations the tool is for, so a first-time visitor can recognise their
+   own question instead of working out which box to type in. */
+function useCasesBlock(useCases, calc, inputs) {
+  if (!useCases || useCases.length === 0) return '';
+  const data = calc.compute(inputs);
+  return `<h2>When people use this calculator</h2>
+${useCases
+  .map(
+    (useCase) => `    <h3>${esc(useCase.h)}</h3>
+    <p>${typeof useCase.p === 'function' ? useCase.p(inputs, data) : useCase.p}</p>`
+  )
+  .join('\n')}`;
+}
+
+/* Tables inside guides and case studies: the numbers are computed by the same
+   calculator code the site runs, so a table cannot drift from its calculator. */
+function dataTable(spec) {
+  const resolved = typeof spec === 'function' ? spec() : spec;
+  const head = resolved.head.map((cell) => `<th scope="col">${esc(cell)}</th>`).join('');
+  // A cell that is already a row header is emitted as written, so a table can
+  // label its rows as well as its columns.
+  const body = resolved.rows
+    .map((row) => `<tr>${row.map((cell) => (/^<th\b/.test(cell) ? cell : `<td>${cell}</td>`)).join('')}</tr>`)
+    .join('');
+  return `<div class="table-scroll">
+      <table>
+        <caption>${esc(resolved.caption)}</caption>
+        <thead><tr>${head}</tr></thead>
+        <tbody>${body}</tbody>
+      </table>
+    </div>
+    <p class="table-note">${resolved.note}</p>`;
+}
+
+function articleTable(spec) {
+  const resolved = typeof spec === 'function' ? spec() : spec;
+  return `    <h2>${esc(resolved.h)}</h2>
+    ${dataTable(resolved)}`;
+}
+
 /* A second link list for pages that belong to a family: the loan page points
    down at the calculators that borrow its maths. */
 function alsoSeeBlock(block) {
@@ -466,6 +590,14 @@ ${exampleInputs}
     ${content.monthly ? monthlyTable(calc, content.example.inputs) : ''}
 
     ${SENSITIVITY_SLUGS.includes(slug) ? rateSensitivity(slug, calc, defaultValues(fields)) : ''}
+
+    ${readingBlock(content.reading, calc, content.example.inputs)}
+
+    ${ladderTable(calc, content.ladder ? { ...content.ladder, base: content.ladder.base || defaultValues(fields) } : null)}
+
+    ${examplesBlock(calc, content.examples)}
+
+    ${useCasesBlock(content.useCases, calc, content.example.inputs)}
 
     <h2>Questions people ask</h2>
 ${faqBlock(content.faq)}
@@ -669,6 +801,15 @@ ${sections}
     <p>${ARTICLES.length} guides cover the arithmetic behind these tools, from how an amortization schedule works to why a longer loan costs more than it looks.</p>
     <ul>
       <li><a href="/articles/">All ${ARTICLES.length} guides</a></li>
+      <li><a href="/case-studies/">Case studies with every number shown</a></li>
+    </ul>
+  </section>
+
+  <section class="related" aria-labelledby="tables-heading">
+    <h2 id="tables-heading">Reference tables</h2>
+    <p>Payments at every rate and term in one grid, so a figure can be read off rather than typed in.</p>
+    <ul>
+${REFERENCE_PAGES.map((page) => `      <li><a href="/${page.slug}">${esc(page.h1)}</a></li>`).join('\n')}
     </ul>
   </section>
 
@@ -1002,9 +1143,14 @@ ${section.p.map((paragraph) => `    <p>${paragraph}</p>`).join('\n')}`;
   // follow it, so it never lands next to the conclusion.
   const adAfter = article.sections.length >= 5 ? 3 : 2;
   const hasAd = article.sections.length > adAfter + 1;
+  // A guide that makes a numeric claim carries the table behind it, computed by
+  // the same calculator code the site runs, placed with the ad so it stays
+  // mid-article and never closes the page.
+  const tableSpec = ARTICLE_TABLES[article.slug];
   const sections = [
     ...article.sections.slice(0, adAfter).map(renderSection),
     ...(hasAd ? [adSlot()] : []),
+    ...(tableSpec ? [articleTable(tableSpec)] : []),
     ...article.sections.slice(adAfter).map(renderSection),
   ]
     .filter(Boolean)
@@ -1150,6 +1296,214 @@ ${QUESTION_PAGES.map((question) => `      <li><a href="/${question.slug}.html">$
   });
 }
 
+/* --------------------------------------------------------- reference tables */
+
+/* Payment tables: the same monthly payment at every rate and term a borrower
+   is likely to be quoted, computed here so the figures are this site's own. */
+function referencePage(page) {
+  const intro = page.intro.map((paragraph) => `    <p>${paragraph}</p>`).join('\n');
+  const tables = page.tables
+    .map((table) => `  <section class="ref-table" aria-labelledby="${table.h.toLowerCase().replace(/[^a-z]+/g, '-')}">
+    <h2 id="${table.h.toLowerCase().replace(/[^a-z]+/g, '-')}">${esc(table.h)}</h2>
+    ${dataTable(table)}
+  </section>`)
+    .join('\n\n');
+  const notes = page.how
+    .map((section) => `    <h2>${esc(section.h)}</h2>\n${section.p.map((p) => `    <p>${p}</p>`).join('\n')}`)
+    .join('\n\n');
+  const links = page.calculators
+    .map((slug) => `      <li><a href="/${slug}">${esc(CONTENT[slug].h1)}</a></li>`)
+    .join('\n');
+
+  const body = `<div class="page-head">
+    <p class="eyebrow">Reference table</p>
+    <h1>${esc(page.h1)}</h1>
+    <p class="lede">${esc(page.summary)}</p>
+    <p class="article-meta">Computed ${esc(page.updated)} &middot; ${esc(page.method)}</p>
+  </div>
+
+  <section class="prose">
+${intro}
+  </section>
+
+${tables}
+
+  <section class="prose">
+${notes}
+  </section>
+
+  <section class="related" aria-labelledby="ref-calc-heading">
+    <h2 id="ref-calc-heading">Work your own numbers</h2>
+    <ul>
+${links}
+    </ul>
+  </section>
+
+${disclaimer}`;
+
+  const jsonld = ld([
+    webPageLd('WebPage', { name: page.h1, description: page.description, path: `/${page.slug}` }),
+    breadcrumbLd([
+      { name: 'Home', path: '/' },
+      { name: 'All calculators', path: '/calculators' },
+      { name: page.h1, path: `/${page.slug}` },
+    ]),
+  ]);
+
+  return layout({
+    title: page.title,
+    description: page.description,
+    path: `/${page.slug}.html`,
+    body,
+    active: 'calculators',
+    jsonld,
+  });
+}
+
+/* ------------------------------------------------------------ case studies */
+
+/* A case study is a worked situation, not a definition: a decision, the numbers
+   behind it, and what the arithmetic says afterwards. */
+function caseStudyPage(study) {
+  const sections = study.sections
+    .map(
+      (section) => `    <h2>${esc(section.h)}</h2>
+${section.p
+        .map((paragraph) => `    <p>${typeof paragraph === 'function' ? paragraph() : paragraph}</p>`)
+        .join('\n')}${section.table ? `\n    ${dataTable(section.table)}` : ''}`
+    )
+    .join('\n\n');
+
+  const lessons = study.lessons
+    .map((lesson) => `      <li>${lesson}</li>`)
+    .join('\n');
+
+  const calculators = study.calculators
+    .map((slug) => `      <li><a href="/${slug}">${esc(CONTENT[slug].h1)}</a></li>`)
+    .join('\n');
+
+  const others = CASE_STUDIES.filter((other) => other.slug !== study.slug)
+    .map((other) => `      <li><a href="/case-studies/${other.slug}">${esc(other.title)}</a></li>`)
+    .join('\n');
+
+  const body = `<div class="page-head">
+    <p class="eyebrow">Case study</p>
+    <h1>${esc(study.h1)}</h1>
+    <p class="lede">${esc(study.standfirst)}</p>
+    <p class="article-meta">Published ${dateText(study.date)} &middot; Updated ${dateText(SITE.updated)} &middot; Every figure computed by the calculators on this site</p>
+  </div>
+
+  <article class="prose">
+${sections}
+
+    <h2>What the case shows</h2>
+    <ul>
+${lessons}
+    </ul>
+
+    <div class="related" aria-labelledby="case-calc-heading">
+      <h2 id="case-calc-heading">Run the same numbers</h2>
+      <ul>
+${calculators}
+      </ul>
+    </div>
+
+    <div class="related" aria-labelledby="case-more-heading">
+      <h2 id="case-more-heading">Other case studies</h2>
+      <ul>
+${others}
+      </ul>
+    </div>
+  </article>
+
+${disclaimer}`;
+
+  const jsonld = ld([
+    {
+      '@type': 'Article',
+      headline: study.h1,
+      description: study.description,
+      datePublished: study.date,
+      dateModified: SITE.updated,
+      inLanguage: 'en',
+      image: absolute('/assets/og-image.png'),
+      author: { '@id': ORG_ID },
+      publisher: { '@id': ORG_ID },
+      isPartOf: { '@id': SITE_ID },
+      mainEntityOfPage: absolute(`/case-studies/${study.slug}`),
+    },
+    breadcrumbLd([
+      { name: 'Home', path: '/' },
+      { name: 'Case studies', path: '/case-studies/' },
+      { name: study.h1, path: `/case-studies/${study.slug}` },
+    ]),
+  ]);
+
+  return layout({
+    title: study.title,
+    description: study.description,
+    path: `/case-studies/${study.slug}.html`,
+    body,
+    active: 'case-studies',
+    jsonld,
+    ogType: 'article',
+    articleMeta: `
+<meta property="article:published_time" content="${study.date}">
+<meta property="article:modified_time" content="${SITE.updated}">`,
+  });
+}
+
+function caseStudiesIndexPage() {
+  const items = CASE_STUDIES.map(
+    (study) => `      <li class="article-card">
+        <div class="calc-card-top">
+          <span class="pill">Case study</span>
+        </div>
+        <h2><a href="/case-studies/${study.slug}">${esc(study.title)}</a></h2>
+        <p>${esc(study.standfirst)}</p>
+        <p class="article-meta">${dateText(study.date)} &middot; ${study.calculators
+      .map((slug) => CONTENT[slug].h1.replace(' calculator', ''))
+      .join(', ')}</p>
+        <a class="article-card-cta" href="/case-studies/${study.slug}">Read the case study</a>
+      </li>`
+  ).join('\n');
+
+  const body = `<div class="page-head">
+    <p class="eyebrow">Case studies</p>
+    <h1>Worked cases, with every number shown</h1>
+    <p class="lede">${esc(CASE_STUDY_INTRO.summary)}</p>
+  </div>
+
+  <section class="prose">
+${CASE_STUDY_INTRO.paragraphs.map((paragraph) => `    <p>${paragraph}</p>`).join('\n')}
+  </section>
+
+  <ul class="article-list">
+${items}
+  </ul>`;
+
+  const jsonld = ld([
+    webPageLd('CollectionPage', {
+      name: 'Case studies: worked money decisions',
+      description: CASE_STUDY_INTRO.description,
+      path: '/case-studies/',
+    }),
+    breadcrumbLd([
+      { name: 'Home', path: '/' },
+      { name: 'Case studies', path: '/case-studies/' },
+    ]),
+  ]);
+
+  return layout({
+    title: CASE_STUDY_INTRO.title,
+    description: CASE_STUDY_INTRO.description,
+    path: '/case-studies/',
+    body,
+    active: 'case-studies',
+    jsonld,
+  });
+}
+
 /* ------------------------------------------------------------------ output */
 
 const files = [];
@@ -1183,6 +1537,9 @@ write('terms.html', staticPage(TERMS, '/terms.html', ''));
 write('404.html', notFoundPage());
 write('articles/index.html', articlesIndexPage());
 ARTICLES.forEach((article) => write(`articles/${article.slug}.html`, articlePage(article)));
+write('case-studies/index.html', caseStudiesIndexPage());
+CASE_STUDIES.forEach((study) => write(`case-studies/${study.slug}.html`, caseStudyPage(study)));
+REFERENCE_PAGES.forEach((page) => write(`${page.slug}.html`, referencePage(page)));
 QUESTION_PAGES.forEach((question) => write(`${question.slug}.html`, questionPage(question)));
 
 const urls = [
@@ -1192,6 +1549,9 @@ const urls = [
   '/calculators.html',
   '/articles/',
   ...ARTICLES.map((article) => `/articles/${article.slug}.html`),
+  '/case-studies/',
+  ...CASE_STUDIES.map((study) => `/case-studies/${study.slug}.html`),
+  ...REFERENCE_PAGES.map((page) => `/${page.slug}.html`),
   ...QUESTION_PAGES.map((question) => `/${question.slug}.html`),
   '/about.html',
   '/editorial-policy.html',
