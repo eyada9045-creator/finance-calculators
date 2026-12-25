@@ -1,6 +1,14 @@
 /* Article content, part 5: loan terms, biweekly payments, rate gaps,
    savings rate, compounding frequency and unit price. */
 
+import { earlyPayoff } from '../assets/core.js';
+import { fmtMoney, fmtNumber } from '../assets/format.js';
+
+/* The biweekly figures on the page come from the same maths the calculator
+   uses: one twelfth of the payment added to every monthly payment. */
+const BIWEEKLY = earlyPayoff({ principal: 250000, annualRate: 6.5, years: 30, extraMonthly: 1580.17 / 12 });
+const BIWEEKLY_CAR = earlyPayoff({ principal: 20000, annualRate: 6.5, years: 5, extraMonthly: 391.32 / 12 });
+
 export const articlesE = [
   {
     slug: 'what-a-longer-loan-term-costs',
@@ -100,15 +108,22 @@ export const articlesE = [
       {
         h: 'On a $250,000 mortgage',
         p: [
-          'At 6.5% over 30 years the monthly payment is $1,580.17 and the total interest is $318,861.22. Paying the biweekly equivalent, which is the same payment plus one twelfth of it each month, clears the loan in about 24 years and 2 months.',
-          'The interest in that case is about $246,148, a saving of roughly $72,714, and the loan ends nearly six years early. Those are the numbers the advertisements are quoting, and they are correct.',
+          `At 6.5% over 30 years the monthly payment is $1,580.17 and the total interest is $318,861.22. Paying the biweekly equivalent, which is the same payment plus one twelfth of it each month, clears the loan in ${fmtNumber(BIWEEKLY.monthsWithExtra)} months, which is ${Math.floor(BIWEEKLY.monthsWithExtra / 12)} years and ${BIWEEKLY.monthsWithExtra % 12} months.`,
+          `The interest in that case is ${fmtMoney(BIWEEKLY.interestWithExtra)}, a saving of ${fmtMoney(BIWEEKLY.interestSaved)}, and the loan ends ${Math.floor(BIWEEKLY.monthsSaved / 12)} years and ${BIWEEKLY.monthsSaved % 12} months early. Those are the numbers the advertisements are quoting, and they are correct.`,
         ],
       },
       {
         h: 'On a car loan, the saving is small',
         p: [
-          'The same method on a $20,000 car loan at 6.5% over five years: the payment is $391.32 and the interest is $3,479.38. With the extra twelfth each month the loan ends in about 55 months and the interest falls to about $3,159.',
-          'That is a saving of roughly $321 and five months. Real, but modest, because the balance is small and the term is short. A biweekly plan is a mortgage tool, not a car loan tool.',
+          `The same method on a $20,000 car loan at 6.5% over five years: the payment is $391.32 and the interest is $3,479.38. With the extra twelfth each month the loan ends in ${fmtNumber(BIWEEKLY_CAR.monthsWithExtra)} months and the interest falls to ${fmtMoney(BIWEEKLY_CAR.interestWithExtra)}.`,
+          `That is a saving of ${fmtMoney(BIWEEKLY_CAR.interestSaved)} and ${BIWEEKLY_CAR.monthsSaved} months. Real, but modest, because the balance is small and the term is short. A biweekly plan is a mortgage tool, not a car loan tool.`,
+        ],
+      },
+      {
+        h: 'What the paid version costs against the free one',
+        p: [
+          `A lender or a third-party service may charge a setup fee, a per-payment charge, or both, to run a biweekly schedule. Compare that fee with the ${fmtMoney(BIWEEKLY.interestSaved)} of interest it is meant to save: on this mortgage a $400 setup fee still leaves the plan worth doing, while a $75 charge every year for 30 years would cost more than the interest it saves.`,
+          'The free version is one twelfth of the payment added to each monthly payment, which needs no plan, no fee and no lender permission beyond what the mortgage already allows. If the only thing the paid plan adds is that the payment happens without you thinking about it, a standing order to your own account does the same job at no cost.',
         ],
       },
       {

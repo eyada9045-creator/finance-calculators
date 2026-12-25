@@ -1,5 +1,14 @@
 /* Article content, part 2: mortgages, debt priorities, credit cards, APR. */
 
+import { compoundInterest, simpleInterest } from '../assets/core.js';
+import { fmtMoney } from '../assets/format.js';
+
+/* The crossover figures come from the same maths the calculators use: a year of
+   interest on the same $5,000, on each side of the comparison. */
+const CARD_YEAR = simpleInterest({ principal: 5000, annualRate: 22.9, years: 1 }).interest;
+const SAVINGS_GROSS = compoundInterest({ initial: 5000, monthlyContribution: 0, annualRate: 4, years: 1, periodsPerYear: 12 }).interest;
+const SAVINGS_NET = SAVINGS_GROSS * 0.8;
+
 export const articlesB = [
   {
     slug: 'what-a-mortgage-payment-is-made-of',
@@ -96,6 +105,13 @@ export const articlesB = [
         p: [
           'An emergency fund comes before both. If a car repair or a lost job goes on a credit card at 22.9%, the debt you were avoiding costs more than the loan interest you were saving. Three to six months of essential expenses in an accessible account is the usual target, and it is not an investment.',
           'An employer pension match also comes first, because it is an immediate return that no loan prepayment can match. If your employer adds 50% of what you contribute, a 50% return in year one beats 6.5% every year until the loan is gone.',
+        ],
+      },
+      {
+        h: 'Where the crossover sits, in numbers',
+        p: [
+          `Take $5,000 and one year. Left on a card at 22.9% it costs ${fmtMoney(CARD_YEAR)} in interest. In a savings account at 4% it earns ${fmtMoney(SAVINGS_GROSS)}, and ${fmtMoney(SAVINGS_NET)} after 20% tax on the interest. The gap is ${fmtMoney(CARD_YEAR - SAVINGS_NET)} in the card's favour, which is why high-rate debt is paid before anything is saved beyond a buffer.`,
+          'The crossover is the debt rate at which the two sides meet. Savings interest is usually taxed as it is earned, so a 4% account at a 20% tax rate is worth 3.2% in the comparison. A 3% mortgage is therefore cheaper than the after-tax savings rate, and prepaying it loses by a small margin; a 6.5% loan beats it comfortably, and a 22.9% card beats it by a distance.',
         ],
       },
       {
