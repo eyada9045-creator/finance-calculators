@@ -99,6 +99,67 @@ export const ABOUT = {
   ],
 };
 
+export const EDITORIAL = {
+  ldType: 'WebPage',
+  title: 'Editorial Policy: How These Numbers Are Made',
+  description:
+    'Who writes this site, how every figure is produced and checked, which sources the guides rest on, how often pages are reviewed, and how to report an error.',
+  h1: 'Editorial policy',
+  updated: '25 December 2026',
+  sections: [
+    {
+      h: 'Who writes this site',
+      p: [
+        'The site is written and maintained by its editors: the people who build the calculators, write the guides and run the tests. It is published under the site name rather than an individual byline, and the contact address reaches the person responsible for the page you are reading.',
+        'There is no sponsored content, no paid placement and no guest posts. Nothing on the site is written by an advertiser or on behalf of one, and no advertiser has ever seen a page before it was published.',
+      ],
+    },
+    {
+      h: 'How every figure is produced',
+      p: [
+        'No number on this site is typed by hand. Each calculator runs one function in a single JavaScript file, and the worked example on the page, the tables and the answers in the guides are produced by calling that same function at the moment the page is built. If the arithmetic changes, every page that quotes it changes with it.',
+        'That is also why the pages print their formula. The formula on the page is the formula in the code, so a reader can check the arithmetic rather than trusting a result.',
+      ],
+    },
+    {
+      h: 'How the numbers are checked',
+      p: [
+        'Every build runs three independent checks. The first recomputes the calculator maths a second way, by a month-by-month simulation rather than the closed-form formula, and compares the two: 5,821 comparisons at the last build, and a single disagreement fails the deploy.',
+        'The second is a set of unit tests over the calculation functions, including the edge cases: zero rates, zero terms, a payment smaller than the interest, and inputs that have no valid answer at all.',
+        'The third walks every generated page and checks its structure, its metadata, its links and its visible text, including that no page prints a broken value or a stray placeholder: 13,395 checks across 94 pages at the last build.',
+      ],
+    },
+    {
+      h: 'Where the non-arithmetic claims come from',
+      p: [
+        'Where a guide makes a claim that is not arithmetic, such as how a lender treats a payment or what a regulator requires, it rests on a published source and links to it at the foot of the page. The sources used are the Consumer Financial Protection Bureau for mortgages, loans, cards and emergency funds, Investor.gov for compounding, the Bank of England for inflation and GOV.UK for VAT.',
+        'Every source link is opened and checked when it is added. If a source moves or is withdrawn, the guide is corrected rather than left pointing at a dead reference.',
+      ],
+    },
+    {
+      h: 'How often pages are reviewed',
+      p: [
+        'Every guide carries its publication date, the date it was last updated, and a line saying when its figures were last checked against the calculators. A change to the arithmetic, a corrected source or a rewritten section moves that date.',
+        'The calculators themselves are re-verified on every deploy, which happens whenever anything on the site changes. A calculator page cannot drift from its tests, because the deploy fails if it does.',
+      ],
+    },
+    {
+      h: 'What this site is not',
+      p: [
+        'It is not financial advice, and it is not a licensed adviser. It does not recommend a product, a lender or an investment. It does arithmetic on the numbers you give it, states the convention it used, and shows the working.',
+        'It also cannot see your circumstances: your income stability, your other debts, your tax position or your country. Those belong in the decision, and the pages say where they matter.',
+      ],
+    },
+    {
+      h: 'Reporting an error',
+      p: [
+        'If a number is wrong, send the calculator name, the exact inputs, the result the page gave and the result you expected with your working, to the address on the contact page. Arithmetic errors are treated as urgent and fixed ahead of anything else.',
+        'Corrections are made to the page itself, not in a footnote, and the updated date changes so the correction is visible.',
+      ],
+    },
+  ],
+};
+
 export const CONTACT = {
   ldType: 'ContactPage',
   title: 'Contact',

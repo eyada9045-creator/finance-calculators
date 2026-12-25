@@ -12,7 +12,7 @@ import { contentLoans } from './content-a.mjs';
 import { contentInvesting } from './content-b.mjs';
 import { contentBorrowing } from './content-c.mjs';
 import { contentLanding } from './content-d.mjs';
-import { ABOUT, CONTACT, HOME, NOT_FOUND, PRIVACY, SITE, TERMS } from './site.mjs';
+import { ABOUT, CONTACT, EDITORIAL, HOME, NOT_FOUND, PRIVACY, SITE, TERMS } from './site.mjs';
 import { ARTICLES, ARTICLES_BY_SLUG, articlesForCalculator, checkArticles, readingMinutes } from './articles.mjs';
 import { CARD_META } from './cards.mjs';
 import { QUESTIONS } from './questions.mjs';
@@ -217,6 +217,7 @@ ${body}
     <nav class="footer-links" aria-label="Footer">
       <a href="/articles/">Guides</a>
       <a href="/about.html">About</a>
+      <a href="/editorial-policy.html">Editorial policy</a>
       <a href="/contact.html">Contact</a>
       <a href="/privacy.html">Privacy</a>
       <a href="/terms.html">Terms</a>
@@ -345,6 +346,45 @@ function monthlyTable(calc, inputs) {
     <p class="table-note">Interest is charged on the balance at the start of each month, and the final payment is adjusted so the balance reaches exactly zero. This table is the schedule for the worked example; the calculator above recomputes the payment and the totals for any numbers you enter.</p>`;
 }
 
+/* Original data: what the same loan costs at rates either side of the one on
+   the page. Computed from this site's own maths at build time, so it cannot
+   drift from the calculator above it. */
+const SENSITIVITY_SLUGS = [
+  'loan-payment',
+  'mortgage-payment',
+  'amortization-schedule',
+  'car-loan-calculator',
+  'boat-loan-calculator',
+  'rv-loan-calculator',
+  'motorcycle-loan-calculator',
+];
+
+function rateSensitivity(slug, calc, baseInputs) {
+  const base = calc.compute(baseInputs);
+  const baseRate = Number(baseInputs.annualRate);
+  const rates = [-1.5, -1, -0.5, 0, 0.5, 1, 1.5]
+    .map((delta) => Math.round((baseRate + delta) * 100) / 100)
+    .filter((rate) => rate >= 0);
+  const rows = rates.map((rate) => {
+    const out = calc.compute({ ...baseInputs, annualRate: rate });
+    const payment = out.payment;
+    const interest = out.totalInterest;
+    const diff = payment - base.payment;
+    return `<tr><td>${rate.toFixed(2)}%${rate === baseRate ? ' (this page)' : ''}</td><td>${fmtMoney(
+      payment
+    )}</td><td>${fmtMoney(interest)}</td><td>${diff === 0 ? 'no change' : (diff > 0 ? '+' : '-') + fmtMoney(Math.abs(diff))}</td></tr>`;
+  }).join('');
+  return `<h2>What the same loan costs at other rates</h2>
+    <div class="table-scroll">
+      <table>
+        <caption>Payment and total interest on the numbers above, at rates either side of ${baseRate.toFixed(2)}%</caption>
+        <thead><tr><th scope="col">Rate</th><th scope="col">Monthly payment</th><th scope="col">Total interest</th><th scope="col">Change in payment</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <p class="table-note">Every figure here is computed by this site's own calculator code when the page is built, using the loan amount and term shown above and only the rate changed. It is the table to read before fixing a rate: half a point is worth the figure in the last column every month for the whole term.</p>`;
+}
+
 /* A second link list for pages that belong to a family: the loan page points
    down at the calculators that borrow its maths. */
 function alsoSeeBlock(block) {
@@ -423,6 +463,8 @@ ${exampleInputs}
     </div>
 
     ${content.monthly ? monthlyTable(calc, content.example.inputs) : ''}
+
+    ${SENSITIVITY_SLUGS.includes(slug) ? rateSensitivity(slug, calc, defaultValues(fields)) : ''}
 
     <h2>Questions people ask</h2>
 ${faqBlock(content.faq)}
@@ -1133,6 +1175,7 @@ ORDER.forEach((slug) => write(`${slug}.html`, calculatorPage(slug)));
 LANDING.forEach((slug) => write(`${slug}.html`, calculatorPage(slug)));
 write('calculators.html', calculatorsIndexPage());
 write('about.html', staticPage(ABOUT, '/about.html', 'about'));
+write('editorial-policy.html', staticPage(EDITORIAL, '/editorial-policy.html', 'about'));
 write('contact.html', staticPage(CONTACT, '/contact.html', 'contact'));
 write('privacy.html', staticPage(PRIVACY, '/privacy.html', ''));
 write('terms.html', staticPage(TERMS, '/terms.html', ''));
@@ -1150,6 +1193,7 @@ const urls = [
   ...ARTICLES.map((article) => `/articles/${article.slug}.html`),
   ...QUESTION_PAGES.map((question) => `/${question.slug}.html`),
   '/about.html',
+  '/editorial-policy.html',
   '/contact.html',
   '/privacy.html',
   '/terms.html',
