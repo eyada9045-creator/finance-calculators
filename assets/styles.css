@@ -699,6 +699,30 @@ main {
 }
 
 .result-note,
+/* Tables inside the reading column wrap their cells, so a six-column table
+   fits a laptop reading width instead of scrolling off the edge. */
+.prose table {
+  font-size: 13px;
+}
+
+.prose th,
+.prose td {
+  white-space: normal;
+  padding: var(--space-2);
+}
+
+/* Reference tables sit outside the reading column so a wide grid can use the
+   full width, and carry their own spacing because the prose rules do not reach
+   them. */
+.ref-table {
+  margin-top: var(--space-7);
+}
+
+.ref-table h2 {
+  font-size: 22px;
+  margin: 0 0 var(--space-3);
+}
+
 .table-note {
   font-size: 13px;
   color: var(--muted);

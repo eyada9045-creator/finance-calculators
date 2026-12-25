@@ -1338,7 +1338,7 @@ ${table(
         html: `<p>The 15-year loan wins on interest by a wide margin, because the balance is cleared in half the time and each payment carries far more principal. The 30-year loan wins on flexibility, because the payment is smaller and the money not spent on the mortgage can go somewhere else.</p>
 ${table(
           '$250,000 at 6.5%, side by side',
-          ['', '15 years', '30 years'],
+          ['Measure', '15 years', '30 years'],
           [
             ['Monthly payment', m(fifteen.payment), m(thirty.payment)],
             ['Total interest', m(fifteen.totalInterest), m(thirty.totalInterest)],
@@ -1647,7 +1647,7 @@ ${table(
         html: `<p>The extra $100 goes straight to principal, so it removes interest from every month that follows. On a long mortgage the effect compounds: the balance falls faster, the interest charged each month falls with it, and more of the required payment goes to principal as well.</p>
 ${table(
           'The same mortgage with and without the extra $100',
-          ['', 'Required payment', 'With $100 extra'],
+          ['Measure', 'Required payment', 'With $100 extra'],
           [
             ['Monthly payment', m(out.basePayment), m(out.paymentWithExtra)],
             ['Months to clear', n(out.baseMonths), n(out.monthsWithExtra)],
@@ -1976,12 +1976,12 @@ ${table(
         html: `<p>The break-even point is the month when the money saved equals the money spent to arrange the new loan. Before that point the refinance has cost you money; after it, it has saved you money. If you expect to sell or move before the break-even month, the refinance loses.</p>
 ${table(
           'Refinancing $300,000 over 30 years',
-          ['', 'Current loan at 7%', 'New loan at 6%'],
+          ['Measure', 'Current loan at 7%', 'New loan at 6%'],
           [
             ['Monthly payment', m(old.payment), m(fresh.payment)],
             ['Total interest', m(old.totalInterest), m(fresh.totalInterest)],
-            ['Monthly saving', '', m(monthlySaving)],
-            ['Break-even on $4,500 of costs', '', `${n(months)} months`],
+            ['Monthly saving', 'not on the current loan', m(monthlySaving)],
+            ['Break-even on $4,500 of costs', 'not on the current loan', `${n(months)} months`],
           ]
         )}
 <h2>What goes into the costs</h2>
@@ -2026,12 +2026,12 @@ ${table(
         html: `<p>Retiring earlier means the balance has less time to grow and must last longer. Both effects point the same way, which is why five years changes the arithmetic so much.</p>
 ${table(
           'The same plan, two retirement ages',
-          ['', 'Retire at 60', 'Retire at 65'],
+          ['Measure', 'Retire at 60', 'Retire at 65'],
           [
             ['Years of saving from 40', '20', '25'],
             ['Projected balance', m(atSixty.projected), m(atSixtyFive.projected)],
-            ['Balance divided over 25 years of retirement', m(perYear(atSixty.projected, 25)), ''],
-            ['Balance divided over 20 years of retirement', '', m(perYear(atSixtyFive.projected, 20))],
+            ['Balance divided over 25 years of retirement', m(perYear(atSixty.projected, 25)), 'not at 65'],
+            ['Balance divided over 20 years of retirement', 'not at 60', m(perYear(atSixtyFive.projected, 20))],
           ]
         )}
 <p>The last two rows are a crude comparison, not a plan: they ignore investment returns during retirement and inflation. They make the point that the balance and the number of years it must cover move in opposite directions.</p>

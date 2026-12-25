@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#0E0F0D" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-12-10">
-<meta property="article:modified_time" content="2026-12-19">
+<meta property="article:modified_time" content="2026-12-25">
 <meta property="og:site_name" content="Finance Calculators">
 <meta property="og:title" content="CAGR vs Average Annual Return: Why the Average Lies">
 <meta property="og:description" content="Average annual return and compound annual growth rate are not the same number, and the gap is largest when returns are volatile. Here is the arithmetic.">
@@ -43,7 +43,7 @@
 <script type="module" src="/assets/theme.js"></script>
 <script type="module" src="/assets/app.js"></script>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"CAGR and average annual return: why the average lies","description":"Average annual return and compound annual growth rate are not the same number, and the gap is largest when returns are volatile. Here is the arithmetic.","datePublished":"2026-12-10","dateModified":"2026-12-19","inLanguage":"en","image":"https://finlycalc.us.ci/assets/og-image.png","author":{"@id":"https://finlycalc.us.ci/#organization"},"publisher":{"@id":"https://finlycalc.us.ci/#organization"},"isPartOf":{"@id":"https://finlycalc.us.ci/#website"},"mainEntityOfPage":"https://finlycalc.us.ci/articles/cagr-versus-average-return","about":[{"@type":"WebApplication","name":"CAGR calculator","url":"https://finlycalc.us.ci/cagr"},{"@type":"WebApplication","name":"ROI calculator","url":"https://finlycalc.us.ci/roi"},{"@type":"WebApplication","name":"Compound interest calculator","url":"https://finlycalc.us.ci/compound-interest"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://finlycalc.us.ci/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://finlycalc.us.ci/articles/"},{"@type":"ListItem","position":3,"name":"CAGR and average annual return: why the average lies","item":"https://finlycalc.us.ci/articles/cagr-versus-average-return"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"CAGR and average annual return: why the average lies","description":"Average annual return and compound annual growth rate are not the same number, and the gap is largest when returns are volatile. Here is the arithmetic.","datePublished":"2026-12-10","dateModified":"2026-12-25","inLanguage":"en","image":"https://finlycalc.us.ci/assets/og-image.png","author":{"@id":"https://finlycalc.us.ci/#organization"},"publisher":{"@id":"https://finlycalc.us.ci/#organization"},"isPartOf":{"@id":"https://finlycalc.us.ci/#website"},"mainEntityOfPage":"https://finlycalc.us.ci/articles/cagr-versus-average-return","about":[{"@type":"WebApplication","name":"CAGR calculator","url":"https://finlycalc.us.ci/cagr"},{"@type":"WebApplication","name":"ROI calculator","url":"https://finlycalc.us.ci/roi"},{"@type":"WebApplication","name":"Compound interest calculator","url":"https://finlycalc.us.ci/compound-interest"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://finlycalc.us.ci/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://finlycalc.us.ci/articles/"},{"@type":"ListItem","position":3,"name":"CAGR and average annual return: why the average lies","item":"https://finlycalc.us.ci/articles/cagr-versus-average-return"}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -72,8 +72,8 @@
     <p class="eyebrow">Guide</p>
     <h1>CAGR and average annual return: why the average lies</h1>
     <p class="lede">A fund that falls 50% and then rises 50% has an average annual return of zero and a balance that is down 25%. Only one of those numbers describes your money.</p>
-    <p class="article-meta">Published December 10, 2026 &middot; Updated December 19, 2026 &middot; 4 min read</p>
-    <p class="article-review">Every figure in this guide was checked against the calculators on December 19, 2026.</p>
+    <p class="article-meta">Published December 10, 2026 &middot; Updated December 25, 2026 &middot; 4 min read</p>
+    <p class="article-review">Every figure in this guide was checked against the calculators on December 25, 2026.</p>
   </div>
 
   <article class="prose">
@@ -103,6 +103,16 @@
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
   <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </aside>
+
+    <h2>Three five-year paths from the same $10,000</h2>
+    <div class="table-scroll">
+      <table>
+        <caption>The arithmetic average of the yearly returns against the CAGR, for three sequences</caption>
+        <thead><tr><th scope="col">Path</th><th scope="col">Average of the yearly returns</th><th scope="col">Balance after five years</th><th scope="col">CAGR</th><th scope="col">Profit</th></tr></thead>
+        <tbody><tr><th scope="row">Steady: 7% every year</th><td>7.0%</td><td>$14,025.52</td><td>7.00%</td><td>$4,025.52</td></tr><tr><th scope="row">Volatile: 30, -10, 30, -10, 30</th><td>14.0%</td><td>$17,795.70</td><td>12.22%</td><td>$7,795.70</td></tr><tr><th scope="row">A crash: 40, 20, -50, 20, 20</th><td>10.0%</td><td>$12,096.00</td><td>3.88%</td><td>$2,096.00</td></tr></tbody>
+      </table>
+    </div>
+    <p class="table-note">The second row is the case the average gets wrong: plus and minus the same size is an average of zero and a balance that is up, because the falls are taken on a smaller balance than the rises. The third row shows the same effect at a larger size. Only the CAGR column matches the money.</p>
 
     <h2>Reading a published return</h2>
     <p>When a fund advertises a five-year return, check which number it is. An annualized or compound figure is the one that corresponds to what happened to the money. An arithmetic average of yearly returns is always higher when returns are volatile, which is why it appears in marketing more often than in reporting.</p>
@@ -152,6 +162,7 @@
     <p>&copy; 2026 Finance Calculators. Estimates for planning, not financial advice.</p>
     <nav class="footer-links" aria-label="Footer">
       <a href="/articles/">Guides</a>
+      <a href="/case-studies/">Case studies</a>
       <a href="/about">About</a>
       <a href="/editorial-policy">Editorial policy</a>
       <a href="/contact">Contact</a>

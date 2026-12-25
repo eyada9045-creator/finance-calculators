@@ -163,6 +163,58 @@
     </div>
     <p class="table-note">Every figure here is computed by this site's own calculator code when the page is built, using the loan amount and term shown above and only the rate changed. It is the table to read before fixing a rate: half a point is worth the figure in the last column every month for the whole term.</p>
 
+    <h2>How to read the result</h2>
+    <p>The large figure is the monthly payment: $391.32 on the numbers above. Treat it as a fixed obligation for the whole term. It changes only if the rate is variable, if the term is renegotiated, or if you overpay.</p>
+    <p>The other two figures decide whether the loan is worth taking. Total interest is what the borrowing costs: $3,479.38 here, which is 17.4% of the amount borrowed. Total repaid is the payment multiplied by the number of payments, $23,479.38. A payment that fits a budget can still carry a total that does not.</p>
+    <p>Read the payment as an affordability test and the total as a price test, and answer them separately. If the payment passes and the price fails, the term is usually the thing to change: a shorter term raises the payment and lowers the price, which is the trade the ladder below prices for you.</p>
+
+    <h2>The same loan at different terms</h2>
+    <div class="table-scroll">
+      <table>
+        <caption>Monthly payment, total interest and total repaid on $20,000 at 6.5%, by term</caption>
+        <thead><tr><th scope="col">Term</th><th scope="col">Monthly payment</th><th scope="col">Total interest</th><th scope="col">Total repaid</th></tr></thead>
+        <tbody><tr><th scope="row">2 years</th><td>$890.93</td><td>$1,382.20</td><td>$21,382.20</td></tr><tr><th scope="row">3 years</th><td>$612.98</td><td>$2,067.28</td><td>$22,067.28</td></tr><tr><th scope="row">4 years</th><td>$474.30</td><td>$2,766.35</td><td>$22,766.35</td></tr><tr><th scope="row">5 years</th><td>$391.32</td><td>$3,479.38</td><td>$23,479.38</td></tr><tr><th scope="row">6 years</th><td>$336.20</td><td>$4,206.30</td><td>$24,206.30</td></tr><tr><th scope="row">7 years</th><td>$296.99</td><td>$4,947.05</td><td>$24,947.05</td></tr></tbody>
+      </table>
+    </div>
+    <p class="table-note">Read across one row to see what a term costs, and down a column to see how fast the cost of that term grows. The payment falls by a smaller amount each time the term is extended, while the interest keeps climbing. That gap is the reason the shortest term you can afford is usually the cheapest loan you can get.</p>
+
+    <h2>More worked examples</h2>
+    <div class="example">
+      <h3>A 0% promotion, $5,000 over 24 months</h3>
+      <p>With no interest the formula collapses to the amount divided by the number of payments, so the payment is $208.33 and the total repaid is exactly $5,000.00. A 0% offer is only free if it is repaid inside the promotional window; the same balance at a card rate afterwards is the expensive part.</p>
+      <dl>
+        <dt>Loan amount</dt><dd>$5,000.00</dd>
+        <dt>Annual interest rate</dt><dd>0%</dd>
+        <dt>Loan term</dt><dd>2 years</dd>
+      </dl>
+    </div>
+    <div class="example">
+      <h3>A $12,000 personal loan at 9.5% over three years</h3>
+      <p>A higher rate on a smaller balance: $384.40 a month for 36 months, with $1,838.23 of interest. Personal loans are often priced in this range because they are unsecured, which means the lender has no asset to recover if you stop paying.</p>
+      <dl>
+        <dt>Loan amount</dt><dd>$12,000.00</dd>
+        <dt>Annual interest rate</dt><dd>9.50%</dd>
+        <dt>Loan term</dt><dd>3 years</dd>
+      </dl>
+    </div>
+    <div class="example">
+      <h3>A $35,000 loan at 7.25% over ten years</h3>
+      <p>Stretching to ten years brings the payment down to $410.90, and the interest up to $14,308.44, which is 40.9% of what you borrowed. Long terms are where the interest line stops being a detail.</p>
+      <dl>
+        <dt>Loan amount</dt><dd>$35,000.00</dd>
+        <dt>Annual interest rate</dt><dd>7.25%</dd>
+        <dt>Loan term</dt><dd>10 years</dd>
+      </dl>
+    </div>
+
+    <h2>When people use this calculator</h2>
+    <h3>Checking a quote before you sign</h3>
+    <p>A lender or a dealer quotes a payment and a rate. Enter both here, with the term, and see whether the payment they quoted matches the arithmetic. When it does not, the difference is either a fee folded into the loan, a longer term than you were told, or a payment date that is not quite monthly.</p>
+    <h3>Deciding how long to borrow for</h3>
+    <p>The term is the one input you usually control. Run the shortest term you can afford, then the next one up, and compare the total interest rather than the payment. If the difference in payment is small and the difference in interest is large, the longer term is the expensive way to buy a little breathing room.</p>
+    <h3>Testing an overpayment before you commit to it</h3>
+    <p>Add the planned extra to the payment here to see whether the new figure is comfortable, then open the <a href="/early-loan-payoff">early payoff calculator</a> to see what that extra amount actually saves in months and interest.</p>
+
     <h2>Questions people ask</h2>
 <div class="faq">
   <details>
@@ -236,6 +288,7 @@
     <p>&copy; 2026 Finance Calculators. Estimates for planning, not financial advice.</p>
     <nav class="footer-links" aria-label="Footer">
       <a href="/articles/">Guides</a>
+      <a href="/case-studies/">Case studies</a>
       <a href="/about">About</a>
       <a href="/editorial-policy">Editorial policy</a>
       <a href="/contact">Contact</a>

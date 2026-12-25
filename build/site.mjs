@@ -15,7 +15,7 @@ export const SITE = {
   authorBio:
     'A small site built and maintained by the people who write its calculators, its guides and the tests that check every number against a second calculation.',
   year: 2026,
-  updated: '2026-12-19',
+  updated: '2026-12-25',
   // Search Console verification token. One place to change if it is ever reissued.
   verification: {
     google: 'Ngt52U1uq7Ob7id_no13tJJAy6NHIY1na_IG79wvY_4',
@@ -163,7 +163,7 @@ export const EDITORIAL = {
 
 export const CONTACT = {
   ldType: 'ContactPage',
-  title: 'Contact',
+  title: 'Contact Finance Calculators',
   description:
     'How to reach the person who runs this site, how to report a wrong result, and what this site cannot help with.',
   h1: 'Contact',
@@ -200,7 +200,7 @@ export const CONTACT = {
 
 export const PRIVACY = {
   ldType: 'WebPage',
-  title: 'Privacy Policy',
+  title: 'Privacy Policy: Data, Cookies and Ads',
   description:
     'What this site collects: your calculations stay in your browser, Google Analytics counts page views, and Google AdSense serves the ads you see.',
   h1: 'Privacy policy',
@@ -284,7 +284,7 @@ export const PRIVACY = {
 
 export const TERMS = {
   ldType: 'WebPage',
-  title: 'Terms of Use',
+  title: 'Terms of Use and Disclaimer',
   description:
     'The terms for using this site: estimates only, no financial advice, no warranty, and limits on liability.',
   h1: 'Terms of use',

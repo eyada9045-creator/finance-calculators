@@ -148,6 +148,58 @@
 
     
 
+    <h2>How to read the result</h2>
+    <p>In the add mode the price before tax is $100.00, the tax is $8.25 and the total is $108.25. In the extract mode the total you enter is the gross, and the net and tax are worked out from it.</p>
+    <p>The two directions are not the same calculation. Adding tax multiplies by one plus the rate; extracting tax divides by one plus the rate. Multiplying a gross figure by the rate overstates the tax every time, because the rate was charged on the smaller, pre-tax amount.</p>
+    <p>Read the tax line as the amount that goes to the tax authority, and the net as the amount that belongs to the seller. On a receipt that shows only a total, the split is recoverable by dividing, and the difference between dividing and multiplying is the error most often made in bookkeeping.</p>
+
+    <h2>The same $100 before tax at different rates</h2>
+    <div class="table-scroll">
+      <table>
+        <caption>Tax and total on $100 before tax, by rate</caption>
+        <thead><tr><th scope="col">Rate</th><th scope="col">Tax</th><th scope="col">Total</th></tr></thead>
+        <tbody><tr><th scope="row">0%</th><td>$0.00</td><td>$100.00</td></tr><tr><th scope="row">5%</th><td>$5.00</td><td>$105.00</td></tr><tr><th scope="row">7.25%</th><td>$7.25</td><td>$107.25</td></tr><tr><th scope="row">8.25%</th><td>$8.25</td><td>$108.25</td></tr><tr><th scope="row">10%</th><td>$10.00</td><td>$110.00</td></tr><tr><th scope="row">20%</th><td>$20.00</td><td>$120.00</td></tr></tbody>
+      </table>
+    </div>
+    <p class="table-note">At a rate of zero the total equals the net, which is the check that the mode is set correctly. The 20% row is the standard VAT rate used in the UK and Ireland; the 5% to 10% rows cover most US state and local sales taxes. The rate is the only input that changes, and the tax scales with it exactly.</p>
+
+    <h2>More worked examples</h2>
+    <div class="example">
+      <h3>Extracting 20% VAT from a gross of $1,200</h3>
+      <p>The net is $1,000.00 and the VAT is $200.00, not the $240 that multiplying the gross by 20% would give. A business that claims input tax by multiplying gross totals by the rate claims too much, and the correction arrives later.</p>
+      <dl>
+        <dt>What do you have?</dt><dd>A total that includes tax (extract tax)</dd>
+        <dt>Amount</dt><dd>$1,200.00</dd>
+        <dt>Tax rate</dt><dd>20%</dd>
+      </dl>
+    </div>
+    <div class="example">
+      <h3>Adding 8.25% sales tax to $48.99</h3>
+      <p>The tax is $4.04 and the total is $53.03. Sales tax is charged on the price actually paid, so if a discount applies, apply it first and add the tax to the reduced amount.</p>
+      <dl>
+        <dt>What do you have?</dt><dd>A price before tax (add tax)</dd>
+        <dt>Amount</dt><dd>$48.99</dd>
+        <dt>Tax rate</dt><dd>8.25%</dd>
+      </dl>
+    </div>
+    <div class="example">
+      <h3>Extracting 5% tax from a total of $84</h3>
+      <p>A total of $84 at 5% contains $4.00 of tax on $80.00 of goods. The difference between the two methods here is a few cents, and on a year of receipts it is not.</p>
+      <dl>
+        <dt>What do you have?</dt><dd>A total that includes tax (extract tax)</dd>
+        <dt>Amount</dt><dd>$84.00</dd>
+        <dt>Tax rate</dt><dd>5%</dd>
+      </dl>
+    </div>
+
+    <h2>When people use this calculator</h2>
+    <h3>Pricing something for sale</h3>
+    <p>If you know the price you want to charge before tax, use the add mode to see the total a customer pays. If you know the total the market will bear, use the extract mode to see what is left after the tax is set aside.</p>
+    <h3>Checking a receipt or an invoice</h3>
+    <p>Take the total and the stated rate and extract the tax. If the tax line on the document is higher, it was probably calculated on the total rather than on the net, which is worth querying before the invoice is paid.</p>
+    <h3>Recovering tax on business expenses</h3>
+    <p>Every gross figure in a pile of receipts can be split into net and tax with the extract mode. The net is the cost, the tax is what can be reclaimed, and the two together are what the bank statement shows.</p>
+
     <h2>Questions people ask</h2>
 <div class="faq">
   <details>
@@ -211,6 +263,7 @@
     <p>&copy; 2026 Finance Calculators. Estimates for planning, not financial advice.</p>
     <nav class="footer-links" aria-label="Footer">
       <a href="/articles/">Guides</a>
+      <a href="/case-studies/">Case studies</a>
       <a href="/about">About</a>
       <a href="/editorial-policy">Editorial policy</a>
       <a href="/contact">Contact</a>
