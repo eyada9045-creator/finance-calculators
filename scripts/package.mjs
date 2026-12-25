@@ -32,7 +32,7 @@ for (const file of [...pages, ...extras]) {
   copied += 1;
 }
 
-for (const dir of ['assets', 'articles']) {
+for (const dir of ['assets', 'articles', 'case-studies']) {
   cpSync(join(root, dir), join(dist, dir), {
     recursive: true,
     filter: (source) => !source.endsWith('.DS_Store'),
@@ -51,6 +51,6 @@ function countFiles(dir) {
 }
 
 const total = countFiles(dist);
-console.log(`dist/ built: ${copied} root files plus assets/ and articles/, ${total} files total`);
+console.log(`dist/ built: ${copied} root files plus assets/, articles/ and case-studies/, ${total} files total`);
 if (!pages.length) throw new Error('no html pages found');
 if (total < 40) throw new Error(`only ${total} files in dist, expected the whole site`);
