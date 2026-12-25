@@ -35,8 +35,10 @@ export const articlesA = [
       {
         h: 'When compounding works against you',
         p: [
-          'The same mechanism runs in reverse on debt. A credit card charging 22.9% APR adds interest to the balance every month, and the next month charges interest on the interest as well as on the original spending.',
-          'Take a $5,000 balance at 22.9% and pay $100 a month. That is roughly the minimum payment on that balance, and it clears the debt in 164 months, nearly fourteen years, with $11,307.83 of interest on top of the $5,000 you spent. Pay $150 a month and it clears in 54 months with $3,021.92 of interest. Pay $300 and it clears in 21 months with $1,075.70. The payment tripled, but the interest fell by more than 90%.',
+          'The same mechanism runs in reverse on debt. A card charging 19.9% adds interest to the balance every month, and the next month charges interest on that interest as well as on the original spending. The balance grows faster than the spending that caused it.',
+          'A $2,500 balance at 19.9%, paid at $75 a month, takes 49 months to clear and costs $1,169.48 in interest, almost half the original balance again. Pay $150 and it clears in 20 months for $450.61. Doubling the payment more than halves the interest and cuts the time by more than half, which is compounding running in your favour for once.',
+          'Fees compound the same way, and they are the part people forget to test. $10,000 left at 6% for thirty years becomes $60,225.75; the same money at 5% becomes $44,677.44. One percent a year, charged on a balance that is growing, is worth $15,548.31 at the end, which is more than a quarter of the final balance. A fee quoted as a small percentage is a small percentage of a number that is doing a lot of work.',
+          'The card side of this arithmetic is worked through in the guide on why minimum payments keep you in debt, and the fee side in the guide on savings rate against rate of return. Both are the same formula running on a different balance.',
         ],
       },
       {
@@ -112,11 +114,12 @@ export const articlesA = [
         ],
       },
       {
-        h: "What happens when the rate changes",
+        h: 'What a schedule does not show',
         p: [
-          "A variable-rate loan is recalculated when the rate resets. The lender takes the remaining balance, applies the new rate over the remaining term, and works out a new payment. The schedule does not restart; it continues from where the balance is, which is why a reset in year eight of a thirty-year mortgage moves the payment much more than a reset in year twenty-eight.",
-          "There are two ways a lender can absorb a rate rise. It can raise the payment and keep the term, or keep the payment and extend the term. The first is common on mortgages, the second on some student loans and credit products. If the term is extended, the loan can quietly become longer than the one you signed, and the total interest rises without the payment ever changing.",
-          "This is why the balance at the reset date is the number to watch. A loan that has paid down little principal by the time rates move has little room to absorb a rise, and the new payment is calculated on almost the full original amount. Overpaying early does more than save interest; it reduces the size of the shock if the rate resets later.",
+          'A schedule is the arithmetic of the loan as agreed, not always the arithmetic of the loan as charged. A lender that calculates interest daily rather than monthly produces a slightly different schedule from the same quoted rate, because the interest is applied to a balance that moves between payments.',
+          'Fees are the larger difference. An arrangement fee added to the balance at the start sits there for the whole term and attracts interest like any other borrowing, so a $500 fee on a five-year loan costs more than $500 by the time the loan ends. The same fee paid upfront costs exactly its face value, which is why the fee has to be entered in the amount if it is being financed.',
+          'Escrow is the third. On a mortgage, property tax and insurance are collected monthly and held until the bills fall due, so the payment on the statement is larger than the payment on the schedule, and the difference is not reducing the balance. A schedule that does not separate the two makes the loan look cheaper than it is, and an escrow revaluation makes the payment change without the loan changing at all.',
+          'What happens to a schedule when the rate is variable is a separate question, worked through in the guide on fixed and variable rates.',
         ],
       },
       {
@@ -217,8 +220,8 @@ export const articlesA = [
       {
         h: 'Why the rate misleads on its own',
         p: [
-          'A rate says nothing about fees. A loan at 6.9% with a $500 arrangement fee can be more expensive than a loan at 7.5% with no fee, depending on the amount and the term. On $25,000 over five years, the 7.5% loan costs $30,056.92 in total and the 6.9% loan with the fee costs $30,131.08. The cheaper-looking rate is $74.16 worse.',
-          'The smaller the loan and the shorter the term, the more a fixed fee dominates. On a large mortgage, a 0.1% rate difference outweighs most fees. On a $5,000 personal loan, it usually does not.',
+          'A rate says nothing about fees. A loan at 9.9% with a $450 arrangement fee can cost more than a loan at 10.9% with no fee, even though the rate is a full point lower. On $12,000 over four years, the 10.9% loan costs $14,859.06 in total and the 9.9% loan with the fee costs $15,031.20. The cheaper-looking rate is $172.14 worse.',
+          'The smaller the loan and the shorter the term, the more a fixed fee dominates, because the fee is a larger share of a smaller amount and there are fewer months for the rate advantage to recover it. On a large mortgage a tenth of a point outweighs most fees; on a $5,000 personal loan it rarely does.',
         ],
       },
       {
@@ -236,19 +239,19 @@ export const articlesA = [
         ],
       },
       {
-        h: 'The question of APR',
+        h: 'What the offer document adds to the comparison',
         p: [
-          'An APR is a regulated attempt to do this comparison for you: it folds the fees into a single yearly rate so that two offers can be compared on one number. It is a useful shortcut, and it is the reason lenders have to publish it.',
-          "The gap between an APR and the rate you actually pay is not a trick. It is a regulatory attempt to make a comparison possible across products with different fee structures, and it works best when the two offers are similar in size and term. It works worst when one loan carries a large fee over a short term, which is exactly the case where a fee can dominate a small balance.",
-          'It still assumes you keep the loan for the full term and make every payment on schedule. If you plan to overpay or exit early, the APR understates the cost of the fees, because they are spread across a term you will not complete. Compare the fees separately in that case.',
+          'An APR folds the fees into one yearly rate, and the guide on APR against interest rate covers what it can and cannot tell you. What it cannot do is read the clauses, and two loans with the same total cost can still be very different purchases.',
+          'Check four things on the document before the arithmetic decides anything. Whether there is a prepayment penalty, because it can erase the benefit of overpaying. Whether the rate is fixed or variable, and if variable, what the cap and the reset frequency are. Whether the fee list includes a broker commission or an insurance policy that is a condition of the loan. And whether the interest is calculated daily or monthly, which changes the cost of paying a few days late.',
+          'Then check what happens when something goes wrong. A missed payment policy, a hardship process and a phone line that answers are not in any comparison table, and they matter most in the year you would rather not think about them. Ask what happens if you lose your job, and listen to the answer.',
         ],
       },
       {
-        h: "The terms that never appear in the total",
+        h: 'The same two loans, exited after two years',
         p: [
-          "Two loans can have the same total cost and still be very different products. The differences live in the clauses, and they are worth reading before the arithmetic decides anything.",
-          "A prepayment penalty charges you for repaying early, which can erase the benefit of overpaying. A fixed rate protects you from resets; a variable one does not. A portable mortgage can move with you when you sell; a non-portable one cannot. An offset or redraw facility lets you reduce the interest on the balance while keeping access to your savings, which is worth real money on a large loan.",
-          "Then there is the boring part: how the lender behaves when something goes wrong. A missed payment policy, a hardship process, and a phone line that answers are not in any comparison table, and they matter most in the year you would rather not think about them. Ask what happens if you lose your job, and listen to the answer.",
+          'A comparison on the full term answers a question many borrowers never ask, because most loans are repaid early or the asset is sold. The honest comparison at an exit point is the money paid so far, plus the balance still owing, plus any fee that was paid at the start.',
+          'Take $20,000 over seven years two ways: 6.5% with no fee, and 5.9% with a $400 arrangement fee. Over the full term the second loan is $85 cheaper. Leave both after twenty-four months and the position reverses: the first loan has taken $22,306.43 in payments and a settlement balance, the second $22,488.58 including the fee, so the cheaper-looking loan is $182.15 worse.',
+          'The reason is that a fee is a fixed cost paid once, while a rate advantage accrues month by month. The shorter the time you hold the loan, the less of the advantage you collect and the more of the fee you carry. Any comparison where the fee and the rate pull in opposite directions needs the exit month in it, not just the final total.',
         ],
       },
       {

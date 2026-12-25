@@ -71,7 +71,7 @@ export const articlesD = [
     slug: 'discounts-and-sales-tax',
     title: 'Discount Before or After Tax: What You Actually Pay',
     description:
-      'How stacked discounts work, why 20% then 10% is not 30%, and how to extract sales tax or VAT from a total without overstating it.',
+      'How stacked discounts work, why 20% then 10% is not 30%, how to take tax out of a total, and what a buy-one-get-one offer is really worth.',
     h1: 'Discount before or after tax: what you actually pay',
     standfirst:
       'Two percentages that look simple cause most of the confusion in retail pricing. One stacks multiplicatively, the other applies to a price you cannot see.',
@@ -81,57 +81,58 @@ export const articlesD = [
         h: 'A discount comes off the original price',
         p: [
           'A 25% discount on $120 takes $30 off and leaves $90. That much is easy. The trouble starts when a second discount is applied, because the second one is calculated on the reduced price, not on the original.',
-          'A further 10% off $90 takes $9 off and leaves $81. The total discount is $39, or 32.5% of the original, not the 35% that adding 20 and 15, or 25 and 10, would suggest. The arithmetic is 0.75 × 0.90 = 0.675, which is 32.5% off.',
+          'A further 10% off $90 takes $9 off and leaves $81. The total discount is $39, or 32.5% of the original, not the 35% that adding 25 and 10 would suggest. The arithmetic is 0.75 times 0.90, which is 0.675, so you pay 67.5% of the original price.',
         ],
       },
       {
-        h: 'Why shops stack discounts this way',
+        h: 'Why the second discount is always smaller',
         p: [
-          'Because each discount is a percentage of the current price, which is the only price that exists at the moment it is applied. "Extra 20% off sale prices" means 20% off the already reduced figure, and the marketing is accurate even when the intuition is not.',
-          'The practical rule: convert each discount to the fraction you still pay, then multiply. 20% off means you pay 0.8. 10% off means you pay 0.9. Pay 0.72, so the discount is 28%. Two 50% discounts are not free; they are 75% off.',
+          'Each discount is a percentage of the current price, which is the only price that exists at the moment it is applied. "Extra 20% off sale prices" means 20% off the already reduced figure, and the marketing is accurate even when the intuition is not.',
+          'The practical rule: turn each discount into the fraction you still pay, then multiply. 20% off means you pay 0.8. 10% off means you pay 0.9. Pay 0.72, so the discount is 28%. Two 50% discounts are not free: they are 75% off, because you pay half of a half.',
+          'The rule also explains why a discount and a matching price rise do not cancel. Losing 20% and then gaining 20% leaves you at 0.8 times 1.2, which is 0.96, or 4% down. Percentages of different bases never add.',
         ],
       },
       {
         h: 'Sales tax is charged on the discounted price',
         p: [
           'In most jurisdictions, tax applies to the price actually paid. Work out the discount first, then add the tax. A $120 item at 25% off is $90, and at 8.25% sales tax the total is $97.43, not the $108.25 you would get by taxing the original price.',
-          'This ordering matters for budgeting: the tax is smaller than the discount suggests, because it is charged on a smaller base.',
+          'This ordering matters for budgeting, and it matters more for a business than for a shopper. The tax is smaller than the discount suggests because it is charged on a smaller base, and a till that applies the tax first overcharges the customer by the rate multiplied by the discount.',
         ],
       },
       {
         h: 'Extracting tax from a total is the step people get wrong',
         p: [
           'If a price already includes tax, the tax is not the rate multiplied by the total. The rate was charged on the pre-tax amount, which is smaller than the total. Multiplying the total by the rate overstates the tax every time.',
-          'A total of $108.25 at 8.25% contains $8.25 of tax, not $8.93. The way to get there is to divide: $108.25 ÷ 1.0825 = $100, and $108.25 − $100 = $8.25. The same holds for VAT: a gross of $1,200 at 20% VAT contains $200 of tax and $1,000 of goods.',
+          'A total of $108.25 at 8.25% contains $8.25 of tax, not $8.93. The way to get there is to divide: $108.25 divided by 1.0825 is $100, and the difference is the tax. The same holds for VAT: a gross of $1,200 at 20% contains $200 of tax and $1,000 of goods.',
+          'On one purchase the error is small, which is why it survives. In bookkeeping it is not small: a business that claims input tax by multiplying gross totals by the rate claims too much, and the correction arrives with interest.',
         ],
       },
       {
-        h: 'Where the difference shows up',
+        h: 'Offers that are not percentages',
         p: [
-          'On a single purchase the error is small, which is why it survives. In bookkeeping it is not small: a business that claims input tax by multiplying gross totals by the rate claims too much, and the correction arrives with interest.',
-          'The same mistake appears in reverse when quoting. A business that wants to receive $1,000 net of 20% VAT must charge $1,200, not $1,000 plus 20% of the price it just quoted. The rate always applies to the net figure.',
+          'Half the offers in a shop are not written as a percentage, and they have to be converted before they can be compared. Three for the price of two is 33.3% off, because you pay for two of three. Buy three, get one free is 25% off, because you pay for three of four. Twenty percent extra free is 16.7% off, because the extra is a share of the larger pack.',
+          'A fixed amount off is the easiest to convert and the most often misread. $20 off an $80 item is 25% off; the same $20 off a $200 item is 10%. The dollar figure stays the same and the value halves, which is why the percentage is the fair comparison and the dollar amount is the one that gets advertised.',
+          'Coupons stack on top of a discount, so the order matters again: 20% off then a $10 coupon is not the same as a $10 coupon then 20% off. Whether a coupon reduces the taxable amount depends on the jurisdiction and on whether the shop or the manufacturer is reimbursing it, so the safe reading is that tax is charged on the amount you actually hand over.',
         ],
       },
       {
-        h: "Unit price is the real comparison",
+        h: 'One $200 basket, three offers',
         p: [
-          "A discount tells you what changed. It does not tell you whether the price is good. The comparison that does is price per unit: per kilogram, per litre, per wash, per dose. Shops in many countries have to display it for exactly this reason.",
-          "The arithmetic is simple and routinely ignored. A 1.5 kg pack at $6 is $4 per kg. A 2 kg pack at $7 is $3.50 per kg, cheaper even though the sticker is higher. Three for two on a $4 item is $2.67 each, which beats 30% off at $2.80.",
-          "Watch for the version where the pack shrinks and the price stays. A 500 g pack at $3 becoming a 450 g pack at $3 is an 11% price rise, and it arrives without a new tag. The unit price is the only figure that shows it.",
-          "The unit price is also the honest way to compare a discount with a competitor. A 30% discount on a product that is 20% more expensive per unit than the shop next door is still the more expensive product. Percentages describe the movement, not the level, and the level is what you pay.",
-          "A sale is a good deal only when three things line up: the unit price is lower than the alternatives, you were going to buy the item anyway, and the money you save does not get spent on something else. Two out of three is a purchase, not a saving.",
+          'The same basket, three ways: 20% off with a further 10% at the till, a straight 30% off, or $50 off. The stacked offer takes the price to $144, the 30% offer to $140, and the $50 coupon to $150. At 8.25% tax the totals are $155.88, $151.55 and $162.38.',
+          'The straight 30% wins, and it wins for the reason the first section describes: the second discount in the stacked offer applies to a smaller base. The coupon is the worst of the three despite being the easiest to understand, because $50 is a quarter of $200 and the other two offers are worth more.',
+          'None of this requires a calculator for a single purchase. It matters across a year of them, and it matters most in a business, where the same arithmetic appears on every invoice and every tax return.',
         ],
       },
       {
         h: 'Both directions, in one place',
         p: [
-          'The discount calculator takes an original price and a discount percentage and returns the sale price and the amount saved, which is the first step in any stacking problem.',
-          'The sales tax and VAT calculator works in both directions: add tax to a net price, or extract tax from a gross total. It also states the arithmetic on the page, so the divide-by-one-plus-rate step is visible rather than hidden.',
+          'The discount calculator takes an original price and a discount percentage and returns the sale price and the amount saved, which is the first step in any stacking problem. Run it once per discount, feeding the reduced price into the next step.',
+          'The sales tax and VAT calculator works in both directions: add tax to a net price, or extract tax from a gross total. It states the arithmetic on the page, so the divide-by-one-plus-rate step is visible rather than hidden.',
         ],
       },
     ],
     calculators: ['discount-calculator', 'percentage-calculator', 'sales-tax-vat'],
-    related: ['inflation-and-your-numbers', 'how-to-compare-two-loan-offers'],
+    related: ['unit-price-and-discounts', 'inflation-and-your-numbers'],
   },
 
   {

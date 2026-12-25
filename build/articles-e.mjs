@@ -381,72 +381,73 @@ export const articlesE = [
     slug: 'unit-price-and-discounts',
     title: 'Unit Price vs Discount: Which Saves You More?',
     description:
-      'How to compare packs by price per gram or per litre, what a percentage on a label really means, and why 20% extra free is less than 20% off.',
-    h1: 'Unit price versus discount: which saves you more?',
+      'How to compare packs by price per gram or per litre, what a percentage on a label is worth, and why 20% extra free is less than 20% off.',
+    h1: 'Unit price against the discount on the label',
     standfirst:
-      'A percentage on the label says what the shop did. The price per gram says what you pay.',
+      'A percentage on the label says what the shop did. The price per gram says what you pay, and the two disagree more often than not.',
     date: '2026-12-12',
     sections: [
       {
         h: 'Two packs, one question',
         p: [
           'A 500 gram pack at $12 and a 375 gram pack at $9 sit on the same shelf. The larger one costs more, which is expected, and the smaller one looks like the value option because the number on the label is smaller.',
-          'Divide both by weight and the picture changes. $12 for 500 grams is $2.40 per 100 grams. $9 for 375 grams is $2.40 per 100 grams. They are the same price per gram, and the only decision left is how much you will actually use.',
+          'Divide both by weight and the picture changes. $12 for 500 grams is $2.40 per 100 grams. $9 for 375 grams is also $2.40 per 100 grams. They are the same price per gram, and the only decision left is how much you will actually use.',
         ],
       },
       {
         h: 'The comparison that does find a difference',
         p: [
           'A third pack, 150 grams for $4.50, works out at $3.00 per 100 grams. That is 25% more per gram than the other two, and no label on the shelf says so.',
-          'This is the whole method: divide the price by the size, and compare the results in the same unit. Per 100 grams, per litre, per wash, per sheet. Any unit works as long as both sides of the comparison use it.',
+          'This is the whole method: divide the price by the size, and compare the results in the same unit. Per 100 grams, per litre, per wash, per sheet. Any unit works as long as both sides of the comparison use it, and the smaller the unit the easier the numbers are to compare.',
         ],
       },
       {
         h: 'Percentages that look bigger than they are',
         p: [
           'Twenty percent extra free is not twenty percent off. You pay for 100 units and receive 120, so the price per unit falls to 100 divided by 120, which is 0.8333. That is a discount of 16.7%, not 20%.',
-          'The same asymmetry runs the other way when a pack is shrunk. A 20% cut in the contents at the same price is a 25% price increase per unit, because you are now paying the same money for 80% of the product.',
+          'The same asymmetry runs the other way when a pack shrinks. A 20% cut in the contents at the same price is a 25% price increase per unit, because you are now paying the same money for 80% of the product. The percentage on the pack and the percentage on your cost are never the same number unless nothing changes.',
+        ],
+      },
+      {
+        h: 'Shrinkflation: the pack changes, the price does not',
+        p: [
+          'The quiet version of a price rise is a smaller pack at the same price. A 500 gram pack becoming 450 grams is an 11.1% rise per gram, and it arrives without a new price tag, often with a new design on the front. A litre becoming 900 millilitres is the same 11.1%.',
+          'The arithmetic is the reciprocal of the reduction: divide the old size by the new size and subtract one. 500 divided by 450 is 1.111, so the cost per gram rises by 11.1%. A 25% cut in size is a 33.3% rise in cost, which is why the reductions are usually smaller than that.',
+          'Unit pricing is the only figure that catches it, because it is the only figure on the shelf that is expressed per amount rather than per pack. Where the shelf label does not print one, one division on a phone gives it, and the items bought most often are the ones worth dividing.',
         ],
       },
       {
         h: 'Offers that are the same offer',
         p: [
-          'Three for the price of two is 33.3% off, since you pay for two and take three. Buy three, get one free is 25% off, since you pay for three and take four.',
-          'Those two offers sound similar and are a third apart. Multiply out the fractions before comparing them: paying for two of three is 0.667 of the price, and paying for three of four is 0.75.',
-        ],
-      },
-      {
-        h: 'The order of discounts and tax',
-        p: [
-          'A second discount applies to the reduced price, not the original. Twenty percent off, then a further 10% at the till, leaves you paying 0.8 times 0.9, which is 0.72, so the total discount is 28% and not 30%.',
-          'Tax is charged on the price you actually pay, so a discount reduces the tax as well. Work out the discounted price first and add tax afterwards. Doing it in the other order overstates the tax and understates the saving.',
+          'Three for the price of two is 33.3% off, since you pay for two and take three. Buy three, get one free is 25% off, since you pay for three and take four. Those two offers sound similar and are a third apart.',
+          'Multiply out the fractions before comparing them: paying for two of three is 0.667 of the price, and paying for three of four is 0.75. The first is the better offer, and it is usually the one described in the smaller print.',
+          'The comparison only holds if you would have bought three. An offer that adds two extra units to a purchase you did not plan costs the price of two, which is more than spending nothing, and the saving on the label is a saving against a purchase you were not going to make.',
         ],
       },
       {
         h: 'When a discount costs money',
         p: [
-          'A discount only saves money if you would have bought the item at the higher price. Buying three because the third is free costs the price of two, which is more than spending nothing.',
-          'The same test applies to bulk buying. A larger pack at a lower unit price is a saving only if the extra is used before it spoils, and food waste is a real cost that never appears on a receipt. The unit price answers which pack is cheaper. It does not answer whether to buy either.',
+          'A discount only saves money if you would have bought the item at the higher price. The same test applies to bulk buying: a larger pack at a lower unit price is a saving only if the extra is used before it spoils, and food waste is a real cost that never appears on a receipt.',
+          'The unit price answers which pack is cheaper. It does not answer whether to buy either, and it does not price the storage, the freezer space or the attention needed to use the extra before it turns.',
         ],
       },
       {
         h: 'A three second check',
         p: [
           'Divide the price by the size, and compare per 100 grams or per litre. If two packs come out equal, buy the size you will finish. If one is clearly cheaper per unit, buy that one only if the extra quantity gets used.',
-          'The discount calculator does the arithmetic for a single offer, and the sales tax calculator handles the tax that follows it. Between them they cover the two steps that decide what a purchase actually costs.',
+          'The discount calculator does the arithmetic for a single offer, and the sales tax calculator handles the tax that follows it. The order of discounts and tax is worked through in the guide on discounts and sales tax, because it is a different mistake from the one this page is about.',
         ],
       },
       {
         h: 'Price per unit in the shop and online',
         p: [
-          'Shops in many countries are required to print a unit price on the shelf label, usually in small type beside the price. Online shops often print one too, though not always, and the unit can change between products, from per 100 grams to per kilogram.',
-          'Where the unit price is missing, one division on a phone gives it. That is the whole cost of the check, and it is worth doing on the items bought most often, because a 25% difference on a weekly purchase is a large number over a year.',
+          'Shops in many countries are required to print a unit price on the shelf label, usually in small type beside the price. Online shops often print one too, though not always, and the unit can change between products, from per 100 grams to per kilogram, which makes a direct comparison harder than it looks.',
           'The same comparison works for anything sold in packs: paper by the sheet, coffee by the gram, fuel by the litre, data by the gigabyte. The units differ and the method does not.',
           'One caution: a unit price compares what is in the pack, not what is useful in it. Two packs of the same weight can differ in how much is edible or left in the container, and the cheaper unit price is then the worse buy. Reading the label for what the pack contains, and not only for how much it weighs, is the second half of the check.',
         ],
       },
     ],
-    calculators: ['discount-calculator', 'sales-tax-vat', 'roi'],
-    related: ['savings-rate-versus-return', 'compounding-frequency-explained', 'discounts-and-sales-tax'],
+    calculators: ['discount-calculator', 'sales-tax-vat', 'percentage-calculator'],
+    related: ['discounts-and-sales-tax', 'savings-rate-versus-return'],
   },
 ];
