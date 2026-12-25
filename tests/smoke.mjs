@@ -214,6 +214,19 @@ for (const file of htmlFiles) {
   }
 }
 
+// Consolidation: a merged page must be gone and its old address must redirect
+// to a page that exists, so no link or bookmark lands on a 404.
+const redirects = existsSync(join(root, '_redirects')) ? text('_redirects') : '';
+for (const line of redirects.split('\n')) {
+  const [from, to, code] = line.trim().split(/\s+/);
+  if (!from || !to) continue;
+  ok(code === '301', '_redirects', `${from} is not a permanent redirect`);
+  ok(!htmlFiles.includes(`${from.replace(/^\//, '')}.html`), '_redirects', `${from} still exists as a page`);
+  const target = to.replace(/^\//, '');
+  ok(existsSync(join(root, `${target}.html`)), '_redirects', `${from} redirects to a missing page ${to}`);
+}
+ok(text('scripts/package.mjs').includes("'_redirects'"), 'scripts/package.mjs', '_redirects is not copied into dist');
+
 // The calculators index: one page that lists every tool.
 ok(htmlFiles.includes('calculators.html'), 'site', 'no calculators index page');
 if (htmlFiles.includes('calculators.html')) {

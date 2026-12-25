@@ -772,6 +772,18 @@ ${table(
 <p>Multiply the price by the rate and divide by 100. On an $84.50 purchase at 7%, the tax is ${m(
           salesTax({ amount: 84.5, ratePercent: 7, mode: 'add' }).tax
         )}, and the total is ${m(salesTax({ amount: 84.5, ratePercent: 7, mode: 'add' }).gross)}.</p>
+<h2>The same rate on other amounts</h2>
+${table(
+          'Tax at 8.25% on five amounts',
+          ['Amount', 'Tax', 'Total'],
+          [50, 100, 250, 500, 1000].map((amount) => {
+            const out = salesTax({ amount, ratePercent: 8.25, mode: 'add' });
+            return [m(amount), m(out.tax), m(out.gross)];
+          })
+        )}
+<p>Tax scales with the amount, so doubling the price doubles the tax. Rounding does not scale the same way: a till rounds the tax on the whole sale, not on each item, which is why adding the tax on ten small items by hand can land a cent away from the receipt.</p>
+<h2>When this does not apply</h2>
+<p>Some purchases are exempt and some are taxed at a different rate: groceries, medicine and children's clothing are treated differently in many places, and services differ from goods. An online order may carry no tax where the seller has no presence. The rate on your receipt is the one that applied to that purchase, and this page cannot know it for you.</p>
 <h2>Taking tax out of a total</h2>
 <p>The reverse is the step people get wrong. If a receipt shows $108.25 including 8.25% tax, the tax is not 8.25% of $108.25. Divide the total by 1.0825 to get the pre-tax price, then subtract. On $108.25 the pre-tax amount is ${m(
           salesTax({ amount: 108.25, ratePercent: 8.25, mode: 'extract' }).net
@@ -878,6 +890,20 @@ ${table(
         )}
 <h2>The reverse is not the same number</h2>
 <p>A 20% discount is not undone by a 20% increase. Taking 20% off $100 leaves $80, and adding 20% to $80 gives $96, not $100. To get back to $100 from $80 you need a 25% increase. This matters when comparing a discount with a fee, a tax or a markup.</p>
+<h2>Other percentages on the same prices</h2>
+${table(
+          'What common discounts leave on four prices',
+          ['Price', '10% off', '20% off', '30% off', '50% off'],
+          [40, 80, 120, 250].map((price) => [
+            m(price),
+            m(discount({ price, discountPercent: 10 }).finalPrice),
+            m(discount({ price, discountPercent: 20 }).finalPrice),
+            m(discount({ price, discountPercent: 30 }).finalPrice),
+            m(discount({ price, discountPercent: 50 }).finalPrice),
+          ])
+        )}
+<h2>When this does not apply</h2>
+<p>A percentage off is a saving only on something you were going to buy. It also assumes the original price was real: a "was" price invented for the sale makes the percentage meaningless, and the only check that works is what the item costs elsewhere. Exclusions, minimum spends and one-per-customer limits change the arithmetic, and the discount is usually applied before tax rather than after.</p>
 <h2>Twenty percent off, then another twenty</h2>
 <p>Two successive 20% discounts are not 40% off. The second discount applies to the already-reduced price: $100 becomes $80, then $64, which is 36% off in total. The <a href="/discount-calculator">discount calculator</a> handles a single discount and shows the saving and the final price, and the <a href="/sales-tax-vat">sales tax calculator</a> adds tax to whatever you end up paying.</p>`,
         faqs: [
@@ -2330,57 +2356,6 @@ ${table(
     },
   },
   {
-    slug: 'how-much-is-30-percent-off',
-    parent: 'discount-calculator',
-    title: 'How Much Is 30 Percent Off?',
-    description:
-      'What 30% off leaves on $40, $90 and $150, how to do it in your head, and why 30% off then 10% off is not 40% off.',
-    h1: 'How much is 30 percent off?',
-    build() {
-      const rows = [40, 90, 150].map((price) => {
-        const out = discount({ price, discountPercent: 30 });
-        return [m(price), m(out.saved), m(out.finalPrice)];
-      });
-      const forty = discount({ price: 40, discountPercent: 30 });
-      const thenTen = discount({ price: forty.finalPrice, discountPercent: 10 });
-      return {
-        lede: `Thirty percent off means paying 70% of the price. On $40 you save ${m(
-          forty.saved
-        )} and pay ${m(forty.finalPrice)}. Multiply by 0.7 to get the price you pay, or by 0.3 to get the saving.`,
-        html: `<p>The arithmetic is one multiplication. Thirty percent of a price is the price times 0.3; the price you pay is the price times 0.7. Both give the same answer because the two percentages add to 100.</p>
-${table(
-          'Thirty percent off at three prices',
-          ['Original price', 'You save', 'You pay'],
-          rows
-        )}
-<h2>Doing it in your head</h2>
-<p>Ten percent is the decimal point moved one place, and 30% is that three times. On $90, 10% is $9, so 30% is $27, and the price is $63. On $150, 10% is $15, so 30% is $45, and the price is $105.</p>
-<h2>Stacked discounts</h2>
-<p>Thirty percent off and then another 10% off is not 40% off. The second discount applies to the reduced price: $40 becomes ${m(
-          forty.finalPrice
-        )}, then ${m(thenTen.finalPrice)}, which is ${pct(
-          ((40 - thenTen.finalPrice) / 40) * 100,
-          0
-        )} off in total rather than 40%. The order does not matter; the compounding does.</p>
-<p>The <a href="/discount-calculator">discount calculator</a> turns a price and a percentage into the saving and the final price, and the <a href="/sales-tax-vat">sales tax calculator</a> adds tax to whatever you end up paying.</p>`,
-        faqs: [
-          {
-            q: 'Is 30% off the same as a third off?',
-            a: 'Close but not identical. A third off is 33.3% off, which leaves slightly less to pay than 30% off.',
-          },
-          {
-            q: 'How do I work out the original price from a sale price?',
-            a: 'Divide the sale price by 0.7. A $63 sale price at 30% off came from $90.',
-          },
-          {
-            q: 'Does 30% off apply before tax?',
-            a: 'In most places the discount applies to the price first and tax is charged on the discounted amount, so the tax falls as well.',
-          },
-        ],
-      };
-    },
-  },
-  {
     slug: 'how-much-interest-per-month-on-a-credit-card',
     parent: 'credit-card-payoff',
     title: 'How Much Credit Card Interest Per Month?',
@@ -2475,61 +2450,6 @@ ${table(
           {
             q: 'Is it better to pay one card off or spread the money?',
             a: 'The highest rate first costs the least. Spreading payments evenly keeps every balance alive and every balance charging interest.',
-          },
-        ],
-      };
-    },
-  },
-  {
-    slug: 'how-much-is-sales-tax-on-500',
-    parent: 'sales-tax-vat',
-    title: 'How Much Is Sales Tax on $500?',
-    description:
-      'Sales tax on $500 at 5%, 7%, 8.25% and 10%, how to add it and how to take it back out of a total, with the exact figures for each rate.',
-    h1: 'How much is sales tax on $500?',
-    build() {
-      const amount = 500;
-      const rows = [5, 7, 8.25, 10].map((rate) => {
-        const out = salesTax({ amount, ratePercent: rate, mode: 'add' });
-        return [`${pct(rate, 2)}`, m(out.tax), m(out.gross)];
-      });
-      const eight = salesTax({ amount, ratePercent: 8.25, mode: 'add' });
-      const back = salesTax({ amount: eight.gross, ratePercent: 8.25, mode: 'extract' });
-      return {
-        lede: `Sales tax on $500 is five times the tax on $100, so it is the rate applied to 500: $25 at 5%, $35 at 7%, ${m(
-          eight.tax
-        )} at 8.25% and $50 at 10%.`,
-        html: `<p>Multiply the price by the rate and divide by 100. On $500 at 8.25% the tax is ${m(
-          eight.tax
-        )} and the total is ${m(eight.gross)}.</p>
-${table(
-          'Tax on $500 at four common rates',
-          ['Rate', 'Tax', 'Total'],
-          rows
-        )}
-<h2>Taking it back out</h2>
-<p>If you have a total of ${m(
-          eight.gross
-        )} that includes 8.25% tax, dividing by 1.0825 gives ${m(back.net)} before tax and ${m(
-          back.tax
-        )} of tax. Multiplying ${m(eight.gross)} by 8.25% instead would give ${m(
-          (eight.gross * 8.25) / 100
-        )}, which is too much, because the rate applies to the pre-tax amount.</p>
-<h2>Why the rate varies</h2>
-<p>Sales tax is usually a state rate plus local additions, and the combination differs by address. Some items are exempt and some are taxed at a different rate, so the figure that applies is the one on the receipt rather than a national average.</p>
-<p>The <a href="/sales-tax-vat">sales tax and VAT calculator</a> adds or extracts tax at any rate, and the <a href="/discount-calculator">discount calculator</a> handles a reduction before tax is applied.</p>`,
-        faqs: [
-          {
-            q: 'Is sales tax the same in every state?',
-            a: 'No. State rates differ, local rates are added on top, and the treatment of food, clothing and medicine varies. The rate that applies is the one at the point of sale.',
-          },
-          {
-            q: 'Do online purchases carry sales tax?',
-            a: 'In many places yes, and the seller collects it based on the delivery address. The rules depend on where the seller has a presence and on local law.',
-          },
-          {
-            q: 'Is VAT charged on top of sales tax?',
-            a: 'No. They are different systems used in different places. A country normally has one or the other, not both on the same sale.',
           },
         ],
       };

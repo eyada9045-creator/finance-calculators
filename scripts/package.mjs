@@ -22,6 +22,7 @@ const extras = [
   'favicon.ico',
   'favicon.svg',
   'apple-touch-icon.png',
+  '_redirects',
   ...(indexNowKey ? [indexNowKey] : []),
 ];
 
