@@ -19,6 +19,7 @@ export const SITE = {
   // Search Console verification token. One place to change if it is ever reissued.
   verification: {
     google: 'Ngt52U1uq7Ob7id_no13tJJAy6NHIY1na_IG79wvY_4',
+    pinterest: 'aaa4b4bc990c75e47ad98fc6aba19a4a',
   },
   // Google Analytics 4. Empty string turns the tag off everywhere.
   analytics: {

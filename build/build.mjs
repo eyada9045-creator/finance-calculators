@@ -157,6 +157,7 @@ ${SITE.adsense && SITE.adsense.client ? `<script async src="https://pagead2.goog
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
 ${SITE.verification && SITE.verification.google ? `<meta name="google-site-verification" content="${esc(SITE.verification.google)}">` : ''}
+${SITE.verification && SITE.verification.pinterest && path === '/' ? `<meta name="p:domain_verify" content="${esc(SITE.verification.pinterest)}">` : ''}
 ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">'}
 <meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E0F0D" media="(prefers-color-scheme: dark)">
