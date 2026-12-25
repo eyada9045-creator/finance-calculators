@@ -2724,4 +2724,187 @@ ${table(
       };
     },
   },
+
+  {
+    slug: 'how-much-mortgage-can-i-afford',
+    parent: 'mortgage-payment',
+    title: 'How Much Mortgage Can I Afford? Income and Deposit Table',
+    description:
+      'What mortgage a salary supports at a 6.5% rate over 30 years, how the deposit changes the house price, and the points where a lender decides differently.',
+    h1: 'How much mortgage can I afford?',
+    build() {
+      const rate = 6.5;
+      const years = 30;
+      const loanAt = (monthly, r) => {
+        const i = r / 100 / 12;
+        return (monthly * (1 - Math.pow(1 + i, -years * 12))) / i;
+      };
+      const share = 0.28;
+      const incomeRows = [40000, 60000, 80000, 100000, 150000, 200000].map((income) => {
+        const monthly = (income * share) / 12;
+        const loan = loanAt(monthly, rate);
+        return [m(income), m(monthly), m(loan), m(loan / 0.8)];
+      });
+      const monthlyFor100k = (100000 * share) / 12;
+      const baseLoan = loanAt(monthlyFor100k, rate);
+      const depositRows = [5, 10, 20, 25].map((d) => {
+        const price = baseLoan / (1 - d / 100);
+        return [`${d}%`, m((price * d) / 100), m(price)];
+      });
+      const rateRows = [5.5, 6.5, 7.5].map((r) => [
+        pct(r, 1),
+        m(loanAt(monthlyFor100k, r)),
+        m(loanAt(monthlyFor100k, r) / 0.8),
+      ]);
+      return {
+        lede: `At a 6.5% rate over 30 years, a $100,000 salary supports a mortgage of about ${m(
+          baseLoan
+        )} if housing costs stay at 28% of gross income, which buys a house of about ${m(
+          baseLoan / 0.8
+        )} with a 20% deposit. Every salary in the table below scales the same way.`,
+        html: `<p>A mortgage is sized from income, not from the price you like. The number that matters is the monthly housing cost the lender is willing to see, and it is expressed as a share of gross income before tax. Principal and interest, property tax and insurance all sit inside that share.</p>
+${table(
+          'Mortgage a salary supports at 6.5% over 30 years, housing costs at 28% of gross income',
+          ['Gross salary', 'Monthly housing cost', 'Mortgage it supports', 'House price with 20% down'],
+          incomeRows
+        )}
+<p>The table assumes the whole 28% goes to the loan, which is generous. Property tax and insurance usually take a slice of the same 28%, so the mortgage itself comes out smaller than the figure shown. On a $400,000 house, tax and insurance can easily run $400 to $700 a month, which is roughly ${m(
+          loanAt(500, rate)
+        )} of borrowing at this rate.</p>
+<h2>What the rate does to the same income</h2>
+${table(
+          'Mortgage supported by a $100,000 salary at 28% of gross income, by rate',
+          ['Rate', 'Mortgage it supports', 'House price with 20% down'],
+          rateRows
+        )}
+<p>Two points of rate moves the affordable mortgage by roughly a fifth. That is why the answer to this question is a range and not a number: the same salary supports very different borrowing at 5.5% and at 7.5%.</p>
+<h2>What the deposit does to the house price</h2>
+<p>The mortgage is fixed by income, so the deposit decides the price. With the ${m(
+          baseLoan
+        )} mortgage from the first table:</p>
+${table(
+          'House price for a fixed mortgage, by deposit',
+          ['Deposit', 'Cash needed', 'House price'],
+          depositRows
+        )}
+<p>Below a 20% deposit most lenders add mortgage insurance to the monthly cost, and that insurance counts against the same income share, so the mortgage you qualify for shrinks as well as the cash going up. A 5% deposit does not simply buy 5% less house.</p>
+<h2>What else counts against the same income</h2>
+<p>Car payments, student loans, card minimums and child support are added to the mortgage when a lender measures total debt. A common ceiling is total debt at about 36% to 43% of gross income, so a $500 car payment can remove close to ${m(
+          loanAt(500, rate)
+        )} of borrowing before the mortgage is even discussed.</p>
+<p>Lenders also look at the deposit source, the length of your credit history and whether income is salaried or variable. Two people on the same salary can be approved for different amounts for those reasons alone.</p>
+<h2>When this does not apply</h2>
+<p>This is a fixed-rate, 30-year calculation. A 15-year loan supports a smaller mortgage for the same payment because each payment carries more principal. It also ignores local property tax rates, homeowners association fees, and any lender stress test that qualifies you at a rate above the one you will actually pay.</p>
+<p>The <a href="/mortgage-payment">mortgage calculator</a> takes a price, rate, term, tax and insurance and shows the full monthly figure, and <a href="/how-much-house-can-i-afford-with-a-100000-salary">the $100,000 salary version of this page</a> goes through one income in more detail.</p>`,
+        faqs: [
+          {
+            q: 'Is the mortgage based on gross or net income?',
+            a: 'Gross, before tax. Lenders work from income before deductions. Your own budget should work from net pay, which is why the comfortable payment is usually lower than the approved one.',
+          },
+          {
+            q: 'How much mortgage can I get with a 10% deposit?',
+            a: `The same mortgage as with 20%, because income sets the loan, but a higher price is not available: with 10% down the ${m(
+              baseLoan
+            )} mortgage buys a house of about ${m(baseLoan / 0.9)}, and mortgage insurance is usually added on top.`,
+          },
+          {
+            q: 'Does a longer term let me borrow more?',
+            a: 'Yes. Stretching to 30 years from 20 lowers the payment for the same loan, so the same monthly housing cost supports a bigger mortgage. You pay more interest in total for it.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'what-income-do-i-need-for-a-300000-mortgage',
+    parent: 'mortgage-payment',
+    title: 'What Income Do I Need for a $300,000 Mortgage?',
+    description:
+      'The payment on a $300,000 mortgage at 5.5%, 6.5% and 7.5%, the salary each one needs at a 28% and 36% housing share, and the deposit that changes the price.',
+    h1: 'What income do I need for a $300,000 mortgage?',
+    build() {
+      const amount = 300000;
+      const payment = (r, yrs) => loanPayment({ principal: amount, annualRate: r, years: yrs });
+      const base = payment(6.5, 30);
+      const paymentRows = [
+        [5.5, 30],
+        [6.5, 30],
+        [7.5, 30],
+        [6.5, 15],
+        [7.5, 15],
+      ].map(([r, yrs]) => {
+        const loan = payment(r, yrs);
+        return [`${pct(r, 1)} over ${yrs} years`, m(loan.payment), m(loan.totalInterest)];
+      });
+      const incomeRows = [5.5, 6.5, 7.5].map((r) => {
+        const monthly = payment(r, 30).payment;
+        return [pct(r, 1), m(monthly), m((monthly / 0.28) * 12), m((monthly / 0.36) * 12)];
+      });
+      const depositRows = [5, 10, 20].map((d) => [
+        `${d}%`,
+        m((amount / (1 - d / 100)) * (d / 100)),
+        m(amount / (1 - d / 100)),
+      ]);
+      return {
+        lede: `A $300,000 mortgage at 6.5% over 30 years costs ${m(
+          base.payment
+        )} a month before tax and insurance. At a 28% housing share that needs a gross salary of about ${m(
+          (base.payment / 0.28) * 12
+        )}; at a 36% share, about ${m((base.payment / 0.36) * 12)}.`,
+        html: `<p>The income depends on the rate and the term, and on how much of your income a lender is willing to see going to housing. The payment is the same arithmetic as any other loan: principal, rate and term.</p>
+${table(
+          'Monthly payment and total interest on a $300,000 mortgage',
+          ['Rate and term', 'Monthly payment', 'Total interest'],
+          paymentRows
+        )}
+<p>Dropping from 30 years to 15 nearly doubles the payment and cuts the total interest by more than half. The 15-year version needs a much higher income for the same borrowing, which is the trade most people are actually making when they choose a term.</p>
+<h2>The salary each payment needs</h2>
+${table(
+          'Gross salary needed for a $300,000 mortgage over 30 years',
+          ['Rate', 'Monthly payment', 'Salary at 28% of income', 'Salary at 36% of income'],
+          incomeRows
+        )}
+<p>The 28% share is the cautious end and the 36% end is closer to what many lenders will allow once other debts are counted. Between the two is a wide band, and where you sit in it should depend on your other obligations rather than on the maximum available.</p>
+<p>Tax and insurance are not in these figures. On a house at this price they can add several hundred dollars a month, and every $500 of extra monthly cost needs about ${m(
+          (500 / 0.28) * 12
+        )} more salary at the 28% share.</p>
+<h2>The deposit changes the price, not the mortgage</h2>
+<p>A $300,000 mortgage is a $300,000 loan whatever the price is. The deposit decides what you can buy with it:</p>
+${table(
+          'House price for a $300,000 mortgage, by deposit',
+          ['Deposit', 'Cash needed', 'House price'],
+          depositRows
+        )}
+<p>At 5% down the price is ${m(
+          amount / 0.95
+        )}, and mortgage insurance is usually charged until the loan falls to 80% of the value, which adds to the monthly cost and therefore to the salary needed.</p>
+<h2>When this does not apply</h2>
+<p>The figures assume a fixed rate for the whole term and no other debt. A lender qualifying you at a higher stress rate, a variable rate that resets, a shorter term, or a car loan alongside will all change the income required. Self-employed income is usually assessed on an average of recent years rather than the latest one, which can reduce the mortgage offered even when the money is real.</p>
+<p>The <a href="/mortgage-payment">mortgage calculator</a> adds tax and insurance to the payment, <a href="/mortgage-payment-on-a-300000-house">the $300,000 house payment page</a> covers the price rather than the loan, and <a href="/how-much-mortgage-can-i-afford">the affordability table</a> works from salary to mortgage instead.</p>`,
+        faqs: [
+          {
+            q: 'Is $300,000 a big mortgage?',
+            a: 'It is close to the middle of what buyers borrow in many markets, and at 6.5% over 30 years it costs about ' + m(base.payment) + ' a month before tax and insurance.',
+          },
+          {
+            q: 'What salary do I need for a $300,000 mortgage with no other debt?',
+            a: `About ${m(
+              (base.payment / 0.36) * 12
+            )} at a 36% share and ${m(
+              (base.payment / 0.28) * 12
+            )} at a 28% share, before property tax and insurance are added to the payment.`,
+          },
+          {
+            q: 'Does a 15-year term need double the income?',
+            a: `Not quite. The payment at 6.5% over 15 years is ${m(
+              payment(6.5, 15).payment
+            )} against ${m(base.payment)} over 30, so the income needed rises by about ${pct(
+              (payment(6.5, 15).payment / base.payment - 1) * 100,
+              1
+            )}.`,
+          },
+        ],
+      };
+    },
+  },
 ];
