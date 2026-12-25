@@ -124,9 +124,9 @@ export const EDITORIAL = {
     {
       h: 'How the numbers are checked',
       p: [
-        'Every build runs three independent checks. The first recomputes the calculator maths a second way, by a month-by-month simulation rather than the closed-form formula, and compares the two: 5,821 comparisons at the last build, and a single disagreement fails the deploy.',
+        'Every build runs three independent checks. The first recomputes the calculator maths a second way, by a month-by-month simulation rather than the closed-form formula, and compares the two across thousands of combinations of amount, rate and term. A single disagreement fails the deploy.',
         'The second is a set of unit tests over the calculation functions, including the edge cases: zero rates, zero terms, a payment smaller than the interest, and inputs that have no valid answer at all.',
-        'The third walks every generated page and checks its structure, its metadata, its links and its visible text, including that no page prints a broken value or a stray placeholder: 13,395 checks across 94 pages at the last build.',
+        'The third walks every generated page and checks its structure, its metadata, its links and its visible text, including that no page prints a broken value or a stray placeholder. Every one of those checks has to pass before a page can be published.',
       ],
     },
     {

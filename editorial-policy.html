@@ -80,9 +80,9 @@
     <p>That is also why the pages print their formula. The formula on the page is the formula in the code, so a reader can check the arithmetic rather than trusting a result.</p>
 
     <h2>How the numbers are checked</h2>
-    <p>Every build runs three independent checks. The first recomputes the calculator maths a second way, by a month-by-month simulation rather than the closed-form formula, and compares the two: 5,821 comparisons at the last build, and a single disagreement fails the deploy.</p>
+    <p>Every build runs three independent checks. The first recomputes the calculator maths a second way, by a month-by-month simulation rather than the closed-form formula, and compares the two across thousands of combinations of amount, rate and term. A single disagreement fails the deploy.</p>
     <p>The second is a set of unit tests over the calculation functions, including the edge cases: zero rates, zero terms, a payment smaller than the interest, and inputs that have no valid answer at all.</p>
-    <p>The third walks every generated page and checks its structure, its metadata, its links and its visible text, including that no page prints a broken value or a stray placeholder: 13,395 checks across 94 pages at the last build.</p>
+    <p>The third walks every generated page and checks its structure, its metadata, its links and its visible text, including that no page prints a broken value or a stray placeholder. Every one of those checks has to pass before a page can be published.</p>
 
     <h2>Where the non-arithmetic claims come from</h2>
     <p>Where a guide makes a claim that is not arithmetic, such as how a lender treats a payment or what a regulator requires, it rests on a published source and links to it at the foot of the page. The sources used are the Consumer Financial Protection Bureau for mortgages, loans, cards and emergency funds, Investor.gov for compounding, the Bank of England for inflation and GOV.UK for VAT.</p>
