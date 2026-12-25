@@ -2498,4 +2498,230 @@ ${table(
       };
     },
   },
+  {
+    slug: 'how-much-house-can-i-afford-with-a-100000-salary',
+    parent: 'mortgage-payment',
+    title: 'How Much House Can I Afford on a $100,000 Salary?',
+    description:
+      'What a $100,000 salary supports at a 6.5% mortgage: the loan for three housing-cost shares of income, the price with two deposit levels, and what else counts.',
+    h1: 'How much house can I afford on a $100,000 salary?',
+    build() {
+      const salary = 100000;
+      const rate = 6.5;
+      const years = 30;
+      const loanFor = (monthly) => {
+        const r = rate / 100 / 12;
+        return (monthly * (1 - Math.pow(1 + r, -years * 12))) / r;
+      };
+      const rows = [25, 28, 30, 36].map((share) => {
+        const monthly = (salary * share) / 100 / 12;
+        const loan = loanFor(monthly);
+        return [`${share}%`, m(monthly), m(loan), m(loan * 1.25)];
+      });
+      return {
+        lede: `At a 6.5% mortgage over 30 years, a $100,000 salary supports a loan of about ${m(
+          loanFor((salary * 0.28) / 100 / 12)
+        )} if housing costs stay at 28% of gross income, and a house price of about ${m(
+          loanFor((salary * 0.28) / 100 / 12) * 1.25
+        )} with a 20% deposit.`,
+        html: `<p>The rule lenders and advisers use is a share of gross income, not a multiple of salary. Housing costs include principal, interest, property tax and insurance, so the loan is what is left after the other three are taken out.</p>
+${table(
+          'A $100,000 salary at a 6.5% mortgage, by housing-cost share',
+          ['Share of gross income', 'Monthly housing cost', 'Loan it supports', 'House price with 20% down'],
+          rows
+        )}
+<p>The difference between 28% and 36% is ${m(
+          loanFor((salary * 0.36) / 100 / 12) - loanFor((salary * 0.28) / 100 / 12)
+        )} of loan, which is a different house. The higher share is not wrong, but it leaves less room for everything else, and lenders weigh other debts against the same income.</p>
+<h2>What else counts against the same salary</h2>
+<p>Car loans, student debt, card minimums and any other monthly obligation are counted alongside the mortgage. A $400 car payment reduces what a lender will approve by roughly ${m(
+          loanFor(400)
+        )} of loan at this rate, because the money is already committed.</p>
+<p>Take-home pay matters more than gross for living: tax, pension contributions and insurance come out first. A payment that fits 30% of gross can still feel tight if the deductions are large.</p>
+<h2>When this does not apply</h2>
+<p>It assumes a fixed-rate loan, a 30-year term, and that property tax and insurance are inside the 28%. In a place with high property tax the loan is smaller than the table suggests. It also assumes a 20% deposit; with less, mortgage insurance is added to the monthly cost and the affordable loan falls further.</p>
+<p>The <a href="/mortgage-payment">mortgage calculator</a> takes a price, rate, term, tax and insurance and shows the full monthly figure, and the <a href="/how-much-house-can-i-afford-at-2000-a-month">monthly payment version of this question</a> works the other way round.</p>`,
+        faqs: [
+          {
+            q: 'Is 28% of gross income the right rule?',
+            a: 'It is a common starting point, not a law. Lenders often allow total debt up to about 36% to 43% of gross, and the right share for you depends on your other commitments and how stable your income is.',
+          },
+          {
+            q: 'Does a bigger deposit let me buy more house?',
+            a: `Yes, in proportion. A 20% deposit on the price means borrowing 80%, so the same loan supports a house worth ${m(
+              1 / 0.8
+            )} times the loan, before tax and insurance are counted.`,
+          },
+          {
+            q: 'Does the salary figure mean gross or net?',
+            a: 'Gross. Lenders work from income before tax. Your budget should work from net, which is why the affordable payment and the comfortable payment are often different numbers.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'what-down-payment-do-i-need-for-a-400000-house',
+    parent: 'mortgage-payment',
+    title: 'Down Payment on a $400,000 House: 5% to 20%',
+    description:
+      'What each deposit level costs on a $400,000 house: the cash needed, the loan, the monthly payment at 6.5% and the interest over 30 years.',
+    h1: 'What down payment do I need for a $400,000 house?',
+    build() {
+      const price = 400000;
+      const rate = 6.5;
+      const years = 30;
+      const rows = [5, 10, 15, 20].map((pctDown) => {
+        const deposit = (price * pctDown) / 100;
+        const loan = mortgagePayment({ principal: price - deposit, annualRate: rate, years });
+        return [`${pctDown}%`, m(deposit), m(price - deposit), m(loan.payment), m(loan.totalInterest)];
+      });
+      const twenty = mortgagePayment({ principal: price * 0.8, annualRate: rate, years });
+      const five = mortgagePayment({ principal: price * 0.95, annualRate: rate, years });
+      return {
+        lede: `On a $400,000 house, 20% down is ${m(80000)} of cash and a $320,000 loan, which costs ${m(
+          twenty.payment
+        )} a month at 6.5% over 30 years. Five percent down is ${m(20000)} of cash and ${m(
+          five.payment
+        )} a month, plus mortgage insurance in most cases.`,
+        html: `<p>The deposit is a trade between cash today and cost every month. Every dollar of deposit removes a dollar of loan, and a dollar of loan at 6.5% over 30 years costs about ${m(
+          (twenty.totalInterest / (price * 0.8)) * 1
+        )} of interest across the term.</p>
+${table(
+          'Four deposit levels on a $400,000 house at 6.5% over 30 years',
+          ['Deposit', 'Cash needed', 'Amount borrowed', 'Monthly payment', 'Total interest'],
+          rows
+        )}
+<p>The step from 5% to 20% saves ${m(five.payment - twenty.payment)} a month and ${m(
+          five.totalInterest - twenty.totalInterest
+        )} of interest, at the cost of ${m(80000 - 20000)} more cash. Twenty percent is also the level at which mortgage insurance usually disappears, which is why it is the number quoted so often.</p>
+<h2>Where the cash can come from</h2>
+<p>Savings, the sale of a previous home, and in some cases a gift from family, which lenders usually want documented. Borrowing the deposit is a different matter: a loan taken out for the deposit counts against the same income as the mortgage, and it raises the monthly outgoings the lender is underwriting.</p>
+<h2>When this does not apply</h2>
+<p>It ignores closing costs, which are typically a further few percent of the price and cannot be borrowed in most cases. It ignores property tax and insurance, which vary by location and are collected with the payment. And it assumes the deposit does not empty an emergency fund: cash spent on a deposit is not available for the repair the house will need in its first year.</p>
+<p>The <a href="/mortgage-payment">mortgage calculator</a> runs any price, deposit, rate and term, and the <a href="/savings-goal">savings goal calculator</a> works out how long a deposit target takes to save.</p>`,
+        faqs: [
+          {
+            q: 'Is 20% down always the best choice?',
+            a: `It removes mortgage insurance and lowers the payment, and it costs ${m(
+              60000
+            )} more cash than 5% down. Whether that is right depends on what else the cash would do, and on whether spending it leaves you without a buffer.`,
+          },
+          {
+            q: 'How much is mortgage insurance?',
+            a: 'It is charged as a percentage of the loan each year and varies by lender, deposit and credit. It is not in the figures above, which cover principal and interest only.',
+          },
+          {
+            q: 'Can I put down less than 5%?',
+            a: 'Some schemes allow it, and they usually carry a higher rate or stricter conditions. The arithmetic is the same: a smaller deposit means a larger loan and a larger monthly payment.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'how-much-do-i-need-to-retire-with-1-million',
+    parent: 'retirement-savings',
+    title: 'How Much to Save to Retire With $1 Million',
+    description:
+      'What it takes to reach $1,000,000 by 65 from different ages, the monthly amount at a 6% return, and what $1 million actually pays each year.',
+    h1: 'How much do I need to save to retire with $1 million?',
+    build() {
+      const target = 1000000;
+      const rate = 6;
+      const monthlyFor = (currentAge) => {
+        const months = (65 - currentAge) * 12;
+        const r = rate / 100 / 12;
+        const growth = Math.pow(1 + r, months);
+        return (target * r) / (growth - 1);
+      };
+      const rows = [25, 35, 45, 55].map((age) => [String(age), String(65 - age), m(monthlyFor(age)), m(monthlyFor(age) * (65 - age) * 12)]);
+      return {
+        lede: `At a 6% return, reaching $1,000,000 by 65 takes about ${m(
+          monthlyFor(30)
+        )} a month from age 30, or ${m(monthlyFor(45))} a month from 45. The later you start, the less time does the work and the more you have to.`,
+        html: `<p>The number is the same target and the same return; what changes is how many months of compounding sit behind each contribution. Starting ten years later roughly doubles the monthly amount needed.</p>
+${table(
+          'Monthly saving needed to reach $1,000,000 at 65, at a 6% return',
+          ['Starting age', 'Years of saving', 'Monthly amount', 'Total paid in'],
+          rows
+        )}
+<p>From 30, the total paid in is ${m(monthlyFor(30) * 35 * 12)} and the rest of the million is growth. From 45, ${m(
+          monthlyFor(45) * 20 * 12
+        )} is paid in and the growth is much smaller. That difference is the whole argument for starting early, and it is arithmetic rather than advice.</p>
+<h2>What $1,000,000 actually pays</h2>
+<p>A common planning approach is to draw a percentage of the balance each year. At 4%, $1,000,000 supports ${m(
+          40000
+        )} a year before tax, which is ${m(40000 / 12)} a month. At 3% it supports ${m(30000)} a year. Those rates are planning conventions drawn from historical returns, not guarantees, and they assume the money has to last decades.</p>
+<h2>When this does not apply</h2>
+<p>It ignores inflation, so $1,000,000 in 30 years buys less than it does today. It ignores fees, which come straight out of the return. It ignores tax, both on the growth and on the withdrawals. And it assumes a steady 6%, which no market delivers: a bad decade early in the saving period hurts more than the same bad decade later.</p>
+<p>The <a href="/retirement-savings">retirement calculator</a> takes your age, savings, monthly contribution and expected return, and the <a href="/what-is-a-safe-withdrawal-rate">withdrawal rate page</a> turns a balance into an income.</p>`,
+        faqs: [
+          {
+            q: 'Is $1 million enough to retire on?',
+            a: `It supports about ${m(40000)} a year at a 4% withdrawal rate before tax. Whether that is enough depends on your spending and on what else you have, such as a state pension or a paid-off home.`,
+          },
+          {
+            q: 'Should the return assumption be lower?',
+            a: 'Plan on a figure you would still be comfortable with if it came in lower, and subtract fees and inflation deliberately. A projection built on the top of the range is fragile.',
+          },
+          {
+            q: 'What if I start at 55?',
+            a: `Ten years to 65 needs about ${m(monthlyFor(55))} a month at 6%, which is more than most people can find late. Starting earlier is worth more per pound than any adjustment to the return assumption.`,
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'how-much-is-15-percent-off',
+    parent: 'discount-calculator',
+    title: 'How Much Is 15 Percent Off?',
+    description:
+      'What 15% off leaves on common prices, how to work it out in two steps, and why 15% off then 15% off again is not 30% off.',
+    h1: 'How much is 15 percent off?',
+    build() {
+      const rows = [20, 40, 60, 120, 200].map((price) => {
+        const out = discount({ price, discountPercent: 15 });
+        return [m(price), m(out.saved), m(out.finalPrice)];
+      });
+      const base = discount({ price: 60, discountPercent: 15 });
+      const again = discount({ price: base.finalPrice, discountPercent: 15 });
+      return {
+        lede: `Fifteen percent off means paying 85% of the price. On a $60 item you save ${m(
+          base.saved
+        )} and pay ${m(base.finalPrice)}. Multiply by 0.15 to get the saving, or by 0.85 to get the price you pay.`,
+        html: `<p>The arithmetic is one multiplication, and the mental version is two steps: take 10%, then take half of that again and add the two together. On $60, 10% is $6, half of that is $3, so 15% is $9 and the price is $51.</p>
+${table(
+          'Fifteen percent off at five prices',
+          ['Original price', 'You save', 'You pay'],
+          rows
+        )}
+<h2>Fifteen percent off twice is not 30% off</h2>
+<p>The second discount applies to the reduced price, so the saving is smaller than the rates suggest. On $60, the first 15% takes it to ${m(
+          base.finalPrice
+        )}, and the second takes it to ${m(again.finalPrice)}: ${pct(
+          ((60 - again.finalPrice) / 60) * 100,
+          1
+        )} off in total, not 30%.</p>
+<h2>When this does not apply</h2>
+<p>A discount is only a saving on something you would have bought at the full price. It also assumes the original price was genuine: an inflated "was" price makes the percentage meaningless. Exclusions, minimum spends and one-per-customer limits change the arithmetic, and in most places the discount applies before sales tax rather than after.</p>
+<p>The <a href="/discount-calculator">discount calculator</a> takes any price and percentage, and the <a href="/how-much-is-20-percent-off">20% version of this page</a> covers the other common rate with a cross-percentage table.</p>`,
+        faqs: [
+          {
+            q: 'How do I work out 15% off in my head?',
+            a: 'Take 10% by moving the decimal point, halve it to get 5%, and add the two. On $80 that is $8 plus $4, so $12 off and $68 to pay.',
+          },
+          {
+            q: 'Is 15% off the same as paying 85%?',
+            a: 'Yes. The two statements describe the same price, and multiplying by 0.85 gets you there in one step.',
+          },
+          {
+            q: 'Does the discount come before or after tax?',
+            a: 'Before, in most places. Tax is charged on the price you actually pay, so a discount reduces the tax as well as the price.',
+          },
+        ],
+      };
+    },
+  },
 ];
