@@ -86,7 +86,7 @@ export const ABOUT = {
     {
       h: 'How the site is paid for',
       p: [
-        'The calculators are free and there is nothing to buy. The site is paid for by advertising served through Google AdSense, which is kept clearly separate from the results. No advertiser can influence a formula, a default value or a result, because the arithmetic is fixed in code and tested against independent calculations.',
+        'The calculators are free and there is nothing to buy. The site is run by one person and is meant to be paid for by advertising once Google approves it. No ads are showing yet. When they do, they stay clearly separate from the results: no advertiser can influence a formula, a default value or a result, because the arithmetic is fixed in code and tested against independent calculations.',
         'There is no affiliate link in any calculator, and no product recommendation anywhere on the site. That is a deliberate choice: a calculator that earns a commission from one of its answers is a calculator you have to check twice.',
       ],
     },
@@ -148,7 +148,7 @@ export const PRIVACY = {
       h: 'The short version',
       p: [
         'This site does not ask you to create an account, and everything you type into a calculator stays in your browser: no input and no result is ever sent anywhere. There is no sign-up form and no profile of you on this site.',
-        'Two things do leave your browser. Google Analytics 4 records which pages are viewed, and Google AdSense serves advertising and sets cookies for it. Both are described below, with the links to control them.',
+        'Two things do leave your browser. Google Analytics 4 records which pages are viewed, and Google AdSense serves advertising and sets cookies for it. Where the law requires consent, both wait for your answer on the consent banner before storing anything. Both are described below, with the links to control them.',
       ],
     },
     {
@@ -175,10 +175,10 @@ export const PRIVACY = {
     {
       h: 'Advertising',
       p: [
-        'This site shows advertising served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites.',
+        'This site is set up to show advertising served by Google AdSense. While the site is awaiting approval no ads are displayed. Once they are, third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites.',
         'Google’s use of advertising cookies enables it and its partners to serve ads based on your visits to this site and other sites on the internet. You can opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads" rel="nofollow noopener">Google Ads Settings</a>, and you can opt out of some third-party vendors’ use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow noopener">aboutads.info</a>.',
         'You can read how Google uses information from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener">policies.google.com/technologies/partner-sites</a>.',
-        'The site itself does not display a consent banner. Advertising cookies are set by Google, not by this site, and you can refuse or clear them in your browser settings or through the links above. Every calculator works with advertising blocked, because the arithmetic runs locally and depends on nothing external.',
+        'Consent: a consent banner appears for visitors in regions that require one, such as the European Economic Area, the United Kingdom and Switzerland. It is Google\'s own consent management platform, it asks whether you allow advertising and analytics storage and the purposes behind them, and nothing is stored for those purposes until you answer. In those regions ad and analytics storage is denied by default, so declining costs you nothing: the calculators work either way, because the arithmetic runs locally and depends on nothing external. You can change your mind at any time from the link on the banner, and you can refuse or clear cookies in your browser settings or through the Google Ads Settings link above.',
       ],
     },
     {
