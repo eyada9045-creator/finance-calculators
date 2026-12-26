@@ -419,7 +419,7 @@ export const articlesE = [
       {
         h: 'Offers that are the same offer',
         p: [
-          'Three for the price of two is 33.3% off, since you pay for two and take three. Buy three, get one free is 25% off, since you pay for three and take four. Those two offers sound similar and are a third apart.',
+          'Three for the price of two is 33.3% off, since you pay for two and take three. Buy three, get one free is 25% off, since you pay for three and take four. Those two offers sound similar, and the first is a third bigger than the second: 33.3% against 25%.',
           'Multiply out the fractions before comparing them: paying for two of three is 0.667 of the price, and paying for three of four is 0.75. The first is the better offer, and it is usually the one described in the smaller print.',
           'The comparison only holds if you would have bought three. An offer that adds two extra units to a purchase you did not plan costs the price of two, which is more than spending nothing, and the saving on the label is a saving against a purchase you were not going to make.',
         ],

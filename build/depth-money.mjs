@@ -52,7 +52,7 @@ export const depthMoney = {
             d.a.totalCost
           )} and offer B costs ${fmtMoney(d.b.totalCost)}, so the cheaper rate wins by ${fmtMoney(
             Math.abs(d.difference)
-          )} even with twice the fees. On amounts this size, a quarter of a point is worth more than a few thousand dollars of arrangement cost.`,
+          )} even with twice the fees, $4,800 against $2,400. On amounts this size, a quarter of a point is worth more than a few thousand dollars of arrangement cost.`,
       },
       {
         label: 'Two personal loans: 11.9% with no fee against 9.9% with a $600 fee',

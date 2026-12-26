@@ -102,7 +102,7 @@ export const articlesC = [
         h: 'Starting age matters more than the return',
         p: [
           'The same $300 a month produces $597,447 from age 25, $301,354 from age 35, and $138,612 from age 45. Ten years of delay at the start removes about half the final balance, because the earliest contributions are the ones that compound the longest.',
-          'This is the single most useful thing a projection can tell a young person: the amount matters less than the start date. Doubling the contribution from 25 gets you further than starting at 35 with the same money, but starting at 25 with half the contribution beats starting at 35 with all of it.',
+          'This is the single most useful thing a projection can tell a young person: the amount matters less than the start date. Doubling the contribution from 25 gets you further than starting at 35 with the same money, but starting at 25 with half the contribution comes within a few thousand dollars of starting at 35 with all of it.',
         ],
       },
       {

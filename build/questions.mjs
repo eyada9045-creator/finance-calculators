@@ -1181,7 +1181,7 @@ ${table(
 <h2>Term changes the answer a lot</h2>
 <p>The same $2,000 a month over fifteen years instead of thirty supports a loan of about ${m(
           fifteen
-        )}, roughly half. The payment is identical; the difference is how much of it is principal from the start, and how much interest is avoided over the term.</p>
+        )}, against ${m(gross)} over thirty years: about three quarters of it, or a quarter less. The payment is identical; the difference is how much of it is principal from the start, and how much interest is avoided over the term.</p>
 <h2>What this number does not include</h2>
 <p>Maintenance, repairs, utilities and any renovation are outside the mortgage, and on an older house they are not small. A common guideline is to keep total housing costs at or below about 30% of gross income, which for a $2,000 payment implies an income of about $80,000 a year, before other debts are considered. That is a lender rule of thumb, not a law, and it is stricter than it looks once other debts are counted.</p>
 <p>The <a href="/mortgage-payment">mortgage calculator</a> takes the price, rate, term, tax and insurance, and shows the full monthly figure and the total interest. The <a href="/amortization-schedule">amortization schedule calculator</a> shows how the balance falls over the years.</p>`,
@@ -1565,7 +1565,7 @@ ${table(
         faqs: [
           {
             q: 'Is the rule of 72 exact?',
-            a: 'No, it is an approximation that gets less accurate as the rate rises. At 4% it is within a couple of months; at 10% it is out by about half a year.',
+            a: 'No, it is an approximation that gets less accurate as the rate rises. At 4% it is out by about four months; at 10% it is out by about a month.',
           },
           {
             q: 'Does the rule work for inflation?',
@@ -2878,7 +2878,7 @@ ${table(
           ['Rate and term', 'Principal and interest', 'Total interest'],
           paymentRows
         )}
-<p>Dropping from 30 years to 15 nearly doubles the payment and cuts the total interest by more than half. The 15-year version needs a much higher income for the same borrowing, which is the trade most people are actually making when they choose a term.</p>
+<p>Dropping from 30 years to 15 raises the principal and interest by about 38% and cuts the total interest by more than half. The 15-year version needs a much higher income for the same borrowing, which is the trade most people are actually making when they choose a term.</p>
 <h2>The salary each rate needs, on the total housing cost</h2>
 ${table(
           'Gross salary needed for a $300,000 mortgage, tax and insurance included',
@@ -2892,7 +2892,7 @@ ${table(
         )} loan payment. Working from the loan payment alone understates the income needed by about ${m(
           ((base.monthlyTotal - base.payment) * 12) / 0.3
         )} a year at this rate. The 36% column is closer to what many lenders allow once other debts are counted.</p>
-<p>Change either assumption and the answer moves: in a place with 2% property tax the tax line roughly doubles, and in a state with no income tax but high insurance it can move the other way. Enter your own figures in the mortgage calculator rather than taking these.</p>
+<p>Change either assumption and the answer moves: in a place with 2% property tax the tax line rises by about two thirds, and in a state with no income tax but high insurance it can move the other way. Enter your own figures in the mortgage calculator rather than taking these.</p>
 <h2>The deposit changes the price, not the loan</h2>
 <p>A $300,000 mortgage is a $300,000 loan whatever the price is. The deposit decides what you can buy with it:</p>
 ${table(
