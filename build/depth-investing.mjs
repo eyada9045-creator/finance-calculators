@@ -58,7 +58,7 @@ export const depthInvesting = {
             d.futureValue
           )} after forty years, of which ${fmtMoney(
             d.contributions
-          )} is your money. The contributions are less than a fifth of the balance, and they are the only part that was certain.`,
+          )} is your money. The contributions are about a quarter of the balance, and they are the only part that was certain.`,
       },
       {
         label: 'Annual compounding instead of monthly',
