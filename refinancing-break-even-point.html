@@ -83,10 +83,21 @@
 </div>
 <h2>What goes into the costs</h2>
 <p>Application and origination fees, valuation, legal work, and any title or registration charges. Some lenders offer a higher rate with no fees, which moves the break-even to month one but raises the cost over a long stay. Compare the two shapes: no-fee costs nothing to be wrong about, and a low rate wins if you stay past the break-even month.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>The trap in a new 30-year term</h2>
 <p>Refinancing restarts the clock. A new 30-year loan on a balance you had been paying for eight years lowers the payment partly because it stretches the remaining term back out, which raises the total interest even at a lower rate. Compare the new total interest against what remains on the current loan, not against the original total.</p>
 <p>The <a href="/loan-comparison">loan comparison calculator</a> puts two offers side by side including their fees, and the <a href="/mortgage-payment">mortgage calculator</a> gives the payment for any rate and term.</p>
@@ -112,7 +123,7 @@
       <ul>
         <li><a href="/mortgage-payment">Mortgage payment calculator</a></li>
         <li><a href="/how-much-house-can-i-afford-at-2000-a-month">How much house can I afford at $2,000 a month?</a></li>
-        <li><a href="/mortgage-payment-on-a-250000-house">What is the mortgage payment on a $250,000 house?</a></li>
+        <li><a href="/mortgage-payment-on-a-250000-house">What is the monthly payment on a $250,000 mortgage?</a></li>
         <li><a href="/15-year-vs-30-year-mortgage">Is a 15-year mortgage worth it over a 30-year?</a></li>
       </ul>
     </section>

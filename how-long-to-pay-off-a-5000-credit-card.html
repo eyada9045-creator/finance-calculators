@@ -83,10 +83,21 @@
   </table>
 </div>
 <p>At $100 a month the payment is exactly the interest of $100.00, so the balance never falls and there is no payoff date at all. That is the floor, and anything at or below it leaves the debt growing. At $150 a month the card clears in 56 months (4 years and 8 months) for $3,322.09 of interest, and at $250 in 26 months (2 years and 2 months) for $1,449.36. That is the whole case for paying more than the minimum.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>Why the minimum payment is a trap</h2>
 <p>Card minimums are usually a small percentage of the balance, so they fall as the balance falls. A payment that shrinks with the debt stretches the payoff out, and most of each payment goes to interest. The arithmetic above assumes a fixed payment, which is the version that actually clears the balance on a predictable date.</p>
 <p>The <a href="/credit-card-payoff">credit card payoff calculator</a> takes your own balance, APR and payment, shows the months to clear and the interest, and compares a higher payment against the current one.</p>

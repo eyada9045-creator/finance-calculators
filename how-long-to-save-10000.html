@@ -84,10 +84,21 @@
 <h2>What interest changes</h2>
 <p>At $400 a month with a 4% return, the goal arrives in 25 months (2 years and 1 months). Depositing the same $400 a month with no return takes 25 months (2 years and 1 months). The gap is the interest doing some of the work, and it is smaller than most people expect over a few years, because the balance is only high for the last stretch.</p>
 <p>Two things speed a goal up more than the rate: starting from an existing balance, and raising the monthly amount. The <a href="/savings-goal">savings goal calculator</a> takes a starting balance, a target, a rate and a monthly amount, and shows both the months to reach the goal and the monthly amount needed to hit a deadline.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside>
 
     <h2>Questions people ask</h2>

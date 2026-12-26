@@ -94,10 +94,21 @@
 <p>Tax scales with the amount, so doubling the price doubles the tax. Rounding does not scale the same way: a till rounds the tax on the whole sale, not on each item, which is why adding the tax on ten small items by hand can land a cent away from the receipt.</p>
 <h2>When this does not apply</h2>
 <p>Some purchases are exempt and some are taxed at a different rate: groceries, medicine and children's clothing are treated differently in many places, and services differ from goods. An online order may carry no tax where the seller has no presence. The rate on your receipt is the one that applied to that purchase, and this page cannot know it for you.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>Taking tax out of a total</h2>
 <p>The reverse is the step people get wrong. If a receipt shows $108.25 including 8.25% tax, the tax is not 8.25% of $108.25. Divide the total by 1.0825 to get the pre-tax price, then subtract. On $108.25 the pre-tax amount is $100.00 and the tax is $8.25.</p>
 <p>The <a href="/sales-tax-vat">sales tax calculator</a> does both directions, and the <a href="/discount-calculator">discount calculator</a> handles the price reduction that usually comes before tax.</p>

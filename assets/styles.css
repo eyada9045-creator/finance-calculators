@@ -1783,7 +1783,10 @@ tbody th {
    enough to sit inside the prose without competing with the content. */
 
 .ad-slot {
-  display: flex;
+  /* Hidden until AdSense reports that a unit actually filled, so a visitor
+     never sees the word Advertisement above an empty reserved box. The label
+     and the reserved height only appear with a creative. */
+  display: none;
   flex-direction: column;
   align-items: center;
   gap: var(--space-2);
@@ -1811,6 +1814,12 @@ tbody th {
    The moment a unit fills, the reserved height above applies again and the
    space is there before the creative paints. The slot sits below the fold, so
    collapsing it cannot register as layout shift in the viewport. */
+.ad-slot[data-ad-status='filled'] {
+  display: flex;
+}
+
+/* Belt and braces: if the slot is shown by the class-based rule above before
+   the attribute is set, an unfilled unit still collapses it. */
 .ad-slot:has(ins.adsbygoogle[data-ad-status='unfilled']) {
   display: none;
 }

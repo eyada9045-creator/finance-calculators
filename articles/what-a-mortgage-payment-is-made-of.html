@@ -98,10 +98,21 @@
     <p>Property tax and insurance arrive as large annual bills. Most lenders collect a twelfth of each every month, hold the money, and pay the bills when they fall due. The account is called escrow in the United States and a similar arrangement exists in most mortgage markets.</p>
     <p>The money is still yours. It is not a fee, and it does not earn interest for the lender in most jurisdictions. What it does do is make the monthly figure an estimate: if the tax assessment rises or the insurance premium changes, the monthly amount is recalculated, and the new figure can arrive with little warning.</p>
 
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside>
 
     <h2>The same $300,000 mortgage at seven rates, itemised</h2>

@@ -98,10 +98,21 @@
     <p>At 6.5% over 30 years the monthly payment is $1,580.17 and the total interest is $318,861.22. Paying the biweekly equivalent, which is the same payment plus one twelfth of it each month, clears the loan in 290 months, which is 24 years and 2 months.</p>
     <p>The interest in that case is $246,147.65, a saving of $72,713.57, and the loan ends 5 years and 10 months early. Those are the numbers the advertisements are quoting, and they are correct.</p>
 
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside>
 
     <h2>The biweekly effect on three mortgage sizes</h2>

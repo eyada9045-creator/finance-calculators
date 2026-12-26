@@ -84,10 +84,21 @@
 <h2>Why the gap grows</h2>
 <p>At 5% simple interest earns $500.00 a year, forever. Compound interest earns the same in year one and then more each year, because the base grows. Over twenty years the difference is $7,126.40, and every additional year widens it.</p>
 <p>The compounding frequency matters too, but less than the term. Monthly compounding at 5% is worth only slightly more than annual compounding over ten years, because the rate per month is small. The <a href="/compound-interest">compound interest calculator</a> shows the effect of changing the frequency, and the <a href="/simple-interest-calculator">simple interest calculator</a> shows the no-compounding case.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>Where each one applies</h2>
 <p>Simple interest is the usual method for short-term borrowing, some car loans quoted that way, and informal loans between people. Compound interest is the usual method for savings accounts, bonds that reinvest, and debts that are not paid in full, which is why an unpaid credit card balance grows faster than the headline rate suggests.</p>
 

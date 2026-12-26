@@ -85,10 +85,21 @@
 <h2>Why the saving is so large</h2>
 <p>A 24% APR is a 2% monthly rate, and 2% of $5,000 is $100.00 a month. At $100 a month, most of the payment is eaten by interest, so the balance barely moves for the first years and the interest compounds against you. At $200 the balance starts falling from the first month, and every month after that is cheaper than it would have been.</p>
 <p>Two conditions make the saving real: the money actually goes to the card rather than being spent, and the card is not used for new spending in the meantime. The <a href="/credit-card-payoff">credit card payoff calculator</a> lets you enter your own balance and both payments to see the same comparison for your numbers.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside>
 
     <h2>Questions people ask</h2>

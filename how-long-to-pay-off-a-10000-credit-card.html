@@ -83,10 +83,21 @@
   </table>
 </div>
 <p>The step from $200 to $350 saves $13,061.99 of interest and 96 months. The step from $350 to $500 saves a further $1,722.69. Each increase is worth less than the one before it, because the balance is falling faster by then, but every increase still helps.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>What to consider before choosing a payment</h2>
 <p>Pick a payment you can hold for the whole term, not the largest you could manage for three months. A payment that lapses restarts the clock. If the balance is large and the rate is high, a lower-rate consolidation or a balance transfer can change the arithmetic more than any payment adjustment, as long as the fee is smaller than the interest it saves.</p>
 <p>The <a href="/credit-card-payoff">credit card payoff calculator</a> works from your own balance, rate and payment, and the <a href="/loan-comparison">loan comparison calculator</a> compares two offers including their fees.</p>

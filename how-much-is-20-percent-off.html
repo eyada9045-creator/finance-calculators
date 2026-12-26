@@ -93,10 +93,21 @@
 </div>
 <h2>When this does not apply</h2>
 <p>A percentage off is a saving only on something you were going to buy. It also assumes the original price was real: a "was" price invented for the sale makes the percentage meaningless, and the only check that works is what the item costs elsewhere. Exclusions, minimum spends and one-per-customer limits change the arithmetic, and the discount is usually applied before tax rather than after.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>Twenty percent off, then another twenty</h2>
 <p>Two successive 20% discounts are not 40% off. The second discount applies to the already-reduced price: $100 becomes $80, then $64, which is 36% off in total. The <a href="/discount-calculator">discount calculator</a> handles a single discount and shows the saving and the final price, and the <a href="/sales-tax-vat">sales tax calculator</a> adds tax to whatever you end up paying.</p>
 

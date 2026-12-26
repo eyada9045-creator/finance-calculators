@@ -83,10 +83,21 @@
 </div>
 <h2>The same loop on a debt</h2>
 <p>Compounding is not a saver's privilege. An unpaid credit card balance compounds monthly at the card rate, which is why a balance that is not paid off grows faster than the annual rate suggests. The mechanism is identical; only the direction is different.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>What changes the result</h2>
 <p>Three things, in order of effect: the number of years, the rate, and the frequency of compounding. Doubling the years does far more than doubling the rate over a short period, because the growth is exponential rather than linear.</p>
 <p>The <a href="/compound-interest">compound interest calculator</a> takes a starting amount, a monthly contribution, a rate and a term, and the <a href="/simple-interest-calculator">simple interest calculator</a> shows the no-compounding version for comparison.</p>

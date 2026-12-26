@@ -98,10 +98,21 @@
     <p>A savings goal is a straight line of deposits plus a curve of interest. Early on the deposits dominate and progress feels mechanical. Later the interest dominates, but only if the horizon is long enough for it to matter, which is rarely true for a holiday or a deposit on a flat.</p>
     <p>The practical consequence is that short goals are won by the contribution and long goals are won by time. If a goal is eighteen months away, raising the monthly amount is the only lever that works. If it is eighteen years away, starting now matters more than the amount.</p>
 
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside>
 
     <h2>$18,000 to find, in five different lengths of time</h2>

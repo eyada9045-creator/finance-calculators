@@ -85,10 +85,21 @@
 <h2>What to do instead</h2>
 <p>Pick a fixed payment above the minimum and keep it there even as the minimum falls. That is the whole strategy: a payment that does not shrink. If the balance is large, a lower-rate consolidation can change the arithmetic more than any adjustment to the payment.</p>
 <p>The <a href="/credit-card-payoff">credit card payoff calculator</a> compares your current payment with a higher one, and the <a href="/loan-comparison">loan comparison calculator</a> compares a consolidation loan against a card rate including fees.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside>
 
     <h2>Questions people ask</h2>

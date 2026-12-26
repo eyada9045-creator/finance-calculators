@@ -83,10 +83,21 @@
 </div>
 <h2>What this means for a payment</h2>
 <p>Any payment below the monthly interest leaves the balance growing. At 24% on $3,000 the interest is $60.00, so a $50 payment reduces the balance by only -$10.00. A payment above the interest is what actually starts the debt falling.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>Why the APR is not exactly 12 times the monthly rate</h2>
 <p>Because the monthly charge compounds. The annual rate that results from compounding a monthly rate is slightly higher than twelve times it, which is why the APR and the monthly rate are not a clean multiple. For planning, dividing by twelve is close enough; for a statement, the issuer's own figures are the ones that count.</p>
 <p>The <a href="/credit-card-payoff">credit card payoff calculator</a> takes a balance, an APR and a payment and shows the months to clear it and the interest paid.</p>

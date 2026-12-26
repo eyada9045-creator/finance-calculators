@@ -83,10 +83,21 @@
 </div>
 <h2>Why the return assumption dominates</h2>
 <p>At 6% the projection above holds. At 4% the same $500 a month projects to $456,865.47, and at 8% to $1,146,941.24. A projection is a straight line through a bumpy reality, so treat the range as the answer and the single figure as an illustration.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>What the projection leaves out</h2>
 <p>Inflation, fees, tax and any change in contributions. A fund charging 1% a year instead of 0.2% takes a visible bite out of a 35-year projection. And the balance at 65 is not the goal on its own: what matters is the income it can support, which depends on how long the money has to last.</p>
 <p>The <a href="/retirement-savings">retirement calculator</a> takes your age, current savings, monthly contribution and expected return, and the <a href="/compound-interest">compound interest calculator</a> shows the same arithmetic without the retirement framing.</p>

@@ -83,10 +83,21 @@
 </div>
 <h2>Why 72 and not 100</h2>
 <p>Doubling needs a growth factor of 2, and the time it takes is the logarithm of 2 divided by the logarithm of one plus the rate. At small rates that ratio is close to 72 divided by the rate in percent. At higher rates the approximation drifts, which is why the 10% row is further off than the 4% row.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>What the number is good for</h2>
 <p>It turns a rate into a time, which is the comparison most people actually want: is a 4% savings rate worth locking money up for, against an 8% investment with more risk? Four percent doubles in 18 years, eight percent in 9. The higher return halves the wait, and that is before any risk is considered.</p>
 <p>Two cautions. The rule assumes the return compounds and is steady, which real investments are not. And it ignores inflation: at 3% inflation, money doubling in 24 years has not doubled in what it can buy. The <a href="/cagr">CAGR calculator</a> gives the exact annual rate from a start and end value, and the <a href="/compound-interest">compound interest calculator</a> projects a balance over any term.</p>

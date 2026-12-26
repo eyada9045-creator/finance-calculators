@@ -83,10 +83,21 @@
 </div>
 <h2>Why people still contribute monthly</h2>
 <p>Most people do not have the lump sum to begin with, and regular contributions come from income. Contributing monthly also spreads the entry price, so a bad day to invest matters less. That is a risk argument, not a return argument: on average, investing sooner has paid more, at the cost of being exposed sooner.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>If you do have a lump sum</h2>
 <p>The arithmetic favours investing it, but the practical question is whether you would stay invested through a fall. Money invested gradually and kept invested beats money invested at once and sold in a panic.</p>
 <p>The <a href="/compound-interest">compound interest calculator</a> handles both a starting amount and a monthly contribution, so the two can be compared with your own figures.</p>

@@ -85,10 +85,21 @@
 <h2>What else counts against the same salary</h2>
 <p>Car loans, student debt, card minimums and any other monthly obligation are counted alongside the mortgage. A $400 car payment reduces what a lender will approve by roughly $63,284.33 of loan at this rate, because the money is already committed.</p>
 <p>Take-home pay matters more than gross for living: tax, pension contributions and insurance come out first. A payment that fits 30% of gross can still feel tight if the deductions are large.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>When this does not apply</h2>
 <p>It assumes a fixed-rate loan, a 30-year term, and that property tax and insurance are inside the 28%. In a place with high property tax the loan is smaller than the table suggests. It also assumes a 20% deposit; with less, mortgage insurance is added to the monthly cost and the affordable loan falls further.</p>
 <p>The <a href="/mortgage-payment">mortgage calculator</a> takes a price, rate, term, tax and insurance and shows the full monthly figure, and the <a href="/how-much-house-can-i-afford-at-2000-a-month">monthly payment version of this question</a> works the other way round.</p>
@@ -114,7 +125,7 @@
       <ul>
         <li><a href="/mortgage-payment">Mortgage payment calculator</a></li>
         <li><a href="/how-much-house-can-i-afford-at-2000-a-month">How much house can I afford at $2,000 a month?</a></li>
-        <li><a href="/mortgage-payment-on-a-250000-house">What is the mortgage payment on a $250,000 house?</a></li>
+        <li><a href="/mortgage-payment-on-a-250000-house">What is the monthly payment on a $250,000 mortgage?</a></li>
         <li><a href="/15-year-vs-30-year-mortgage">Is a 15-year mortgage worth it over a 30-year?</a></li>
       </ul>
     </section>

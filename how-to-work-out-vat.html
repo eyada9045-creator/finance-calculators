@@ -83,10 +83,21 @@
 </div>
 <h2>Removing VAT from a gross price</h2>
 <p>The mistake is to take 20% off the gross figure. The 20% was charged on the net figure, so the reverse is division: gross divided by 1.2. On $240.00 that gives $200.00 net and $40.00 of VAT. Taking 20% of $240.00 would give $48.00, which is $8.00 too much.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>The divide-by-six shortcut</h2>
 <p>At 20%, dividing the gross by six gives the VAT: $240.00 divided by six is $40.00 against the exact $40.00. It is a good check and a poor receipt. The shortcut only works at 20%; at 5% the equivalent is dividing by 21.</p>
 <p>The <a href="/sales-tax-vat">sales tax and VAT calculator</a> has both directions built in, and the <a href="/discount-calculator">discount calculator</a> handles the reduction that usually happens before VAT is added.</p>

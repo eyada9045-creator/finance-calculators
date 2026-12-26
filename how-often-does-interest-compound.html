@@ -83,10 +83,21 @@
 </div>
 <h2>Why the gap shrinks</h2>
 <p>Going from annual to monthly compounding captures most of the available gain. Going from monthly to daily adds only a fraction more, because the extra periods are shorter and the rate applied to each is tiny. The limit, with continuous compounding, is only slightly above the daily figure.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>The rate and the term matter far more</h2>
 <p>At 5% over ten years, the frequency is worth $197.70. Raising the rate by one point, or adding five years, is worth many times that. If you are comparing accounts, compare the effective annual rate, which already includes the compounding, rather than the frequency.</p>
 <p>The <a href="/compound-interest">compound interest calculator</a> changes the frequency, the rate and the term, and the <a href="/cagr">CAGR calculator</a> turns a start and end value into the annual rate the result implies.</p>

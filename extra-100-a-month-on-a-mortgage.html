@@ -85,10 +85,21 @@
 <h2>Why starting early matters</h2>
 <p>An extra payment in year one removes interest from every remaining month; the same payment in year 25 removes interest from a handful. The saving above assumes the extra starts with the first payment. Starting later gives a smaller result for the same monthly amount.</p>
 <p>Two things to check before doing it: that the lender allows overpayments without a charge, and that the extra is applied to principal rather than to next month's payment. The <a href="/early-loan-payoff">early payoff calculator</a> runs any extra amount against your own loan, and the <a href="/amortization-schedule">amortization schedule calculator</a> shows the balance year by year.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside>
 
     <h2>Questions people ask</h2>

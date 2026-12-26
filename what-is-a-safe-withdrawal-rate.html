@@ -83,10 +83,21 @@
 </div>
 <h2>Why the sequence matters</h2>
 <p>Two retirements with the same average return can end very differently if the bad years come first. Selling assets in a falling market locks in the loss and leaves less to recover. That is why many plans hold a cash buffer for the early years, and why the withdrawal rate is usually set below what the average return alone would allow.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>How to use a rate</h2>
 <p>Work backwards: decide the annual income you need, divide it by the rate you are willing to rely on, and the result is the balance that supports it. At a 4% rate, $20,000.00 a year needs $500,000.00. At 3%, the same income needs $666,666.67.</p>
 <p>The <a href="/retirement-savings">retirement calculator</a> projects a balance from contributions, and this page turns a balance into income. Neither can tell you what markets will do.</p>

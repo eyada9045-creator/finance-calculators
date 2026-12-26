@@ -98,10 +98,21 @@
     <p>An emergency fund comes before both. If a car repair or a lost job goes on a credit card at 22.9%, the debt you were avoiding costs more than the loan interest you were saving. Three to six months of essential expenses in an accessible account is the usual target, and it is not an investment.</p>
     <p>An employer pension match also comes first, because it is an immediate return that no loan prepayment can match. If your employer adds 50% of what you contribute, a 50% return in year one beats 6.5% every year until the loan is gone.</p>
 
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside>
 
     <h2>The same $10,000 on both sides of the decision</h2>

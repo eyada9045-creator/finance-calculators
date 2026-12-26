@@ -1261,10 +1261,10 @@ ${grid(amount, [6, 9, 12], [2, 3, 5])}
   {
     slug: 'mortgage-payment-on-a-250000-house',
     parent: 'mortgage-payment',
-    title: 'Mortgage Payment on a $250,000 House',
+    title: 'Monthly Payment on a $250,000 Mortgage',
     description:
-      'The monthly principal and interest on a $250,000 mortgage at 6% and 6.5% over 15 and 30 years, plus what tax and insurance add to the payment.',
-    h1: 'What is the mortgage payment on a $250,000 house?',
+      'The monthly principal and interest on a $250,000 mortgage at 6.5%, the total once property tax and insurance are added, and the house price it buys.',
+    h1: 'What is the monthly payment on a $250,000 mortgage?',
     build() {
       const amount = 250000;
       const thirty = mortgagePayment({ principal: amount, annualRate: 6.5, years: 30 });
@@ -1276,9 +1276,10 @@ ${grid(amount, [6, 9, 12], [2, 3, 5])}
         )} a month. Over 15 years at the same rate the payment is ${m(
           fifteen.payment
         )}. Add ${m(3000)} of property tax and ${m(1200)} of insurance a year and the monthly figure becomes ${m(
-          withCosts.payment
+          withCosts.monthlyTotal
         )}.`,
-        html: `<p>The payment has two parts that go to the lender, principal and interest, and two that are collected with it but go elsewhere: property tax and homeowners insurance. Only the first two reduce the balance.</p>
+        html: `<p>This page is a loan of $250,000, not a house price. A loan of that size buys a $250,000 house with nothing down, a $277,778 house with a 10% deposit and a $312,500 house with a 20% deposit. The payment below is the same either way, because it is charged on the amount borrowed.</p>
+<p>The payment has two parts that go to the lender, principal and interest, and two that are collected with it but go elsewhere: property tax and homeowners insurance. Only the first two reduce the balance.</p>
 ${table(
           'Principal and interest on a $250,000 mortgage at 6.5%',
           ['Term', 'Monthly payment', 'Total interest', 'Total paid'],
@@ -1294,7 +1295,7 @@ ${table(
 <p>Property tax and insurance are usually collected monthly into an escrow account and paid on your behalf. On a $250,000 home, ${m(
           3000
         )} of tax and ${m(1200)} of insurance add ${m(
-          withCosts.payment - thirty.payment
+          withCosts.monthlyTax + withCosts.monthlyInsurance
         )} to the monthly payment. Those figures vary widely by location, so treat them as an illustration, not a quote.</p>
 <h2>What this does not include</h2>
 <p>Mortgage insurance, if the deposit is small, is a further monthly cost. Maintenance and repairs are not in the payment at all. The <a href="/mortgage-payment">mortgage calculator</a> takes price, rate, term, tax and insurance and shows the full monthly figure, and the <a href="/amortization-schedule">amortization schedule calculator</a> shows how the balance falls each year.</p>`,
@@ -1843,10 +1844,10 @@ ${table(
   {
     slug: 'mortgage-payment-on-a-300000-house',
     parent: 'mortgage-payment',
-    title: 'Mortgage Payment on a $300,000 House',
+    title: 'Monthly Payment on a $300,000 Mortgage',
     description:
-      'Principal and interest on a $300,000 mortgage at 6%, 6.5% and 7% over 30 years, plus what a 15-year term and a 10% deposit do to the payment.',
-    h1: 'What is the mortgage payment on a $300,000 house?',
+      'Principal and interest on a $300,000 mortgage at three rates, the 15-year comparison, what a 10% deposit does, and the salary the housing cost needs.',
+    h1: 'What is the monthly payment on a $300,000 mortgage?',
     build() {
       const amount = 300000;
       const at = (rate, years) => mortgagePayment({ principal: amount, annualRate: rate, years });
@@ -1858,7 +1859,8 @@ ${table(
         )} a month. Over 15 years the payment rises to ${m(at(6.5, 15).payment)}. With a 10% deposit the loan is $270,000 and the payment falls to ${m(
           tenPct.payment
         )}.`,
-        html: `<p>The payment is driven by the amount borrowed, the rate and the term. On a loan this size, a half point on the rate is worth about ${m(
+        html: `<p>This page is a loan of $300,000, not a house price. The same loan buys a $300,000 house with nothing down, a $333,333 house with a 10% deposit and a $375,000 house with a 20% deposit, and the payment is charged on the loan in each case.</p>
+<p>The payment is driven by the amount borrowed, the rate and the term. On a loan this size, a half point on the rate is worth about ${m(
           at(7, 30).payment - at(6.5, 30).payment
         )} a month, which is ${m((at(7, 30).payment - at(6.5, 30).payment) * 360)} over the full term.</p>
 ${table(
@@ -1881,9 +1883,13 @@ ${table(
         faqs: [
           {
             q: 'How much income do I need for a $300,000 mortgage?',
-            a: `Lenders usually cap total housing costs at a share of gross income, and a common guideline is about 30%. A payment of ${m(
-              six.payment
-            )} implies an income of roughly ${m(six.payment * 12 / 0.3)} a year before other debts are counted.`,
+            a: `Lenders usually cap total housing costs at a share of gross income, and a common guideline is about 30%. Housing cost means principal, interest, property tax and insurance together, not the loan payment alone. On a $375,000 house, which is what this loan buys with a 20% deposit, tax at 1.2% and insurance at 0.5% add ${m(
+              (375000 * 0.012) / 12 + (375000 * 0.005) / 12
+            )} a month, so the housing cost is ${m(
+              six.payment + (375000 * 0.012) / 12 + (375000 * 0.005) / 12
+            )} and the income that supports it at 30% is about ${m(
+              ((six.payment + (375000 * 0.012) / 12 + (375000 * 0.005) / 12) * 12) / 0.3
+            )} a year before other debts are counted.`,
           },
           {
             q: 'Does a bigger deposit lower the rate?',
@@ -2820,11 +2826,16 @@ ${table(
     parent: 'mortgage-payment',
     title: 'What Income Do I Need for a $300,000 Mortgage?',
     description:
-      'The payment on a $300,000 mortgage at 5.5%, 6.5% and 7.5%, the salary each one needs at a 28% and 36% housing share, and the deposit that changes the price.',
+      'The payment on a $300,000 mortgage at three rates, the total once property tax and insurance are added, and the salary that total needs at a 30% share.',
     h1: 'What income do I need for a $300,000 mortgage?',
     build() {
       const amount = 300000;
-      const payment = (r, yrs) => loanPayment({ principal: amount, annualRate: r, years: yrs });
+      const price = amount / 0.8;
+      const annualTax = price * 0.012;
+      const annualInsurance = price * 0.005;
+      const monthlyExtras = annualTax / 12 + annualInsurance / 12;
+      const payment = (r, yrs) =>
+        mortgagePayment({ principal: amount, annualRate: r, years: yrs, annualTax, annualInsurance });
       const base = payment(6.5, 30);
       const paymentRows = [
         [5.5, 30],
@@ -2836,9 +2847,15 @@ ${table(
         const loan = payment(r, yrs);
         return [`${pct(r, 1)} over ${yrs} years`, m(loan.payment), m(loan.totalInterest)];
       });
-      const incomeRows = [5.5, 6.5, 7.5].map((r) => {
-        const monthly = payment(r, 30).payment;
-        return [pct(r, 1), m(monthly), m((monthly / 0.28) * 12), m((monthly / 0.36) * 12)];
+      const costRows = [5.5, 6.5, 7.5].map((r) => {
+        const loan = payment(r, 30);
+        return [
+          pct(r, 1),
+          m(loan.payment),
+          m(loan.monthlyTotal),
+          m((loan.monthlyTotal * 12) / 0.3),
+          m((loan.monthlyTotal * 12) / 0.36),
+        ];
       });
       const depositRows = [5, 10, 20].map((d) => [
         `${d}%`,
@@ -2848,27 +2865,35 @@ ${table(
       return {
         lede: `A $300,000 mortgage at 6.5% over 30 years costs ${m(
           base.payment
-        )} a month before tax and insurance. At a 28% housing share that needs a gross salary of about ${m(
-          (base.payment / 0.28) * 12
-        )}; at a 36% share, about ${m((base.payment / 0.36) * 12)}.`,
-        html: `<p>The income depends on the rate and the term, and on how much of your income a lender is willing to see going to housing. The payment is the same arithmetic as any other loan: principal, rate and term.</p>
+        )} a month in principal and interest, and ${m(
+          base.monthlyTotal
+        )} once property tax and insurance are added. At a 30% housing share that total needs a gross salary of about ${m(
+          (base.monthlyTotal * 12) / 0.3
+        )}; at 36%, about ${m((base.monthlyTotal * 12) / 0.36)}.`,
+        html: `<p>Income requirements are set against the whole housing cost, not the loan payment. Principal and interest, property tax and insurance are all counted, and a lender adds any other debt on top. The tax and insurance here are an illustration: 1.2% and 0.5% a year on a $375,000 price, which is what a $300,000 loan buys with a 20% deposit, so ${m(
+          monthlyExtras
+        )} a month on top of the loan payment.</p>
 ${table(
           'Monthly payment and total interest on a $300,000 mortgage',
-          ['Rate and term', 'Monthly payment', 'Total interest'],
+          ['Rate and term', 'Principal and interest', 'Total interest'],
           paymentRows
         )}
 <p>Dropping from 30 years to 15 nearly doubles the payment and cuts the total interest by more than half. The 15-year version needs a much higher income for the same borrowing, which is the trade most people are actually making when they choose a term.</p>
-<h2>The salary each payment needs</h2>
+<h2>The salary each rate needs, on the total housing cost</h2>
 ${table(
-          'Gross salary needed for a $300,000 mortgage over 30 years',
-          ['Rate', 'Monthly payment', 'Salary at 28% of income', 'Salary at 36% of income'],
-          incomeRows
+          'Gross salary needed for a $300,000 mortgage, tax and insurance included',
+          ['Rate over 30 years', 'Principal and interest', 'Total housing cost', 'Salary at 30% of income', 'Salary at 36% of income'],
+          costRows
         )}
-<p>The 28% share is the cautious end and the 36% end is closer to what many lenders will allow once other debts are counted. Between the two is a wide band, and where you sit in it should depend on your other obligations rather than on the maximum available.</p>
-<p>Tax and insurance are not in these figures. On a house at this price they can add several hundred dollars a month, and every $500 of extra monthly cost needs about ${m(
-          (500 / 0.28) * 12
-        )} more salary at the 28% share.</p>
-<h2>The deposit changes the price, not the mortgage</h2>
+<p>At the 30% rule, the share most budgeting advice uses, the salary covers the whole ${m(
+          base.monthlyTotal
+        )} rather than the ${m(
+          base.payment
+        )} loan payment. Working from the loan payment alone understates the income needed by about ${m(
+          ((base.monthlyTotal - base.payment) * 12) / 0.3
+        )} a year at this rate. The 36% column is closer to what many lenders allow once other debts are counted.</p>
+<p>Change either assumption and the answer moves: in a place with 2% property tax the tax line roughly doubles, and in a state with no income tax but high insurance it can move the other way. Enter your own figures in the mortgage calculator rather than taking these.</p>
+<h2>The deposit changes the price, not the loan</h2>
 <p>A $300,000 mortgage is a $300,000 loan whatever the price is. The deposit decides what you can buy with it:</p>
 ${table(
           'House price for a $300,000 mortgage, by deposit',
@@ -2879,29 +2904,33 @@ ${table(
           amount / 0.95
         )}, and mortgage insurance is usually charged until the loan falls to 80% of the value, which adds to the monthly cost and therefore to the salary needed.</p>
 <h2>When this does not apply</h2>
-<p>The figures assume a fixed rate for the whole term and no other debt. A lender qualifying you at a higher stress rate, a variable rate that resets, a shorter term, or a car loan alongside will all change the income required. Self-employed income is usually assessed on an average of recent years rather than the latest one, which can reduce the mortgage offered even when the money is real.</p>
-<p>The <a href="/mortgage-payment">mortgage calculator</a> adds tax and insurance to the payment, <a href="/mortgage-payment-on-a-300000-house">the $300,000 house payment page</a> covers the price rather than the loan, and <a href="/how-much-mortgage-can-i-afford">the affordability table</a> works from salary to mortgage instead.</p>`,
+<p>The figures assume a fixed rate for the whole term, no other debt, and the tax and insurance rates stated above. A lender qualifying you at a higher stress rate, a variable rate that resets, a shorter term, or a car loan alongside will all change the income required. Self-employed income is usually assessed on an average of recent years rather than the latest one, which can reduce the mortgage offered even when the money is real.</p>
+<p>The <a href="/mortgage-payment">mortgage calculator</a> adds tax and insurance to the payment, <a href="/mortgage-payment-on-a-300000-house">the $300,000 payment page</a> covers the loan itself, and <a href="/how-much-mortgage-can-i-afford">the affordability table</a> works from salary to mortgage instead.</p>`,
         faqs: [
           {
-            q: 'Is $300,000 a big mortgage?',
-            a: 'It is close to the middle of what buyers borrow in many markets, and at 6.5% over 30 years it costs about ' + m(base.payment) + ' a month before tax and insurance.',
+            q: 'What salary do I need for a $300,000 mortgage?',
+            a: `About ${m(
+              (base.monthlyTotal * 12) / 0.3
+            )} at a 30% housing share and ${m(
+              (base.monthlyTotal * 12) / 0.36
+            )} at 36%, counting property tax and insurance as well as principal and interest.`,
           },
           {
-            q: 'What salary do I need for a $300,000 mortgage with no other debt?',
-            a: `About ${m(
-              (base.payment / 0.36) * 12
-            )} at a 36% share and ${m(
-              (base.payment / 0.28) * 12
-            )} at a 28% share, before property tax and insurance are added to the payment.`,
+            q: 'Does the income figure include tax and insurance?',
+            a: `Yes. The housing cost used here is ${m(
+              base.monthlyTotal
+            )} a month, of which ${m(base.payment)} is principal and interest and ${m(
+              monthlyExtras
+            )} is property tax and insurance.`,
           },
           {
             q: 'Does a 15-year term need double the income?',
-            a: `Not quite. The payment at 6.5% over 15 years is ${m(
+            a: `Not quite. Principal and interest at 6.5% over 15 years is ${m(
               payment(6.5, 15).payment
-            )} against ${m(base.payment)} over 30, so the income needed rises by about ${pct(
-              (payment(6.5, 15).payment / base.payment - 1) * 100,
+            )} against ${m(base.payment)} over 30, so the housing cost rises by about ${pct(
+              (payment(6.5, 15).monthlyTotal / base.monthlyTotal - 1) * 100,
               1
-            )}.`,
+            )} once tax and insurance are counted, which is less than the loan payment alone suggests.`,
           },
         ],
       };

@@ -84,10 +84,21 @@
 <h2>Where the 25% stops being true</h2>
 <p>The calculation assumes both items cost the same. When they differ, the shop applies the half price to the cheaper one, which is the usual rule, and the effective discount falls. Buying a $100 item and a $20 item under buy one get one half off means paying $100 plus $10, which is $110 for $120 of goods: about 8% off, not 25%.</p>
 <p>The other catch is that the offer only applies if you were going to buy two. The saving is real on a purchase you had planned and imaginary on one the offer created. The <a href="/discount-calculator">discount calculator</a> turns any offer into a percentage so the two can be compared, and the <a href="/sales-tax-vat">sales tax calculator</a> adds tax to the price you actually pay.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside>
 
     <h2>Questions people ask</h2>

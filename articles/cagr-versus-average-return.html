@@ -98,10 +98,21 @@
     <p>The more volatile the returns, the wider the gap between the average and the CAGR. A portfolio with steady 7% years has an average of 7% and a CAGR of 7%. A portfolio that swings between plus 30% and minus 10% has an average that overstates what the money did.</p>
     <p>This is sometimes called volatility drag, and it is why two funds with the same average return can produce different balances. The one with the smoother path keeps more of its gains, because a fall of 30% requires a rise of 43% just to get back to where it started.</p>
 
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside>
 
     <h2>Three five-year paths from the same $10,000</h2>

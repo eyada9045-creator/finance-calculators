@@ -99,10 +99,21 @@
     <p>Over a single year, the three compounding frequencies barely separate. $10,000 at 7% for one year gives $10,700 with annual compounding, $10,722.90 with monthly, and $10,725.01 with daily. The difference between annual and daily is $25.01, or a quarter of one percent of the balance.</p>
     <p>Over ten years the same frequency gap grows to $464.67, and over thirty years it becomes serious money. Frequency is not the lever most people think it is. Time and rate are. A 1% higher rate over twenty years beats daily compounding over monthly by a wide margin.</p>
 
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside>
 
     <h2>$10,000 at 7%: simple interest against compounding, over five horizons</h2>

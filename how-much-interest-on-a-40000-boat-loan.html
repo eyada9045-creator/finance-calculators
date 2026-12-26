@@ -83,10 +83,21 @@
   </table>
 </div>
 <p>Term length is the biggest lever here. Halving the term from ten years to five cuts the interest from $19,513.13 to $9,239.68, a saving of $10,273.46, in exchange for $324.72 more each month.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>What the arithmetic leaves out</h2>
 <p>Insurance, mooring or storage, maintenance and fuel are running costs that a loan calculator does not touch, and on a boat they are often a large fraction of the payment. The loan covers the purchase only. Budget for the running costs separately before deciding what payment is affordable.</p>
 <p>The <a href="/boat-loan-calculator">boat loan calculator</a> shows the payment, the total interest and a year-by-year schedule for any amount, rate and term, and the <a href="/early-loan-payoff">early payoff calculator</a> shows what extra payments would save.</p>

@@ -99,10 +99,21 @@
     <p>In most jurisdictions, tax applies to the price actually paid. Work out the discount first, then add the tax. A $120 item at 25% off is $90, and at 8.25% sales tax the total is $97.43, not the $108.25 you would get by taxing the original price.</p>
     <p>This ordering matters for budgeting, and it matters more for a business than for a shopper. The tax is smaller than the discount suggests because it is charged on a smaller base, and a till that applies the tax first overcharges the customer by the rate multiplied by the discount.</p>
 
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside>
 
     <h2>Stacked discounts against added ones</h2>

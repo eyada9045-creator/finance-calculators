@@ -84,10 +84,21 @@
 <h2>How to pick a number</h2>
 <p>Start from what the money is invested in, not from what you hope for. Cash and short bonds have historically returned less than a share-heavy portfolio, and a share-heavy portfolio has had long stretches below its own average. A common approach is to plan on a figure below the long-run average for the mix you hold, then treat anything better as upside.</p>
 <p>Then subtract fees and add inflation deliberately. A 6% nominal return with 2% inflation is about 4% in real terms, and it is the real figure that decides what the balance buys.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>What to do with the answer</h2>
 <p>Use the lower figure to set the contribution, and check the projection every few years against the actual balance. If the balance is behind the low case, raise the contribution rather than raising the assumed return.</p>
 <p>The <a href="/retirement-savings">retirement calculator</a> lets you move the return and see the effect immediately, and the <a href="/cagr">CAGR calculator</a> turns any start and end value into the annual rate it implies.</p>

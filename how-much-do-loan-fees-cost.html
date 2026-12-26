@@ -84,10 +84,21 @@
 <p>The fee of $900.00 is worth about -$562.08 of interest difference in the other direction, so the fee decides the comparison.</p>
 <h2>The break-even fee</h2>
 <p>The fee at which the two offers cost the same is the interest saved by taking the lower rate. Here that is $562.08. A fee below that makes the lower rate worth taking; above it, the higher rate without fees wins.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>What counts as a fee</h2>
 <p>Origination or arrangement fees, valuation, documentation, broker commission and any insurance sold with the loan. Some are deducted from the amount you receive, which means you borrow more than you get: a $20,000 loan with a $900 fee paid from the proceeds leaves $19,100 in hand while the interest runs on $20,000.</p>
 <p>The <a href="/loan-comparison">loan comparison calculator</a> puts two offers side by side with their fees, and the <a href="/loan-payment">loan payment calculator</a> shows the payment and interest for a single loan.</p>

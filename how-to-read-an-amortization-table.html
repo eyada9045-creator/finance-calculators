@@ -85,10 +85,21 @@
 <p><strong>What you would still owe.</strong> The balance column answers the question people ask when they sell a house or trade a car: after this many years, how much is left. On this loan, five years of payments of $1,798.65 leave $279,163.07 owing, which is why early sales rarely release much equity.</p>
 <p><strong>How much of the payment is doing work.</strong> In year one of this loan, $17,899.78 of the $21,583.82 paid goes to interest. By year fifteen the interest for the year is $13,068.08, so most of each payment now reduces the balance.</p>
 <p><strong>What an extra payment would do.</strong> An extra payment lands in the principal column, which lowers every balance below it and shortens the term. The <a href="/early-loan-payoff">early payoff calculator</a> works out how many months a fixed extra amount removes.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>The columns that are easy to misread</h2>
 <p>The paid column is cumulative for the year, not a monthly figure. The interest column is what was charged, not what was avoided. And the balance is the position after the last payment of that year, not the average across it. The <a href="/amortization-schedule">amortization schedule calculator</a> prints both the yearly view and the month-by-month rows, so the two can be checked against each other.</p>
 

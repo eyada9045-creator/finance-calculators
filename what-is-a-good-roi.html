@@ -83,10 +83,21 @@
 </div>
 <h2>Time is the first correction</h2>
 <p>Annualising turns any total return into a rate you can compare with anything else. It is also the only honest way to compare investments held for different lengths of time. A 50% total return over ten years is about 4.1% a year, which is a very different statement from 50%.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>Costs and risk are the second and third</h2>
 <p>A return measured before fees, tax and dealing costs is not the return you keep. And a return achieved by taking a large risk is not the same as the same return with less risk: the number alone does not tell you which happened.</p>
 <p>So a good ROI is one that, after costs and over a comparable period, beats the realistic alternative for the same risk. That alternative might be a savings rate, a broad index fund, or simply repaying debt at a known rate.</p>

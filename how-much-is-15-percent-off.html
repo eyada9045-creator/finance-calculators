@@ -83,10 +83,21 @@
 </div>
 <h2>Fifteen percent off twice is not 30% off</h2>
 <p>The second discount applies to the reduced price, so the saving is smaller than the rates suggest. On $60, the first 15% takes it to $51.00, and the second takes it to $43.35: 27.7% off in total, not 30%.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>When this does not apply</h2>
 <p>A discount is only a saving on something you would have bought at the full price. It also assumes the original price was genuine: an inflated "was" price makes the percentage meaningless. Exclusions, minimum spends and one-per-customer limits change the arithmetic, and in most places the discount applies before sales tax rather than after.</p>
 <p>The <a href="/discount-calculator">discount calculator</a> takes any price and percentage, and the <a href="/how-much-is-20-percent-off">20% version of this page</a> covers the other common rate with a cross-percentage table.</p>

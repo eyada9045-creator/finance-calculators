@@ -83,10 +83,21 @@
 </div>
 <h2>The insurance threshold</h2>
 <p>In many markets mortgage insurance is required when the loan is above about 80% of the property value, which is where the 20% figure comes from. It is charged as a percentage of the loan each year and does not reduce the balance. Reaching 20% removes that cost as well as lowering the payment.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>Where the deposit comes from matters</h2>
 <p>Money taken from an emergency fund to reach 20% can leave you worse off than paying mortgage insurance for a while, because the mortgage is secured against the house and the emergency fund is not secured against anything. The <a href="/mortgage-payment">mortgage calculator</a> takes any price, deposit, rate and term, and the <a href="/savings-goal">savings goal calculator</a> works out how long a deposit target takes to save.</p>
 
@@ -111,7 +122,7 @@
       <ul>
         <li><a href="/mortgage-payment">Mortgage payment calculator</a></li>
         <li><a href="/how-much-house-can-i-afford-at-2000-a-month">How much house can I afford at $2,000 a month?</a></li>
-        <li><a href="/mortgage-payment-on-a-250000-house">What is the mortgage payment on a $250,000 house?</a></li>
+        <li><a href="/mortgage-payment-on-a-250000-house">What is the monthly payment on a $250,000 mortgage?</a></li>
         <li><a href="/15-year-vs-30-year-mortgage">Is a 15-year mortgage worth it over a 30-year?</a></li>
       </ul>
     </section>

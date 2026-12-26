@@ -84,10 +84,21 @@
 <p>From 30, the total paid in is $294,796.77 and the rest of the million is growth. From 45, $519,434.54 is paid in and the growth is much smaller. That difference is the whole argument for starting early, and it is arithmetic rather than advice.</p>
 <h2>What $1,000,000 actually pays</h2>
 <p>A common planning approach is to draw a percentage of the balance each year. At 4%, $1,000,000 supports $40,000.00 a year before tax, which is $3,333.33 a month. At 3% it supports $30,000.00 a year. Those rates are planning conventions drawn from historical returns, not guarantees, and they assume the money has to last decades.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>When this does not apply</h2>
 <p>It ignores inflation, so $1,000,000 in 30 years buys less than it does today. It ignores fees, which come straight out of the return. It ignores tax, both on the growth and on the withdrawals. And it assumes a steady 6%, which no market delivers: a bad decade early in the saving period hurts more than the same bad decade later.</p>
 <p>The <a href="/retirement-savings">retirement calculator</a> takes your age, savings, monthly contribution and expected return, and the <a href="/what-is-a-safe-withdrawal-rate">withdrawal rate page</a> turns a balance into an income.</p>

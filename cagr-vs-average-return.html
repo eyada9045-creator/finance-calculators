@@ -83,10 +83,21 @@
 </div>
 <h2>Which one to use</h2>
 <p>CAGR, whenever the question is what the money actually did. It is the single rate that turns the starting value into the ending value over the period, so it can be checked by compounding it forward. The arithmetic average is useful for describing a single year's typical move, not for describing a multi-year outcome.</p>
-<aside class="ad-slot" aria-label="Advertisement">
+<aside class="ad-slot" aria-label="Advertisement" hidden>
   <span class="ad-slot-label">Advertisement</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7977763391059806" data-ad-slot="6131827212" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var slot = document.currentScript.closest('.ad-slot');
+  var unit = slot.querySelector('ins.adsbygoogle');
+  function sync() {
+    var filled = unit.getAttribute('data-ad-status') === 'filled';
+    if (filled) { slot.removeAttribute('hidden'); slot.setAttribute('data-ad-status', 'filled'); }
+    else { slot.setAttribute('hidden', ''); slot.removeAttribute('data-ad-status'); }
+  }
+  sync();
+  new MutationObserver(sync).observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+})();</script>
 </aside><h2>Why the gap is larger with more volatility</h2>
 <p>The gap between the two grows with the size of the swings. A steady 5% a year and an average of 5% with large swings produce very different balances, and the swinging one always ends lower for the same arithmetic average. That is the cost of volatility, and it is the reason two funds with the same average return can have different outcomes.</p>
 <p>The <a href="/cagr">CAGR calculator</a> turns any start and end value into the annual rate, and the <a href="/roi">ROI calculator</a> adds the cost basis to the same idea.</p>
