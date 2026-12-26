@@ -1174,7 +1174,7 @@ ${section.p.map((paragraph) => `    <p>${paragraph}</p>`).join('\n')}`;
     <h1>${esc(article.h1)}</h1>
     <p class="lede">${esc(article.standfirst)}</p>
     <p class="article-meta">Published ${dateText(article.date)} &middot; Updated ${dateText(SITE.updated)} &middot; ${readingMinutes(article)} min read</p>
-    <p class="article-review">Every figure in this guide was checked against the calculators on ${dateText(SITE.updated)}.</p>
+    <p class="article-review">Every figure in this guide is computed by the calculators on this site, and was last checked on ${dateText(SITE.updated)}.</p>
   </div>
 
   <article class="prose">
@@ -1390,7 +1390,7 @@ ${section.p
     <p class="eyebrow">Case study</p>
     <h1>${esc(study.h1)}</h1>
     <p class="lede">${esc(study.standfirst)}</p>
-    <p class="article-meta">Published ${dateText(study.date)} &middot; Updated ${dateText(SITE.updated)} &middot; Every figure computed by the calculators on this site</p>
+    <p class="article-meta">A worked scenario, not a dated event &middot; every figure computed by the calculators on this site</p>
   </div>
 
   <article class="prose">
@@ -1420,17 +1420,14 @@ ${disclaimer}`;
 
   const jsonld = ld([
     {
-      '@type': 'Article',
-      headline: study.h1,
+      '@type': 'WebPage',
+      name: study.h1,
+      url: absolute(`/case-studies/${study.slug}`),
       description: study.description,
-      datePublished: study.date,
-      dateModified: SITE.updated,
       inLanguage: 'en',
       image: absolute('/assets/og-image.png'),
-      author: { '@id': ORG_ID },
-      publisher: { '@id': ORG_ID },
       isPartOf: { '@id': SITE_ID },
-      mainEntityOfPage: absolute(`/case-studies/${study.slug}`),
+      about: { '@id': ORG_ID },
     },
     breadcrumbLd([
       { name: 'Home', path: '/' },
@@ -1448,8 +1445,7 @@ ${disclaimer}`;
     jsonld,
     ogType: 'article',
     articleMeta: `
-<meta property="article:published_time" content="${study.date}">
-<meta property="article:modified_time" content="${SITE.updated}">`,
+`,
   });
 }
 
@@ -1461,7 +1457,7 @@ function caseStudiesIndexPage() {
         </div>
         <h2><a href="/case-studies/${study.slug}">${esc(study.title)}</a></h2>
         <p>${esc(study.standfirst)}</p>
-        <p class="article-meta">${dateText(study.date)} &middot; ${study.calculators
+        <p class="article-meta">Worked scenario &middot; ${study.calculators
       .map((slug) => CONTENT[slug].h1.replace(' calculator', ''))
       .join(', ')}</p>
         <a class="article-card-cta" href="/case-studies/${study.slug}">Read the case study</a>
@@ -1567,7 +1563,6 @@ ${urls
   .map(
     (path) => `  <url>
     <loc>${absolute(path)}</loc>
-    <lastmod>${SITE.updated}</lastmod>
   </url>`
   )
   .join('\n')}

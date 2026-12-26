@@ -56,7 +56,6 @@ export const CASE_STUDIES = [
     h1: 'Two buyers, one car: the 48-month loan and the 72-month loan',
     standfirst:
       'The longer loan saves $160 a month and costs $2,792 more. The figure that settles which is better is the balance still owing when the car is sold.',
-    date: '2026-12-25',
     calculators: ['car-loan-calculator', 'early-loan-payoff', 'loan-comparison'],
     sections: [
       {
@@ -209,7 +208,6 @@ export const CASE_STUDIES = [
     h1: 'One $5,000 card balance, four ways to pay it',
     standfirst:
       'The same debt takes between ten months and fourteen years depending on the payment. The rate never changes in any of these plans.',
-    date: '2026-12-25',
     calculators: ['credit-card-payoff', 'early-loan-payoff', 'savings-goal'],
     sections: [
       {
@@ -352,7 +350,6 @@ export const CASE_STUDIES = [
     h1: 'Two savers, ten years apart',
     standfirst:
       'The same monthly amount, the same return, and a gap of nearly $300,000 at retirement. The catch-up payment is the number worth knowing.',
-    date: '2026-12-25',
     calculators: ['retirement-savings', 'compound-interest', 'savings-goal'],
     sections: [
       {

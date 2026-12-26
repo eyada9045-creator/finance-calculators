@@ -13,7 +13,7 @@ export const SITE = {
   contactEmail: 'qr.generator.contact@gmail.com',
   authorName: 'Finance Calculators',
   authorBio:
-    'A small site built and maintained by the people who write its calculators, its guides and the tests that check every number against a second calculation.',
+    'A finance calculator site built and maintained by the person who writes its calculators, its guides and the tests that check every number against a second calculation.',
   year: 2026,
   updated: '2026-12-25',
   // Search Console verification token. One place to change if it is ever reissued.
@@ -66,8 +66,8 @@ export const ABOUT = {
     {
       h: 'Who runs this site',
       p: [
-        'This site is built and maintained by a small team that also writes the calculators, the guides, and the tests that check every number against a second calculation. The email on the contact page reaches them directly.',
-        'This site is not a licensed financial adviser and sells no financial products. The site exists to make the arithmetic visible, which is why every page prints its formula and works an example with real numbers instead of asking you to trust a result.',
+        'One person builds and maintains this site: the calculators, the guides, and the tests that check every number against a second calculation. The site is published under its own name rather than a personal byline, and the email on the contact page reaches that person directly.',
+        'That person is not a licensed financial adviser and the site sells no financial products. It exists to make the arithmetic visible, which is why every page prints its formula and works an example with real numbers instead of asking you to trust a result.',
       ],
     },
     {
@@ -111,7 +111,7 @@ export const EDITORIAL = {
     {
       h: 'Who writes this site',
       p: [
-        'The site is written and maintained by its editors: the people who build the calculators, write the guides and run the tests. It is published under the site name rather than an individual byline, and the contact address reaches the person responsible for the page you are reading.',
+        'One person writes and maintains this site: the calculators, the guides and the tests behind them. It is published under the site name rather than an individual byline, and the contact address reaches the person responsible for the page you are reading.',
         'There is no sponsored content, no paid placement and no guest posts. Nothing on the site is written by an advertiser or on behalf of one, and no advertiser has ever seen a page before it was published.',
       ],
     },
