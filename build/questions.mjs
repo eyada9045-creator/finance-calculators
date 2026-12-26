@@ -18,6 +18,8 @@ import {
   cagr,
   earlyPayoff,
   percentage,
+  amortize,
+  annuityPayment,
 } from '../assets/core.js';
 import { fmtMoney, fmtNumber, fmtPct } from '../assets/format.js';
 
@@ -1073,6 +1075,7 @@ ${table(
         )}. Depositing the same $400 a month with no return takes ${term(
           zero.monthsToReach
         )}. The gap is the interest doing some of the work, and it is smaller than most people expect over a few years, because the balance is only high for the last stretch.</p>
+<p>For a house deposit rather than a cash cushion, <a href="/how-much-do-i-need-to-save-for-a-house-deposit">the deposit saving page</a> runs the same arithmetic against a deposit target.</p>
 <p>Two things speed a goal up more than the rate: starting from an existing balance, and raising the monthly amount. The <a href="/savings-goal">savings goal calculator</a> takes a starting balance, a target, a rate and a monthly amount, and shows both the months to reach the goal and the monthly amount needed to hit a deadline.</p>`,
         faqs: [
           {
@@ -1298,6 +1301,7 @@ ${table(
           withCosts.monthlyTax + withCosts.monthlyInsurance
         )} to the monthly payment. Those figures vary widely by location, so treat them as an illustration, not a quote.</p>
 <h2>What this does not include</h2>
+<p>Closing costs are the other cash cost of buying, and <a href="/how-much-do-closing-costs-add-to-a-mortgage">the closing costs page</a> works those out for a $400,000 house at three levels.</p>
 <p>Mortgage insurance, if the deposit is small, is a further monthly cost. Maintenance and repairs are not in the payment at all. The <a href="/mortgage-payment">mortgage calculator</a> takes price, rate, term, tax and insurance and shows the full monthly figure, and the <a href="/amortization-schedule">amortization schedule calculator</a> shows how the balance falls each year.</p>`,
         faqs: [
           {
@@ -1879,6 +1883,7 @@ ${table(
           at(6.5, 15).payment - six.payment
         )} more a month and saves ${m(six.totalInterest - at(6.5, 15).totalInterest)} of interest.</p>
 <h2>Beyond principal and interest</h2>
+<p>With less than 20% down there is also mortgage insurance, and <a href="/how-much-is-mortgage-insurance-on-a-300000-loan">the mortgage insurance page</a> prices it on this loan size.</p>
 <p>Property tax and insurance are collected on top, and they scale with the value of the property rather than the loan. Maintenance is not in the payment at all. The <a href="/mortgage-payment">mortgage calculator</a> adds tax and insurance to the monthly figure, and the <a href="/amortization-schedule">amortization schedule calculator</a> shows the balance year by year.</p>`,
         faqs: [
           {
@@ -2605,6 +2610,7 @@ ${table(
 <p>Savings, the sale of a previous home, and in some cases a gift from family, which lenders usually want documented. Borrowing the deposit is a different matter: a loan taken out for the deposit counts against the same income as the mortgage, and it raises the monthly outgoings the lender is underwriting.</p>
 <h2>When this does not apply</h2>
 <p>It ignores closing costs, which are typically a further few percent of the price and cannot be borrowed in most cases. It ignores property tax and insurance, which vary by location and are collected with the payment. And it assumes the deposit does not empty an emergency fund: cash spent on a deposit is not available for the repair the house will need in its first year.</p>
+<p>A deposit under 20% brings mortgage insurance with it, which <a href="/how-much-is-mortgage-insurance-on-a-300000-loan">the mortgage insurance page</a> prices on a $300,000 loan, and <a href="/how-much-do-i-need-to-save-for-a-house-deposit">the deposit saving page</a> turns the cash figure into a monthly saving.</p>
 <p>The <a href="/mortgage-payment">mortgage calculator</a> runs any price, deposit, rate and term, and the <a href="/savings-goal">savings goal calculator</a> works out how long a deposit target takes to save.</p>`,
         faqs: [
           {
@@ -2801,6 +2807,7 @@ ${table(
 <p>Lenders also look at the deposit source, the length of your credit history and whether income is salaried or variable. Two people on the same salary can be approved for different amounts for those reasons alone.</p>
 <h2>When this does not apply</h2>
 <p>This is a fixed-rate, 30-year calculation. A 15-year loan supports a smaller mortgage for the same payment because each payment carries more principal. It also ignores local property tax rates, homeowners association fees, and any lender stress test that qualifies you at a rate above the one you will actually pay.</p>
+<p>Lenders measure all of this as debt to income, and <a href="/what-is-a-good-debt-to-income-ratio">the debt-to-income page</a> shows where the 36% and 43% lines fall for a salary and what other debts remove.</p>
 <p>The <a href="/mortgage-payment">mortgage calculator</a> takes a price, rate, term, tax and insurance and shows the full monthly figure, and <a href="/how-much-house-can-i-afford-with-a-100000-salary">the $100,000 salary version of this page</a> goes through one income in more detail.</p>`,
         faqs: [
           {
@@ -2931,6 +2938,295 @@ ${table(
               (payment(6.5, 15).monthlyTotal / base.monthlyTotal - 1) * 100,
               1
             )} once tax and insurance are counted, which is less than the loan payment alone suggests.`,
+          },
+        ],
+      };
+    },
+  },
+
+  {
+    slug: 'how-much-is-mortgage-insurance-on-a-300000-loan',
+    parent: 'mortgage-payment',
+    title: 'How Much Is Mortgage Insurance on a $300,000 Loan?',
+    description:
+      'What private mortgage insurance costs on a $300,000 loan at four annual rates, the deposit that avoids it, and the month the balance brings it to an end.',
+    h1: 'How much is mortgage insurance on a $300,000 loan?',
+    build() {
+      const loan = 300000;
+      const rate = 6.5;
+      const years = 30;
+      const payment = loanPayment({ principal: loan, annualRate: rate, years });
+      const price = loan / 0.9;
+      const threshold = price * 0.8;
+      const schedule = amortize(loan, rate / 100 / 12, payment.payment, 600);
+      const dropRow = schedule.rows.find((row) => row.balance <= threshold);
+      const dropMonth = dropRow ? dropRow.month : null;
+      const monthly = (annualPct) => (loan * annualPct) / 100 / 12;
+      const pmiRows = [0.3, 0.6, 1.0, 1.5].map((annualPct) => [
+        pct(annualPct, 1),
+        m(monthly(annualPct)),
+        m(monthly(annualPct) * dropMonth),
+      ]);
+      return {
+        lede: `On a $300,000 loan, mortgage insurance at 0.6% a year costs ${m(
+          monthly(0.6)
+        )} a month. It usually runs until the balance falls to 80% of the price the house sold for, which on a $333,333 house with 10% down is ${m(
+          threshold
+        )} and takes about ${n(Math.round(dropMonth / 12))} years of payments at 6.5%.`,
+        html: `<p>Mortgage insurance protects the lender, not you. It is charged when the deposit is small, usually under 20%, and it is collected with the monthly payment even though it pays nothing off the loan. The cost is quoted as a percentage of the loan a year, and the percentage depends on how much was borrowed against the value of the house.</p>
+${table(
+          'Monthly mortgage insurance on a $300,000 loan, by annual rate',
+          ['Annual rate', 'Monthly cost', 'Paid before it comes off'],
+          pmiRows
+        )}
+<p>The range is wide because the price depends on the deposit and on the insurer. At 5% down the rate is usually near the top of that table; at 15% down it is near the bottom. The third column uses the ${n(
+          dropMonth
+        )} months it takes this loan to fall to the 80% threshold, so a higher rate costs more in total as well as monthly.</p>
+<h2>When it comes off</h2>
+<p>Two rules usually apply. The borrower can ask for it to be removed once the balance reaches 80% of the original price, and it must end automatically at 78%. On this loan the 80% point arrives at payment ${n(
+          dropMonth
+        )}, which is ${n(Math.round(dropMonth / 12))} years in, because the early payments are mostly interest.</p>
+<p>Paying extra shortens that. An extra $100 a month brings the balance down faster and moves the removal date forward, which is one of the few places where an overpayment returns cash rather than only saving interest.</p>
+<h2>The deposit that avoids it</h2>
+<p>A 20% deposit removes the charge entirely. On a $333,333 house that is ${m(
+          price * 0.2
+        )}, against ${m(price * 0.1)} at 10%. Whether paying the extra deposit is worth it depends on the monthly saving against the cash: at 0.6% a year on a $300,000 loan the insurance is ${m(
+          monthly(0.6)
+        )} a month, so the extra ${m(
+          price * 0.1
+        )} of deposit buys a saving of that much each month until the loan would otherwise have reached the threshold.</p>
+<h2>What it is not</h2>
+<p>It is not homeowners insurance, which covers the building, and it is not mortgage life insurance, which pays the loan if you die. It also has nothing to do with the rate you pay, though a smaller deposit often means a slightly higher rate as well as the insurance.</p>
+<p>The <a href="/mortgage-payment">mortgage calculator</a> shows principal, interest, tax and insurance together, <a href="/what-down-payment-do-i-need-for-a-400000-house">the deposit page</a> works through the 20% line at another price, and <a href="/how-much-do-i-need-to-save-for-a-house-deposit">the deposit saving page</a> turns the cash figure into a monthly amount.</p>`,
+        faqs: [
+          {
+            q: 'Is mortgage insurance always required below 20% down?',
+            a: 'With most lenders, yes. A few offer loans without it at a higher rate, and some first-time buyer programmes cover it. Ask for both prices rather than assuming.',
+          },
+          {
+            q: 'Does the monthly cost change?',
+            a: 'It can. The rate is fixed for a period in most policies, and a new valuation or a change of insurer can move it. Read the terms rather than assuming the first figure holds for the life of the loan.',
+          },
+          {
+            q: 'Can I remove it early?',
+            a: `Yes, once the balance reaches 80% of the original price, which on this loan is ${m(
+              threshold
+            )} at payment ${n(dropMonth)}. The lender has to agree to the request and may require an appraisal.`,
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'how-much-do-i-need-to-save-for-a-house-deposit',
+    parent: 'savings-goal',
+    title: 'How Much Do I Need to Save for a House Deposit?',
+    description:
+      'The cash a house deposit needs at three prices and three deposit levels, and the monthly saving that gets there in three, five or seven years at 4%.',
+    h1: 'How much do I need to save for a house deposit?',
+    build() {
+      const rate = 4;
+      const prices = [250000, 400000, 500000];
+      const levels = [5, 10, 20];
+      const cashRows = prices.map((price) => [
+        m(price),
+        ...levels.map((level) => m((price * level) / 100)),
+      ]);
+      const target = 40000;
+      const months = [36, 60, 84];
+      const monthlyRow = months.map((monthsGoal) => {
+        const goal = savingsGoal({
+          target,
+          current: 0,
+          annualRate: rate,
+          monthlyContribution: 0,
+          monthsGoal,
+        });
+        return [`${monthsGoal / 12} years`, m(goal.requiredMonthly)];
+      });
+      const fiveYear = savingsGoal({ target, current: 0, annualRate: rate, monthlyContribution: 0, monthsGoal: 60 })
+        .requiredMonthly;
+      const withoutInterest = target / 60;
+      return {
+        lede: `A 10% deposit on a $400,000 house is ${m(
+          target
+        )}. At 4% interest that takes ${m(fiveYear)} a month for five years, against ${m(
+          withoutInterest
+        )} a month with no interest at all.`,
+        html: `<p>The deposit is a cash target, so the arithmetic is a savings plan rather than a loan: a target, a date and a rate. What most people underestimate is the second number, the money that does not go into the deposit but has to be there on the day.</p>
+${table(
+          'Cash needed for a deposit, by price and deposit level',
+          ['House price', '5% deposit', '10% deposit', '20% deposit'],
+          cashRows
+        )}
+<p>A 20% deposit is the level that avoids mortgage insurance in most places, which is why it appears in every guide. It is not a rule about affordability: a 10% deposit on a cheaper house can be the better decision if the alternative is waiting years for the larger sum while prices rise.</p>
+<h2>The monthly saving to get there</h2>
+${table(
+          'Monthly saving needed for a $40,000 deposit at 4% a year',
+          ['Time allowed', 'Monthly saving'],
+          monthlyRow
+        )}
+<p>Interest does less work here than people expect over short periods. Over five years at 4% the saving is ${m(
+          fiveYear
+        )} a month instead of ${m(
+          withoutInterest
+        )}, so the return covers about ${pct((1 - fiveYear / withoutInterest) * 100, 1)} of the total. Over three years it matters less still, and over seven years more.</p>
+<h2>What else has to be in the cash</h2>
+<p>Closing costs, legal fees, surveys and moving usually add 2% to 5% of the price, and they cannot be borrowed as part of the mortgage in the way the deposit cannot. On a $400,000 house that is a further ${m(
+          8000
+        )} to ${m(20000)}. Furnishing and any immediate repairs are real costs too, and they arrive in the same month as everything else.</p>
+<p>An emergency fund should survive the purchase. Draining every account to reach the deposit leaves nothing for a boiler or a lost job, which is the point at which a stretched purchase becomes a problem.</p>
+<h2>When this does not apply</h2>
+<p>The figures assume a savings account paying 4% a year with monthly compounding and no tax on the interest. A lower rate means a larger monthly saving; a cash ISA or a higher-rate account moves it the other way. It also assumes the target does not move, and house prices do.</p>
+<p>The <a href="/savings-goal">savings goal calculator</a> takes any target and date, <a href="/how-much-is-mortgage-insurance-on-a-300000-loan">the mortgage insurance page</a> shows what a smaller deposit costs each month, and <a href="/how-long-to-save-10000">the $10,000 version of this question</a> covers a smaller target.</p>`,
+        faqs: [
+          {
+            q: 'Is 20% still the right deposit?',
+            a: 'It avoids mortgage insurance and usually gets a slightly better rate, but it is not a requirement. A 5% or 10% deposit buys sooner and costs more each month; the comparison is the insurance cost against the wait.',
+          },
+          {
+            q: 'Should the deposit sit in investments?',
+            a: 'Not if the date is fixed. A deposit needed in three years can fall 20% in a bad year, and the house price does not fall with it. Cash or a short fixed term fits a dated target.',
+          },
+          {
+            q: 'How much extra should I save for costs?',
+            a: 'Plan for 2% to 5% of the price in closing costs and fees, plus moving and furnishing. On a $400,000 house that is $8,000 to $20,000 on top of the deposit.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'what-is-a-good-debt-to-income-ratio',
+    parent: 'mortgage-payment',
+    title: 'What Is a Good Debt-to-Income Ratio for a Mortgage?',
+    description:
+      'How lenders work out debt to income, the 36% and 43% lines, and what each one leaves for a mortgage payment and a loan at 6.5%.',
+    h1: 'What is a good debt-to-income ratio for a mortgage?',
+    build() {
+      const rate = 6.5;
+      const years = 30;
+      const loanFor = (monthly) => {
+        const i = rate / 100 / 12;
+        return (monthly * (1 - Math.pow(1 + i, -years * 12))) / i;
+      };
+      const incomes = [50000, 75000, 100000, 150000];
+      const incomeRows = incomes.map((income) => [
+        m(income),
+        m((income * 0.36) / 12),
+        m((income * 0.43) / 12),
+      ]);
+      const debtRows = [0, 300, 500, 800].map((debt) => {
+        const housing = (100000 * 0.36) / 12 - debt;
+        return [m(debt), m(housing), m(loanFor(housing))];
+      });
+      const base = (100000 * 0.36) / 12;
+      return {
+        lede: `Debt to income is every monthly debt payment divided by gross monthly income. A good figure for a mortgage is at or below 36%, and 43% is the line most lenders will not cross. On $100,000 a year, 36% is ${m(
+          base
+        )} a month for everything, which supports a mortgage of about ${m(
+          loanFor(base)
+        )} at 6.5% if there is no other debt.`,
+        html: `<p>The ratio is calculated on gross income, before tax, and it counts the whole housing payment: principal, interest, property tax and insurance. Car loans, student loans, card minimums and child support are added to it. Rent does not count once you are buying, but it counts against you while you are applying if the purchase overlaps a lease.</p>
+${table(
+          'Monthly debt allowed at 36% and 43% of gross income',
+          ['Gross salary', 'At 36%', 'At 43%'],
+          incomeRows
+        )}
+<p>The 36% figure is the cautious end and the 43% end is the ceiling for many conventional loans. Between them is a wide band, and where a borrower sits in it depends on credit history, the size of the deposit and how much cash is left afterwards. Being approved at 43% is not the same as being comfortable at 43%.</p>
+<h2>What other debts do to the mortgage</h2>
+${table(
+          'On $100,000 a year, what other debts leave for a mortgage at 36%',
+          ['Other monthly debt', 'Left for housing', 'Mortgage at 6.5% over 30 years'],
+          debtRows
+        )}
+<p>Each $100 of car payment removes roughly ${m(
+          loanFor(100)
+        )} of borrowing, because the payment has to fit inside the same total. That is why paying off a car before applying changes the answer more than shopping for a slightly better rate.</p>
+<h2>What counts and what does not</h2>
+<p>Utilities, groceries, subscriptions and childcare are not in the ratio, even though they are real costs. Student loans in deferment are usually counted at a percentage of the balance rather than at the current payment. Bonuses and overtime count only where the lender will accept a history of them, and self-employed income is averaged over recent years.</p>
+<p>The ratio is a ceiling, not a target. A household at 36% with no savings and a variable rate is more exposed than one at 40% with six months of cash, and lenders know it: the deposit and the reserves are part of the decision.</p>
+<h2>When this does not apply</h2>
+<p>These are conventional lending conventions. Government-backed loans often allow higher ratios, some lenders price around a lower one, and a large deposit can offset a higher ratio. The figures here use a 6.5% rate over 30 years with no other debt beyond what the table shows.</p>
+<p>The <a href="/mortgage-payment">mortgage calculator</a> turns a payment into a loan, <a href="/how-much-mortgage-can-i-afford">the affordability table</a> works from salary to mortgage, and <a href="/what-income-do-i-need-for-a-300000-mortgage">the income page</a> goes the other way for a fixed loan amount.</p>`,
+        faqs: [
+          {
+            q: 'Is 43% a hard limit?',
+            a: 'It is the usual ceiling for a conventional loan that will be sold on, and some lenders go higher with compensating factors such as a large deposit or long credit history. It is not a legal limit.',
+          },
+          {
+            q: 'Does the ratio include property tax and insurance?',
+            a: 'Yes. The housing side of the ratio is the full monthly payment, so tax and insurance count even though they are not paid to the lender.',
+          },
+          {
+            q: 'Should I borrow the maximum I am approved for?',
+            a: 'The maximum is what a lender will accept, not what a household should spend. Run the payment against your take-home pay and your other commitments before treating the approval as a budget.',
+          },
+        ],
+      };
+    },
+  },
+  {
+    slug: 'how-much-do-closing-costs-add-to-a-mortgage',
+    parent: 'mortgage-payment',
+    title: 'How Much Do Closing Costs Add to a Mortgage?',
+    description:
+      'Closing costs at 2%, 3% and 5% of the price, the cash they add on top of the deposit, and why they cannot be folded into the loan.',
+    h1: 'How much do closing costs add to a mortgage?',
+    build() {
+      const prices = [250000, 400000, 500000];
+      const levels = [2, 3, 5];
+      const rows = prices.map((price) => [m(price), ...levels.map((level) => m((price * level) / 100))]);
+      const price = 400000;
+      const deposit = price * 0.1;
+      const cashRows = levels.map((level) => {
+        const costs = (price * level) / 100;
+        return [`${level}%`, m(costs), m(deposit), m(deposit + costs)];
+      });
+      return {
+        lede: `Closing costs usually come to 2% to 5% of the price. On a $400,000 house that is ${m(
+          (price * 2) / 100
+        )} to ${m(
+          (price * 5) / 100
+        )}, paid on the day in addition to the deposit, so a 10% deposit plus 3% costs is ${m(
+          deposit + (price * 3) / 100
+        )} of cash rather than ${m(deposit)}.`,
+        html: `<p>Closing costs are the charges that come with completing a purchase: lender fees, valuation, legal work, title searches, registration, surveys and any arrangement fee. They are separate from the deposit and they are paid in cash, which is why a buyer who has exactly the deposit saved often cannot complete.</p>
+${table(
+          'Closing costs by price, at three typical levels',
+          ['House price', 'At 2%', 'At 3%', 'At 5%'],
+          rows
+        )}
+<p>The percentage is not fixed. Some of the charges are flat fees and some scale with the price or the loan, so a cheap house tends to sit at the higher end of the range and an expensive one at the lower end. A remortgage costs far less than a purchase because most of the legal work is not needed.</p>
+<h2>What it does to the cash needed</h2>
+${table(
+          'Cash needed on a $400,000 house with a 10% deposit',
+          ['Closing costs', 'Closing costs in cash', 'Deposit', 'Total cash'],
+          cashRows
+        )}
+<p>That total is the figure to compare against savings, not the deposit alone. It is also the figure that decides how much of the deposit is really available: borrowing at 90% and paying 3% in costs leaves the same cash outlay as a 13% deposit with no costs, and only one of those avoids mortgage insurance.</p>
+<h2>Can they go into the loan?</h2>
+<p>Sometimes, but it costs more. Adding fees to the balance means paying interest on them for the whole term, and it reduces the equity from the first day. On a $400,000 house at 6.5% over 30 years, adding ${m(
+          (price * 3) / 100
+        )} of costs to the loan costs about ${m(
+          loanPayment({ principal: 12000, annualRate: 6.5, years: 30 }).totalInterest
+        )} in interest over the term on that ${m(12000)} alone.</p>
+<p>Some fees are negotiable and some are not. The arrangement fee often is, particularly if the rate is not the cheapest available; valuation and legal fees usually are not, though the work can be shopped for.</p>
+<h2>When this does not apply</h2>
+<p>The ranges here are typical for a purchase with a mortgage. Cash purchases skip the lender fees but keep the legal and registration costs. First-time buyer relief, where it exists, changes the tax element substantially, and local rules vary enough that the only reliable figure is a quote from the solicitor handling the purchase.</p>
+<p>The <a href="/mortgage-payment">mortgage calculator</a> shows the monthly payment the loan produces, <a href="/how-much-do-i-need-to-save-for-a-house-deposit">the deposit saving page</a> turns the cash target into a monthly amount, and <a href="/how-much-is-mortgage-insurance-on-a-300000-loan">the mortgage insurance page</a> covers the other cost that comes with a small deposit.</p>`,
+        faqs: [
+          {
+            q: 'Are closing costs part of the deposit?',
+            a: 'No. The deposit reduces the loan; closing costs are paid to lenders, lawyers and registries. Both come out of the same savings, which is why they are added together when working out the cash needed.',
+          },
+          {
+            q: 'Can closing costs be paid by the seller?',
+            a: 'In some markets and some deals, yes, usually as a negotiated contribution rather than a discount. It changes who pays, not whether the money is spent.',
+          },
+          {
+            q: 'Do closing costs vary with the loan size?',
+            a: 'Partly. Lender and arrangement fees often scale with the loan, while valuation, legal and registration charges are closer to fixed, so the percentage falls as the price rises.',
           },
         ],
       };
